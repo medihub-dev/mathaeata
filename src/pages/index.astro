@@ -1,10 +1,9 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
-const pageTitle = 'MATHAEATA — Mathematical Art, Poetry & Formal Creation';
+const pageTitle = 'MATHAEATA JOURNAL — Mathematical Art, Poetry & Creation';
 const pageDescription =
-	'Biannual international journal of mathematical art, poetry, and formal creation. Digital edition on Magpie; print-on-demand via Amazon KDP and Barnes & Noble.';
+	'International journal of mathematical poetry, mathematical art, and formal creation. Call for unpublished mathematical poetry at mathaeata.submissions@gmail.com.';
 ---
 
 <!doctype html>
@@ -13,191 +12,206 @@ const pageDescription =
 		<BaseHead title={pageTitle} description={pageDescription} />
 	</head>
 	<body>
-		<div class="brutal-shell">
-			<header class="top-bar">
-				<div class="brand-block">
-					<span class="tag">ISSUE 01 // PRE-NYE RELEASE</span>
-					<a href="/" class="logo">MATHAEATA</a>
+		<div class="sheet">
+			<header class="masthead-bar">
+				<div class="brand-wrap">
+					<a href="/" class="logo-mark">MATHAEATA JOURNAL</a>
+					<span class="badge">MATHEMATICAL POETRY · ART · CREATION</span>
 				</div>
-				<nav class="top-nav" aria-label="Primary navigation">
-					<a href="#manifesto">MANIFESTO</a>
-					<a href="#editions">EDITIONS</a>
-					<a href="#call">CALL FOR WORK</a>
+				<nav class="nav-strip" aria-label="Primary navigation">
+					<a href="#manifesto">01 MANIFESTO</a>
+					<a href="#submissions">02 SUBMISSIONS</a>
+					<a href="#masthead">03 MASTHEAD</a>
 				</nav>
 			</header>
 
-			<section class="hero-grid">
-				<div class="hero-main">
-					<p class="kicker">BIANNUAL INTERNATIONAL JOURNAL · EST. 2026</p>
+			<section class="hero-block">
+				<div class="hero-left">
+					<p class="eyebrow">EVERY OBJECT, THOUGHT, ACT, AND WORK IS MATHEMATICAL</p>
 					<h1>
-						WHERE AXIOM<br />
-						FRACTURES INTO<br />
-						VERSE.
+						MATHEMATICS<br />
+						IS REALITY.<br />
+						FORM IS TENSION.
 					</h1>
-					<p class="lead">
-						<strong>MATHAEATA</strong> publishes mathematical art, formal and experimental poetry,
-						algorithmic or geometric composition, and boundary-pushing creative work from anywhere
-						on Earth. No decorative fluff. Structure as pressure; language as proof and risk.
+					<p class="hero-statement">
+						<strong>MATHAEATA JOURNAL</strong> is an international forum for mathematical poetry,
+						mathematical art, and formal creation. In our practice, <em>mathematical poetry</em> names
+						a way of working in which mathematical notation is made visible within a poem—not a claim
+						that other poetry stands outside mathematics, nor a demand that every line act as a
+						classroom proof.
 					</p>
-					<div class="cta-row">
-						<a href="#call" class="btn-brutal primary">SUBMIT TO ISSUE 01 →</a>
-						<a href="#editions" class="btn-brutal">MAGPIE + PRINT POD</a>
+					<div class="hero-actions">
+						<a href="#submissions" class="action-btn hot">SUBMIT UNPUBLISHED POETRY →</a>
+						<a href="#manifesto" class="action-btn">READ MANIFESTO</a>
 					</div>
 				</div>
 
-				<aside class="hero-meta">
-					<div class="meta-cell">
-						<span class="meta-label">CADENCE</span>
-						<span class="meta-value">2× / YEAR (BIANNUAL)</span>
+				<aside class="hero-right">
+					<div class="cell">
+						<span class="cell-k">JOURNAL</span>
+						<span class="cell-v">MATHAEATA JOURNAL</span>
 					</div>
-					<div class="meta-cell">
-						<span class="meta-label">ISSUE 01 WINDOW</span>
-						<span class="meta-value">JUST BEFORE NEW YEAR&apos;S EVE</span>
+					<div class="cell">
+						<span class="cell-k">FOCUS</span>
+						<span class="cell-v">MATHEMATICAL POETRY &amp; ART</span>
 					</div>
-					<div class="meta-cell">
-						<span class="meta-label">ONLINE EDITION</span>
-						<span class="meta-value">MAGPIE</span>
+					<div class="cell">
+						<span class="cell-k">SUBMISSIONS</span>
+						<a href="mailto:mathaeata.submissions@gmail.com" class="cell-link">
+							mathaeata.submissions@gmail.com
+						</a>
 					</div>
-					<div class="meta-cell">
-						<span class="meta-label">PRINT ON DEMAND</span>
-						<span class="meta-value">AMAZON KDP · BARNES &amp; NOBLE</span>
-					</div>
-					<div class="meta-cell formula-box">
-						<span class="meta-label">SPECIMEN // FORM → LINE</span>
-						<code class="formula">lim (n → ∞) [ syntax(n) + rhythm(n) ] = ?</code>
+					<div class="cell cell-dark">
+						<span class="cell-k">AXIOM // TRANSFORMATION</span>
+						<pre class="math-raw"><code>rule → structure → rupture
+identity(x) ⇝ poem(x)</code></pre>
 					</div>
 				</aside>
 			</section>
 
-			<section id="manifesto" class="band">
-				<div class="band-header">
-					<span class="index-num">01</span>
-					<h2>MANIFESTO &amp; SCOPE</h2>
+			<section id="manifesto" class="section-block">
+				<div class="section-head">
+					<span class="num">01</span>
+					<h2>MANIFESTO — LOGIC OF MAKING &amp; POETIC STRUCTURE</h2>
 				</div>
-				<div class="three-col">
-					<article class="box">
-						<h3>01 / MATHEMATICAL POETRY</h3>
+
+				<div class="manifesto-grid">
+					<article class="m-card">
+						<h3>I. REALITY &amp; VISIBLE NOTATION</h3>
 						<p>
-							Poems built with or against mathematical constraints: combinatorics, symmetry,
-							recurrence, prime intervals, graph structures, set logic, or notation that carries
-							emotional and sonic weight.
+							Every object, thought, action, and artwork exists within a network of mathematical
+							relations, whether recognized or left unspoken. A work does not become more
+							mathematical merely by displaying a recognizable formula, and equations need not stay
+							bound to their original identity when transformed into verse or visual matter: the
+							expression may shift while its mathematical ground remains.
 						</p>
 					</article>
-					<article class="box">
-						<h3>02 / MATHEMATICAL ART</h3>
+
+					<article class="m-card">
+						<h3>II. DETERMINISM, CHANCE &amp; RUPTURE</h3>
 						<p>
-							Visual works rooted in geometry, topology, cellular automata, tessellations,
-							generative systems, plotter drawings, or diagrams that refuse to be mere illustration.
+							Processes unfold deterministically even when outcomes are unforeseen and an author&apos;s
+							knowledge of governing relations is always partial. Structure is not a cage against
+							freedom; constraint sharpens choice, weight, and resonance. True agency lives both in
+							constructing a system and in knowing the exact moment to break or interrupt it—as
+							architect and saboteur at once.
 						</p>
 					</article>
-					<article class="box">
-						<h3>03 / FORMAL &amp; HYBRID WORK</h3>
+
+					<article class="m-card">
+						<h3>III. POEM, EQUATION, IMAGE, ACT</h3>
 						<p>
-							Essays, constraint-driven prose, micro-fictions, scores, and cross-disciplinary pieces
-							where proof, pattern, and human voice collide without smoothing over the seams.
+							Different practices—poetry, visual art, notation, diagrams, material gestures—can
+							share a rule, an operation, or a transformation without sharing a single surface form.
+							No repetition is identical across time, space, or medium; each recurrence enters a
+							new field of relations and opens fresh meaning for the reader.
+						</p>
+					</article>
+
+					<article class="m-card">
+						<h3>IV. FORMS &amp; OPERATIONS</h3>
+						<p>
+							We welcome work across vectors, matrices, series, limits, calculus, geometry,
+							topology, number theory, logic, recursion, omission, substitution, and hybrid
+							visual-textual scores—where formal rigor and lived human pressure collide without
+							false polish.
 						</p>
 					</article>
 				</div>
 			</section>
 
-			<section id="editions" class="band">
-				<div class="band-header">
-					<span class="index-num">02</span>
-					<h2>TWO CHANNELS, ZERO PRE-PRINTED WAREHOUSES</h2>
-				</div>
-				<div class="two-col">
-					<div class="box">
-						<span class="tag">DIGITAL</span>
-						<h3>MAGPIE (ONLINE EDITION)</h3>
-						<p>
-							Published twice a year for global readers. Designed for focused reading across screens,
-							connecting international contributors and readers without paywalling the conversation
-							into obscurity.
-						</p>
-						<p class="placeholder-note">
-							[Replace with your live Magpie publication URL once Issue 01 goes live.]
-						</p>
-					</div>
-					<div class="box">
-						<span class="tag">PRINT ON DEMAND</span>
-						<h3>AMAZON KDP &amp; BARNES &amp; NOBLE</h3>
-						<p>
-							Physical copies are printed on demand when ordered—never sitting in dead crates
-							beforehand. Listed for global ordering through Amazon KDP and retail channels including
-							Barnes &amp; Noble.
-						</p>
-						<p class="placeholder-note">
-							[Add direct Amazon KDP &amp; Barnes &amp; Noble links for Issue 01 upon release.]
-						</p>
-					</div>
-				</div>
-			</section>
-
-			<section id="call" class="band call-band">
-				<div class="band-header">
-					<span class="index-num">03</span>
-					<h2>CALL FOR SUBMISSIONS — ISSUE 01</h2>
+			<section id="submissions" class="section-block sub-section">
+				<div class="section-head">
+					<span class="num">02</span>
+					<h2>CALL FOR SUBMISSIONS — UNPUBLISHED MATHEMATICAL POETRY</h2>
 				</div>
 
-				<div class="call-layout">
-					<div class="call-copy">
-						<p class="call-headline">
-							ISSUE 01 DROPS JUST BEFORE NEW YEAR&apos;S EVE. WE WANT WORK THAT THINKS IN STRUCTURE
-							AND BREATHES IN VERSE.
+				<div class="sub-grid">
+					<div class="sub-main">
+						<p class="sub-lead">
+							MATHAEATA JOURNAL invites previously unpublished mathematical poetry from writers and
+							artists worldwide.
 						</p>
 						<p>
-							We are opening submissions for the inaugural issue of <strong>MATHAEATA</strong>. Send
-							poems, visual mathematical art, constraint-based texts, or short hybrid works that
-							treat mathematics not as cold decoration, nor poetry as vague ornament.
+							Send poems that make mathematical notation visible, work through formal or structural
+							rules, or test the boundary between mathematical relation, visual layout, and poetic
+							language. Works may be driven by equations, sequences, vectors, matrices, set or
+							logical structures, geometric/topological form, or deliberate structural shifts.
 						</p>
-						<ul class="rules-list">
-							<li><strong>GENRES:</strong> Mathematical poetry, mathematical art, formal/hybrid creation.</li>
-							<li><strong>LANGUAGE:</strong> Primary publication in English; translated work welcome with original alongside.</li>
-							<li><strong>VISUALS &amp; NOTATION:</strong> Clean high-resolution images or clear plain-text / LaTeX notation so nothing breaks in layout.</li>
-							<li><strong>RIGHTS:</strong> First serial / publication rights for Issue 01 (Magpie &amp; POD print); rights revert to the creator after publication with credit to MATHAEATA.</li>
-							<li><strong>TARGET RELEASE:</strong> Just ahead of New Year&apos;s Eve.</li>
+						<ul class="terms">
+							<li>
+								<strong>ORIGINALITY:</strong> Submissions must be previously unpublished (not in
+								print, online journals, or public collections at the time of consideration).
+							</li>
+							<li>
+								<strong>FORMATS:</strong> Text poems, visual/typographic or notation-heavy poems,
+								and concise notes on structural or mathematical operations if helpful.
+							</li>
+							<li>
+								<strong>LANGUAGE:</strong> English primary; original work alongside translation is
+								welcome.
+							</li>
+							<li>
+								<strong>RIGHTS:</strong> First publication rights for MATHAEATA JOURNAL; rights revert
+								to the author upon publication with attribution.
+							</li>
 						</ul>
 					</div>
 
-					<div class="submit-panel">
-						<h3>HOW TO SUBMIT</h3>
-						<p>
-							Send your work, short bio (max. 100 words), and notes on any mathematical or formal
-							structure used.
-						</p>
-						<div class="contact-box">
-							<span class="meta-label">SUBMISSIONS DESK</span>
-							<a href="mailto:submissions@mathaeata.org" class="mail-link">submissions@mathaeata.org</a>
-							<span class="hint">Subject line: <code>ISSUE 01 // [CATEGORY] // [YOUR NAME]</code></span>
-						</div>
-						<p class="small-print">
-							Simultaneous submissions are fine—please notify us immediately if a piece is accepted
-							elsewhere. No submission fees for Issue 01.
+					<div class="sub-box">
+						<span class="cell-k">SEND UNPUBLISHED WORK TO</span>
+						<a href="mailto:mathaeata.submissions@gmail.com" class="big-mail">
+							mathaeata.submissions@gmail.com
+						</a>
+						<p class="sub-note">
+							Include your poem(s), a short bio, and the title(s) in your email. Please keep work
+							unpublished while under review.
 						</p>
 					</div>
 				</div>
 			</section>
 
-			<footer class="brutal-footer">
-				<div>
-					<strong>MATHAEATA</strong> — Mathematical Art &amp; Poetry Journal
+			<section id="masthead" class="section-block">
+				<div class="section-head">
+					<span class="num">03</span>
+					<h2>MASTHEAD</h2>
 				</div>
-				<div class="footer-links">
-					<span>Biannual</span>
-					<span>·</span>
-					<span>Magpie</span>
-					<span>·</span>
-					<span>Amazon KDP / Barnes &amp; Noble</span>
+
+				<div class="masthead-list">
+					<div class="mh-row">
+						<span class="mh-role">EDITOR-IN-CHIEF</span>
+						<span class="mh-name">Radoslav Rochallyi</span>
+					</div>
+					<div class="mh-row">
+						<span class="mh-role">PUBLICATION</span>
+						<span class="mh-name">MATHAEATA JOURNAL</span>
+					</div>
+					<div class="mh-row">
+						<span class="mh-role">SUBMISSIONS</span>
+						<span class="mh-name">
+							<a href="mailto:mathaeata.submissions@gmail.com">mathaeata.submissions@gmail.com</a>
+						</span>
+					</div>
 				</div>
+			</section>
+
+			<footer class="foot-bar">
+				<span>MATHAEATA JOURNAL</span>
+				<span>·</span>
+				<span>MATHEMATICAL POETRY &amp; CREATION</span>
+				<span>·</span>
+				<span>EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI</span>
 			</footer>
 		</div>
 
 		<style>
 			:root {
-				--paper: #f3f1eb;
-				--ink: #0d0d0d;
-				--accent: #ff3b00;
-				--grid: #0d0d0d;
+				--bg: #efece4;
+				--surface: #f7f5ef;
+				--ink: #090909;
+				--muted: #3c3c38;
+				--signal: #e62e00;
+				--line: #090909;
 			}
 
 			* {
@@ -208,333 +222,393 @@ const pageDescription =
 			body {
 				margin: 0;
 				padding: 0;
-				background: var(--paper);
+				background: var(--bg);
 				color: var(--ink);
-				font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
-					'Courier New', monospace;
+				font-family: 'Courier New', Courier, ui-monospace, SFMono-Regular, Menlo, Monaco,
+					monospace;
 				line-height: 1.5;
 			}
 
-			.brutal-shell {
-				max-width: 1280px;
+			.sheet {
+				max-width: 1320px;
 				margin: 0 auto;
-				border-left: 3px solid var(--grid);
-				border-right: 3px solid var(--grid);
-				background: var(--paper);
+				background: var(--surface);
+				border-left: 4px solid var(--line);
+				border-right: 4px solid var(--line);
 			}
 
-			.top-bar {
+			.masthead-bar {
 				display: flex;
 				flex-wrap: wrap;
 				justify-content: space-between;
 				align-items: center;
 				gap: 1rem;
 				padding: 1rem 1.25rem;
-				border-bottom: 3px solid var(--grid);
-				background: var(--paper);
+				border-bottom: 4px solid var(--line);
+				background: var(--bg);
 			}
 
-			.brand-block {
+			.brand-wrap {
 				display: flex;
+				flex-wrap: wrap;
 				align-items: center;
 				gap: 0.75rem;
-				flex-wrap: wrap;
 			}
 
-			.logo {
-				font-size: 1.5rem;
+			.logo-mark {
+				font-size: clamp(1.25rem, 2.6vw, 1.85rem);
 				font-weight: 900;
-				letter-spacing: 0.08em;
+				letter-spacing: 0.05em;
 				text-decoration: none;
 				color: var(--ink);
+				border: 2px solid var(--line);
+				padding: 0.15rem 0.5rem;
+				background: var(--surface);
 			}
 
-			.tag {
-				display: inline-block;
-				background: var(--ink);
-				color: var(--paper);
+			.badge {
 				font-size: 0.72rem;
 				font-weight: 700;
-				letter-spacing: 0.08em;
-				padding: 0.2rem 0.45rem;
-				text-transform: uppercase;
+				letter-spacing: 0.06em;
+				background: var(--ink);
+				color: var(--surface);
+				padding: 0.3rem 0.5rem;
 			}
 
-			.top-nav {
+			.nav-strip {
 				display: flex;
 				flex-wrap: wrap;
 				gap: 1.25rem;
 			}
 
-			.top-nav a {
+			.nav-strip a {
 				color: var(--ink);
 				text-decoration: none;
-				font-weight: 700;
-				font-size: 0.85rem;
-				border-bottom: 2px solid transparent;
+				font-weight: 800;
+				font-size: 0.82rem;
 			}
 
-			.top-nav a:hover {
-				border-bottom-color: var(--accent);
-				color: var(--accent);
+			.nav-strip a:hover {
+				color: var(--signal);
+				text-decoration: underline;
 			}
 
-			.hero-grid {
+			.hero-block {
 				display: grid;
-				grid-template-columns: 1.55fr 1fr;
-				border-bottom: 3px solid var(--grid);
+				grid-template-columns: 1.6fr 1fr;
+				border-bottom: 4px solid var(--line);
 			}
 
-			.hero-main {
+			.hero-left {
 				padding: 2.25rem 1.5rem;
-				border-right: 3px solid var(--grid);
+				border-right: 4px solid var(--line);
 			}
 
-			.kicker {
+			.eyebrow {
 				margin: 0 0 1rem;
-				font-size: 0.78rem;
-				font-weight: 700;
+				font-size: 0.76rem;
+				font-weight: 800;
 				letter-spacing: 0.08em;
+				color: var(--signal);
 			}
 
 			h1 {
 				margin: 0 0 1.25rem;
-				font-size: clamp(2.4rem, 6.2vw, 5.1rem);
-				line-height: 0.94;
+				font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+				line-height: 0.92;
 				font-weight: 900;
 				letter-spacing: -0.04em;
 				text-transform: uppercase;
 			}
 
-			.lead {
-				font-size: 1rem;
-				max-width: 62ch;
+			.hero-statement {
 				margin: 0 0 1.75rem;
+				max-width: 66ch;
+				font-size: 0.98rem;
 			}
 
-			.cta-row {
+			.hero-actions {
 				display: flex;
 				flex-wrap: wrap;
 				gap: 0.9rem;
 			}
 
-			.btn-brutal {
+			.action-btn {
 				display: inline-block;
-				padding: 0.8rem 1.15rem;
-				border: 2px solid var(--ink);
-				background: var(--paper);
+				padding: 0.75rem 1.1rem;
+				border: 3px solid var(--line);
+				background: var(--surface);
 				color: var(--ink);
 				text-decoration: none;
-				font-weight: 800;
-				font-size: 0.85rem;
-				box-shadow: 4px 4px 0 var(--ink);
-				transition: transform 0.08s ease, box-shadow 0.08s ease;
+				font-weight: 900;
+				font-size: 0.82rem;
+				box-shadow: 5px 5px 0 var(--line);
 			}
 
-			.btn-brutal:hover {
+			.action-btn:hover {
 				transform: translate(2px, 2px);
-				box-shadow: 2px 2px 0 var(--ink);
+				box-shadow: 3px 3px 0 var(--line);
 			}
 
-			.btn-brutal.primary {
-				background: var(--accent);
+			.action-btn.hot {
+				background: var(--signal);
 				color: #ffffff;
 			}
 
-			.hero-meta {
+			.hero-right {
 				display: flex;
 				flex-direction: column;
 			}
 
-			.meta-cell {
+			.cell {
 				padding: 1rem 1.25rem;
-				border-bottom: 2px solid var(--grid);
+				border-bottom: 2px solid var(--line);
 				display: flex;
 				flex-direction: column;
 				gap: 0.25rem;
 			}
 
-			.meta-cell:last-child {
+			.cell:last-child {
 				border-bottom: none;
 				flex: 1;
 				justify-content: center;
 			}
 
-			.meta-label {
-				font-size: 0.72rem;
-				font-weight: 700;
+			.cell-dark {
+				background: var(--ink);
+				color: var(--surface);
+			}
+
+			.cell-k {
+				font-size: 0.7rem;
+				font-weight: 800;
 				letter-spacing: 0.08em;
 				opacity: 0.75;
 			}
 
-			.meta-value {
+			.cell-v {
 				font-size: 0.92rem;
 				font-weight: 800;
 			}
 
-			.formula-box {
-				background: #e7e4db;
+			.cell-link {
+				font-size: 0.88rem;
+				font-weight: 800;
+				color: var(--signal);
+				text-decoration: none;
+				word-break: break-all;
 			}
 
-			.formula {
-				font-size: 0.9rem;
-				font-weight: 700;
+			.cell-link:hover {
+				text-decoration: underline;
 			}
 
-			.band {
-				border-bottom: 3px solid var(--grid);
+			.math-raw {
+				margin: 0.35rem 0 0;
+				font-size: 0.85rem;
+				line-height: 1.45;
+				white-space: pre-wrap;
 			}
 
-			.band-header {
+			.section-block {
+				border-bottom: 4px solid var(--line);
+			}
+
+			.section-head {
 				display: flex;
 				align-items: baseline;
 				gap: 1rem;
-				padding: 1rem 1.25rem;
-				border-bottom: 2px solid var(--grid);
-				background: #e7e4db;
+				padding: 0.9rem 1.25rem;
+				border-bottom: 3px solid var(--line);
+				background: var(--bg);
 			}
 
-			.index-num {
+			.num {
+				font-size: 1.05rem;
 				font-weight: 900;
-				font-size: 1rem;
-				color: var(--accent);
+				color: var(--signal);
 			}
 
 			h2 {
 				margin: 0;
-				font-size: clamp(1.15rem, 2.5vw, 1.7rem);
+				font-size: clamp(1.1rem, 2.3vw, 1.55rem);
 				font-weight: 900;
 				letter-spacing: -0.02em;
 				text-transform: uppercase;
 			}
 
-			h3 {
-				margin: 0.5rem 0 0.6rem;
-				font-size: 1.05rem;
-				font-weight: 800;
-				text-transform: uppercase;
-			}
-
-			.three-col {
-				display: grid;
-				grid-template-columns: repeat(3, 1fr);
-			}
-
-			.two-col {
+			.manifesto-grid {
 				display: grid;
 				grid-template-columns: repeat(2, 1fr);
 			}
 
-			.box {
-				padding: 1.35rem 1.25rem;
-				border-right: 2px solid var(--grid);
+			.m-card {
+				padding: 1.4rem 1.25rem;
+				border-right: 2px solid var(--line);
+				border-bottom: 2px solid var(--line);
 			}
 
-			.box:last-child {
+			.m-card:nth-child(2n) {
 				border-right: none;
 			}
 
-			.placeholder-note {
-				font-size: 0.8rem;
-				opacity: 0.78;
-				border-left: 3px solid var(--accent);
-				padding-left: 0.65rem;
-				margin-top: 1rem;
+			.m-card:nth-last-child(-n + 2) {
+				border-bottom: none;
 			}
 
-			.call-band {
-				background: #faf9f5;
+			.m-card h3 {
+				margin: 0 0 0.65rem;
+				font-size: 0.98rem;
+				font-weight: 900;
+				text-transform: uppercase;
 			}
 
-			.call-layout {
+			.m-card p {
+				margin: 0;
+				font-size: 0.92rem;
+				color: var(--muted);
+			}
+
+			.sub-section {
+				background: #fbfaf7;
+			}
+
+			.sub-grid {
 				display: grid;
-				grid-template-columns: 1.4fr 1fr;
+				grid-template-columns: 1.5fr 1fr;
 			}
 
-			.call-copy {
+			.sub-main {
 				padding: 1.5rem 1.25rem;
-				border-right: 2px solid var(--grid);
+				border-right: 2px solid var(--line);
 			}
 
-			.call-headline {
-				font-size: 1.15rem;
+			.sub-lead {
+				margin: 0 0 0.9rem;
+				font-size: 1.02rem;
 				font-weight: 800;
-				margin-top: 0;
 			}
 
-			.rules-list {
-				padding-left: 1.15rem;
-				margin: 1rem 0 0;
-			}
-
-			.rules-list li {
-				margin-bottom: 0.6rem;
+			.sub-main p {
+				margin: 0 0 1rem;
 				font-size: 0.92rem;
 			}
 
-			.submit-panel {
-				padding: 1.5rem 1.25rem;
-				background: #ece9df;
+			.terms {
+				margin: 0;
+				padding-left: 1.15rem;
+				font-size: 0.88rem;
 			}
 
-			.contact-box {
-				margin: 1.25rem 0;
-				padding: 1rem;
-				border: 2px solid var(--ink);
-				background: var(--paper);
+			.terms li {
+				margin-bottom: 0.55rem;
+			}
+
+			.sub-box {
+				padding: 1.5rem 1.25rem;
+				background: var(--bg);
 				display: flex;
 				flex-direction: column;
-				gap: 0.4rem;
+				justify-content: center;
+				gap: 0.75rem;
 			}
 
-			.mail-link {
-				font-size: 1.05rem;
+			.big-mail {
+				font-size: clamp(0.95rem, 1.8vw, 1.25rem);
 				font-weight: 900;
 				color: var(--ink);
+				background: var(--surface);
+				border: 3px solid var(--line);
+				padding: 0.75rem;
 				text-decoration: none;
-				border-bottom: 2px solid var(--accent);
-				width: fit-content;
+				box-shadow: 4px 4px 0 var(--line);
+				word-break: break-all;
 			}
 
-			.hint,
-			.small-print {
-				font-size: 0.8rem;
+			.big-mail:hover {
+				background: var(--signal);
+				color: #ffffff;
 			}
 
-			.brutal-footer {
+			.sub-note {
+				margin: 0;
+				font-size: 0.82rem;
+				color: var(--muted);
+			}
+
+			.masthead-list {
+				display: flex;
+				flex-direction: column;
+			}
+
+			.mh-row {
+				display: grid;
+				grid-template-columns: 220px 1fr;
+				gap: 1rem;
+				padding: 0.95rem 1.25rem;
+				border-bottom: 2px solid var(--line);
+			}
+
+			.mh-row:last-child {
+				border-bottom: none;
+			}
+
+			.mh-role {
+				font-size: 0.78rem;
+				font-weight: 900;
+				letter-spacing: 0.06em;
+				color: var(--muted);
+			}
+
+			.mh-name {
+				font-size: 0.95rem;
+				font-weight: 800;
+			}
+
+			.mh-name a {
+				color: var(--ink);
+				text-decoration: none;
+				border-bottom: 2px solid var(--signal);
+			}
+
+			.foot-bar {
 				display: flex;
 				flex-wrap: wrap;
-				justify-content: space-between;
-				gap: 1rem;
+				gap: 0.6rem;
 				padding: 1rem 1.25rem;
 				background: var(--ink);
-				color: var(--paper);
-				font-size: 0.85rem;
-			}
-
-			.footer-links {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.5rem;
+				color: var(--surface);
+				font-size: 0.78rem;
+				font-weight: 700;
+				letter-spacing: 0.05em;
 			}
 
 			@media (max-width: 900px) {
-				.hero-grid,
-				.three-col,
-				.two-col,
-				.call-layout {
+				.hero-block,
+				.manifesto-grid,
+				.sub-grid {
 					grid-template-columns: 1fr;
 				}
 
-				.hero-main,
-				.box,
-				.call-copy {
+				.hero-left,
+				.m-card,
+				.sub-main {
 					border-right: none;
-					border-bottom: 2px solid var(--grid);
+					border-bottom: 2px solid var(--line);
 				}
 
-				.box:last-child {
+				.m-card:nth-last-child(-n + 2) {
+					border-bottom: 2px solid var(--line);
+				}
+
+				.m-card:last-child,
+				.sub-main {
 					border-bottom: none;
+				}
+
+				.mh-row {
+					grid-template-columns: 1fr;
+					gap: 0.25rem;
 				}
 			}
 		</style>
