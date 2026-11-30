@@ -1,14 +1,314 @@
-mathaeata-web/
-├── public/
-│   ├── logo.png                     <-- Tvoje nové logo
-│   └── issues/
-│       └── mathaeata-01.pdf         <-- Tvoje prvé PDF vydanie
-├── src/
-│   ├── components/
-│   │   └── BaseHead.astro
-│   ├── layouts/
-│   │   └── PageLayout.astro         <-- Nový spoločný dizajn webo-vky
-│   └── pages/
-│       ├── index.astro              <-- Hlavná stránka (Prehľad a manifest)
-│       └── issues/
-│           └── [id].astro           <-- Šablóna pre každé samostatné Issue (napr. /issues/01)
+---
+// src/layouts/PageLayout.astro
+import BaseHead from '../components/BaseHead.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	translations: any;
+	countryToLang: any;
+	defaultLang?: string;
+}
+
+const { title, description, translations, countryToLang, defaultLang = 'en' } = Astro.props;
+const t = translations[defaultLang];
+---
+
+<!doctype html>
+<html
+	lang={defaultLang}
+	data-translations={JSON.stringify(translations)}
+	data-country-map={JSON.stringify(countryToLang)}
+>
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<div class="sheet">
+			<header class="masthead-bar">
+				<div class="brand-wrap">
+					<a href="/" class="logo-link">
+						<img src="/logo.png" alt="MATHAEATA JOURNAL" class="logo-img" />
+					</a>
+					<span class="badge" data-i18n="badge">{t.badge}</span>
+				</div>
+
+				<div class="header-right">
+					<nav class="nav-strip" aria-label="Primary navigation">
+						<a href="/#manifesto" data-i18n="navManifesto">{t.navManifesto}</a>
+						<a href="/#submissions" data-i18n="navSubmissions">{t.navSubmissions}</a>
+						<a href="/#masthead" data-i18n="navMasthead">{t.navMasthead}</a>
+					</nav>
+
+					<div class="lang-switch" role="group" aria-label="Language switcher">
+						<button type="button" data-lang="en" class="lang-btn active">EN</button>
+						<button type="button" data-lang="de" class="lang-btn">DE</button>
+						<button type="button" data-lang="cs" class="lang-btn">CS</button>
+						<button type="button" data-lang="fr" class="lang-btn">FR</button>
+						<button type="button" data-lang="es" class="lang-btn">ES</button>
+					</div>
+				</div>
+			</header>
+
+			<!-- Tu sa vloží špecifický obsah každej podstránky -->
+			<slot />
+
+			<footer class="foot-bar">
+				<span data-i18n="logo">{t.logo}</span>
+				<span>·</span>
+				<span data-i18n="footFocus">{t.footFocus}</span>
+				<span>·</span>
+				<span data-i18n="footEditor">{t.footEditor}</span>
+				<span>·</span>
+				<span>Licence: CC BY-NC-ND 4.0</span>
+			</footer>
+		</div>
+
+		<script is:inline>
+			const htmlEl = document.documentElement;
+			const translations = JSON.parse(htmlEl.dataset.translations || '{}');
+			const countryMap = JSON.parse(htmlEl.dataset.countryMap || '{}');
+			const buttons = document.querySelectorAll('.lang-btn');
+
+			function applyLang(lang) {
+				const dict = translations[lang] || translations.en;
+				if (!dict) return;
+
+				htmlEl.lang = lang;
+				document.title = dict.pageTitle || document.title;
+
+				const metaDesc = document.querySelector('meta[name="description"]');
+				if (metaDesc && dict.pageDescription) {
+					metaDesc.setAttribute('content', dict.pageDescription);
+				}
+
+				document.querySelectorAll('[data-i18n]').forEach((el) => {
+					const key = el.dataset.i18n;
+					if (key && dict[key] !== undefined) {
+						el.textContent = dict[key];
+					}
+				});
+
+				// Aktualizácia dynamic cards
+				document.querySelectorAll('[data-card-index]').forEach((card) => {
+					const i = Number(card.dataset.cardIndex);
+					const item = dict.cards?.[i];
+					if (item) {
+						const titleEl = card.querySelector('[data-card-title]');
+						const bodyEl = card.querySelector('[data-card-body]');
+						if (titleEl) titleEl.textContent = item.title;
+						if (bodyEl) bodyEl.textContent = item.body;
+					}
+				});
+
+				// Aktualizácia dynamic list terms
+				document.querySelectorAll('[data-term-index]').forEach((li) => {
+					const i = Number(li.dataset.termIndex);
+					const item = dict.terms?.[i];
+					if (item) {
+						const labelEl = li.querySelector('[data-term-label]');
+						const textEl = li.querySelector('[data-term-text]');
+						if (labelEl) labelEl.textContent = item.label;
+						if (textEl) textEl.textContent = item.text;
+					}
+				});
+
+				// Aktualizácia dynamic text pre konkrétne issues (idúce z /issues/[id])
+				document.querySelectorAll('[data-issue-trans]').forEach((el) => {
+					const key = el.dataset.issueTrans;
+					if (key && dict[key] !== undefined) {
+						el.innerHTML = dict[key];
+					}
+				});
+
+				buttons.forEach((btn) => {
+					btn.classList.toggle('active', btn.dataset.lang === lang);
+				});
+			}
+
+			buttons.forEach((btn) => {
+				btn.addEventListener('click', () => {
+					const chosen = btn.dataset.lang || 'en';
+					localStorage.setItem('mathaeata_lang_manual', chosen);
+					applyLang(chosen);
+				});
+			});
+
+			const manualLang = localStorage.getItem('mathaeata_lang_manual');
+			if (manualLang && translations[manualLang]) {
+				applyLang(manualLang);
+			} else {
+				const navLang = (navigator.language || '').toLowerCase();
+				if (navLang.startsWith('de')) applyLang('de');
+				else if (navLang.startsWith('cs')) applyLang('cs');
+				else if (navLang.startsWith('fr')) applyLang('fr');
+				else if (navLang.startsWith('es')) applyLang('es');
+				else applyLang('en');
+
+				fetch('/cdn-cgi/trace')
+					.then((res) => (res.ok ? res.text() : ''))
+					.then((txt) => {
+						if (localStorage.getItem('mathaeata_lang_manual')) return;
+						const match = txt.match(/loc=([A-Z]{2})/);
+						const code = match?.[1];
+						if (code && countryMap[code]) {
+							applyLang(countryMap[code]);
+						}
+					})
+					.catch(() => {});
+			}
+		</script>
+
+		<style is:global>
+			:root {
+				--bg: #efece4;
+				--surface: #f7f5ef;
+				--ink: #090909;
+				--muted: #3c3c38;
+				--signal: #e62e00;
+				--line: #090909;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font-family: 'Courier New', Courier, ui-monospace, SFMono-Regular, Menlo, Monaco,
+					monospace;
+				line-height: 1.5;
+			}
+
+			.sheet {
+				max-width: 1320px;
+				margin: 0 auto;
+				background: var(--surface);
+				border-left: 4px solid var(--line);
+				border-right: 4px solid var(--line);
+			}
+
+			.masthead-bar {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1rem;
+				padding: 1.25rem;
+				border-bottom: 4px solid var(--line);
+				background: var(--bg);
+			}
+
+			.brand-wrap {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 1.5rem;
+			}
+
+			.logo-link {
+				display: inline-block;
+				text-decoration: none;
+			}
+
+			.logo-img {
+				display: block;
+				max-width: 380px;
+				height: auto;
+			}
+
+			.badge {
+				font-size: 0.72rem;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				background: var(--ink);
+				color: var(--surface);
+				padding: 0.35rem 0.6rem;
+			}
+
+			.header-right {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 1.5rem;
+			}
+
+			.nav-strip {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1.25rem;
+			}
+
+			.nav-strip a {
+				color: var(--ink);
+				text-decoration: none;
+				font-weight: 800;
+				font-size: 0.85rem;
+			}
+
+			.nav-strip a:hover {
+				color: var(--signal);
+				text-decoration: underline;
+			}
+
+			.lang-switch {
+				display: inline-flex;
+				border: 2.2px solid var(--line);
+				background: var(--surface);
+			}
+
+			.lang-btn {
+				border: none;
+				border-right: 2.2px solid var(--line);
+				background: transparent;
+				color: var(--ink);
+				font-family: inherit;
+				font-size: 0.75rem;
+				font-weight: 900;
+				padding: 0.3rem 0.6rem;
+				cursor: pointer;
+			}
+
+			.lang-btn:last-child {
+				border-right: none;
+			}
+
+			.lang-btn.active {
+				background: var(--signal);
+				color: #ffffff;
+			}
+
+			.foot-bar {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6rem;
+				padding: 1rem 1.25rem;
+				background: var(--ink);
+				color: var(--surface);
+				font-size: 0.78rem;
+				font-weight: 700;
+				letter-spacing: 0.05em;
+			}
+
+			@media (max-width: 900px) {
+				.masthead-bar {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+
+				.header-right {
+					width: 100%;
+					justify-content: space-between;
+				}
+
+				.logo-img {
+					max-width: 260px;
+				}
+			}
+		</style>
+	</body>
+</html>
