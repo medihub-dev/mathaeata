@@ -1,517 +1,88 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 
-type Lang = 'en' | 'de' | 'cs' | 'fr' | 'es';
+const pageTitle = 'MATHAEATA JOURNAL — Poetry, Art & Formal Creation';
+const pageDescription =
+	'International journal of mathematical poetry, mathematical art, STEM Essays, studies, and formal creation. Submissions at mathaeata.submissions@gmail.com.';
 
-interface CardItem {
-	title: string;
-	body: string;
-}
-
-interface TermItem {
-	label: string;
-	text: string;
-}
-
-interface TranslationDict {
-	pageTitle: string;
-	pageDescription: string;
-	logo: string;
-	badge: string;
-	navManifesto: string;
-	navSubmissions: string;
-	navMasthead: string;
-	eyebrow: string;
-	h1Line1: string;
-	h1Line2: string;
-	h1Line3: string;
-	heroStatement: string;
-	ctaSubmit: string;
-	ctaManifesto: string;
-	metaJournalLabel: string;
-	metaFocusLabel: string;
-	metaFocusValue: string;
-	metaSubLabel: string;
-	metaAxiomLabel: string;
-	manifestoTitle: string;
-	cards: CardItem[];
-	issueSectionTitle: string;
-	issueTitle: string;
-	issueOneCode: string;
-	issueOneStatus: string;
-	issueOneNote: string;
-	issueOneLink: string;
-	subTitle: string;
-	subLead: string;
-	subBody: string;
-	terms: TermItem[];
-	sendToLabel: string;
-	subNote: string;
-	mastheadTitle: string;
-	roleEditor: string;
-	rolePub: string;
-	roleSub: string;
-	footFocus: string;
-	footEditor: string;
-}
-
-const translations: Record<Lang, TranslationDict> = {
-	en: {
-		pageTitle: 'MATHAEATA JOURNAL — Poetry, Art & Formal Creation',
-		pageDescription:
-			'International journal of mathematical poetry, mathematical art, STEM Essays, studies, and formal creation. Call for unpublished mathematical poetry, art, essays and translations at mathaeata.submissions@gmail.com.',
-		logo: 'MATHAEATA JOURNAL',
-		badge: 'MATHEMATICAL POETRY · ART · CREATION',
-		navManifesto: '01 MANIFESTO',
-		navSubmissions: '02 SUBMISSIONS',
-		navMasthead: '03 MASTHEAD',
-		eyebrow: 'EVERY OBJECT, THOUGHT, ACT, AND WORK IS MATHEMATICAL',
-		h1Line1: 'MATHEMATICS',
-		h1Line2: 'IS REALITY.',
-		h1Line3: 'FORM IS TENSION.',
-		heroStatement:
-			'MATHAEATA JOURNAL is an international forum for mathematical poetry, mathematical art, and formal creation. In our practice, mathematical poetry names a way of working in which mathematical notation is made visible within a poem—not a claim that other poetry stands outside mathematics, nor a demand that every line act as a classroom proof.',
-		ctaSubmit: 'SUBMIT UNPUBLISHED POETRY →',
-		ctaManifesto: 'READ MANIFESTO',
-		metaJournalLabel: 'JOURNAL',
-		metaFocusLabel: 'FOCUS',
-		metaFocusValue: 'MATHEMATICAL POETRY & ART',
-		metaSubLabel: 'SUBMISSIONS',
-		metaAxiomLabel: 'AXIOM // TRANSFORMATION',
-		manifestoTitle: 'MANIFESTO — LOGIC OF MAKING & POETIC STRUCTURE',
-		cards: [
-			{
-				title: 'I. REALITY & VISIBLE NOTATION',
-				body: 'Every object, thought, action, and artwork exists within a network of mathematical relations, whether recognized or left unspoken. A work does not become more mathematical merely by displaying a recognizable formula, and equations need not stay bound to their original identity when transformed into verse or visual matter: the expression may shift while its mathematical ground remains.',
-			},
-			{
-				title: 'II. DETERMINISM, CHANCE & RUPTURE',
-				body: 'Processes unfold deterministically even when outcomes are unforeseen and an author’s knowledge of governing relations is always partial. Structure is not a cage against freedom; constraint sharpens choice, weight, and resonance. True agency lives both in constructing a system and in knowing the exact moment to break or interrupt it—as architect and saboteur at once.',
-			},
-			{
-				title: 'III. POEM, EQUATION, IMAGE, ACT',
-				body: 'Different practices—poetry, visual art, notation, diagrams, material gestures—can share a rule, an operation, or a transformation without sharing a single surface form. No repetition is identical across time, space, or medium; each recurrence enters a new field of relations and opens fresh meaning for the reader.',
-			},
-			{
-				title: 'IV. FORMS & OPERATIONS',
-				body: 'We welcome work across vectors, matrices, series, limits, calculus, geometry, topology, number theory, logic, recursion, omission, substitution, and hybrid visual-textual scores—where formal rigor and lived human pressure collide without false polish.',
-			},
-		],
-		issueSectionTitle: '02 ISSUES (PDF)',
-		issueTitle: 'ISSUE 01 — PDF EDITION',
-		issueOneCode: 'ISSUE 01',
-		issueOneStatus: 'TARGET: 18.12.2026',
-		issueOneNote: 'Edited by Radoslav Rochallyi. Bilingual & multilingual PDF archive.',
-		issueOneLink: 'OPEN ISSUE 01 →',
-		subTitle: 'CALL FOR SUBMISSIONS — UNPUBLISHED MATHEMATICAL/STEM POETRY, ART, ESSAYS',
-		subLead:
-			'MATHAEATA JOURNAL invites previously unpublished mathematical poetry from writers and artists worldwide.',
-		subBody:
-			'Send poems that make mathematical notation visible, work through formal or structural rules, or test the boundary between mathematical relation, visual layout, and poetic language. Works may be driven by equations, sequences, vectors, matrices, set or logical structures, geometric/topological form, or deliberate structural shifts.',
-		terms: [
-			{
-				label: 'ORIGINALITY:',
-				text: 'Submissions must be previously unpublished (not in print, online journals, or public collections at the time of consideration).',
-			},
-			{
-				label: 'FORMATS:',
-				text: 'Text poems, visual/typographic or notation-heavy poems, and concise notes on structural or mathematical operations if helpful.',
-			},
-			{
-				label: 'LANGUAGE:',
-				text: 'Every work must be submitted in at least two languages! English + Translation. You are responsible for obtaining the translations yourselves. This applies to poems, as well as descriptions of paintings, graphic works, and objects. Likewise, the author’s biography must be provided in at least two languages.',
-			},
-			{
-				label: 'RIGHTS:',
-				text: 'First publication rights for MATHAEATA JOURNAL; rights revert to the author upon publication with attribution.',
-			},
-		],
-		sendToLabel: 'SEND UNPUBLISHED WORK BY 18.12.2026',
-		subNote:
-			'Include your poem(s), a short bio, and the title(s) in your email. Every work must be submitted in at least two languages! Please keep work unpublished while under review.',
-		mastheadTitle: 'MASTHEAD',
-		roleEditor: 'EDITOR-IN-CHIEF',
-		rolePub: 'PUBLICATION',
-		roleSub: 'SUBMISSIONS',
-		footFocus: 'MATHEMATICAL POETRY & CREATION',
-		footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
+const cards = [
+	{
+		title: 'I. REALITY & VISIBLE NOTATION',
+		body: 'Every object, thought, action, and artwork exists within a network of mathematical relations, whether recognized or left unspoken. A work does not become more mathematical merely by displaying a recognizable formula, and equations need not stay bound to their original identity when transformed into verse or visual matter: the expression may shift while its mathematical ground remains.',
 	},
-	de: {
-		pageTitle: 'MATHAEATA JOURNAL — Poesie, Kunst & Formales Schaffen',
-		pageDescription:
-			'Internationale Zeitschrift für mathematische Poesie, mathematische Kunst, MINT-Essays, Studien und formales Schaffen. Einsendungen an mathaeata.submissions@gmail.com.',
-		logo: 'MATHAEATA JOURNAL',
-		badge: 'MATHEMATISCHE POESIE · KUNST · SCHAFFEN',
-		navManifesto: '01 MANIFEST',
-		navSubmissions: '02 EINSENDUNGEN',
-		navMasthead: '03 MASTHEAD',
-		eyebrow: 'JEDES OBJEKT, JEDER GEDANKE, JEDE HANDLUNG UND JEDES WERK IST MATHEMATISCH',
-		h1Line1: 'MATHEMATIK',
-		h1Line2: 'IST REALITÄT.',
-		h1Line3: 'FORM IST SPANNUNG.',
-		heroStatement:
-			'MATHAEATA JOURNAL ist ein internationales Forum für mathematische Poesie, mathematische Kunst und formales Schaffen. In unserer Praxis bezeichnet mathematische Poesie eine Arbeitsweise, bei der mathematische Notation im Gedicht sichtbar gemacht wird – nicht die Behauptung, andere Poesie stehe außerhalb der Mathematik, und nicht die Forderung, jede Zeile sei ein Schulbeweis.',
-		ctaSubmit: 'UNVERÖFFENTLICHTE POESIE SENDEN →',
-		ctaManifesto: 'MANIFEST LESEN',
-		metaJournalLabel: 'ZEITSCHRIFT',
-		metaFocusLabel: 'SCHWERPUNKT',
-		metaFocusValue: 'MATHEMATISCHE POESIE & KUNST',
-		metaSubLabel: 'EINSENDUNGEN',
-		metaAxiomLabel: 'AXIOM // TRANSFORMATION',
-		manifestoTitle: 'MANIFEST — LOGIK DES MACHENS & POETISCHE STRUKTUR',
-		cards: [
-			{
-				title: 'I. REALITÄT & SICHTBARE NOTATION',
-				body: 'Jedes Objekt, jeder Gedanke, jede Handlung und jedes Kunstwerk existiert in einem Geflecht mathematischer Relationen – erkannt oder unausgesprochen. Ein Werk wird nicht schon dadurch mathematischer, dass es eine erkennbare Formel zeigt, und Gleichungen müssen bei der Überführung in Vers oder Bild nicht an ihrer ursprünglichen Identität festhalten: Der Ausdruck kann sich verschieben, während sein mathematischer Grund bleibt.',
-			},
-			{
-				title: 'II. DETERMINISMUS, ZUFALL & BRUCH',
-				body: 'Prozesse verlaufen deterministisch, selbst wenn Ergebnisse unvorhergesehen sind und das Wissen des Autors über die bestimmenden Relationen stets unvollständig bleibt. Struktur ist kein Käfig gegen Freiheit; Begrenzung schärft Wahl, Gewicht und Resonanz. Echte Freiheit liegt sowohl im Entwurf eines Systems als auch im Wissen um den genauen Moment des Bruchs – als Architekt und Saboteur zugleich.',
-			},
-			{
-				title: 'III. GEDICHT, GLEICHUNG, BILD, AKT',
-				body: 'Unterschiedliche Praktiken – Poesie, bildende Kunst, Notation, Diagramme, materielle Gesten – können eine Regel, eine Operation oder eine Transformation teilen, ohne dieselbe Oberflächenform zu haben. Keine Wiederholung ist in Zeit, Raum oder Medium identisch; jede Wiederkehr tritt in ein neues Beziehungsfeld ein und öffnet neuen Sinn.',
-			},
-			{
-				title: 'IV. FORMEN & OPERATIONEN',
-				body: 'Willkommen sind Arbeiten mit Vektoren, Matrizen, Reihen, Grenzwerten, Analysis, Geometrie, Topologie, Zahlentheorie, Logik, Rekursion, Auslassung, Substitution sowie hybride visuell-textuelle Partituren – dort, wo formale Strenge und gelebter Druck ohne glatte Beschönigung aufeinanderprallen.',
-			},
-		],
-		issueSectionTitle: '02 AUSGABEN (PDF)',
-		issueTitle: 'AUSGABE 01 — PDF-EDITION',
-		issueOneCode: 'AUSGABE 01',
-		issueOneStatus: 'ZIEL: 18.12.2026',
-		issueOneNote: 'Herausgegeben von Radoslav Rochallyi. Mehrsprachiges PDF-Archiv.',
-		issueOneLink: 'AUSGABE 01 ÖFFNEN →',
-		subTitle: 'AUFRUF ZU EINSENDUNGEN — UNVERÖFFENTLICHTE MATHEMATISCHE / MINT-POESIE, KUNST, ESSAYS',
-		subLead:
-			'MATHAEATA JOURNAL lädt Autorinnen, Autoren und Künstler weltweit ein, bislang unveröffentlichte mathematische Poesie einzureichen.',
-		subBody:
-			'Senden Sie Gedichte, die mathematische Notation sichtbar machen, mit formalen oder strukturellen Regeln arbeiten oder die Grenze zwischen mathematischer Relation, Satzbild und poetischer Sprache erproben. Arbeiten können auf Gleichungen, Folgen, Vektoren, Matrizen, Mengen- oder Logikstrukturen, geometrischer/topologischer Form oder bewussten Strukturbrüchen beruhen.',
-		terms: [
-			{
-				label: 'ORIGINALITÄT:',
-				text: 'Einsendungen müssen unveröffentlicht sein (weder gedruckt noch in Online-Zeitschriften oder öffentlichen Sammlungen erschienen).',
-			},
-			{
-				label: 'FORMATE:',
-				text: 'Textgedichte, visuelle/typografische oder notationsreiche Gedichte sowie bei Bedarf knappe Hinweise zu strukturellen oder mathematischen Operationen.',
-			},
-			{
-				label: 'SPRACHE:',
-				text: 'Jede Arbeit muss in mindestens zwei Sprachen eingereicht werden! Englisch + Übersetzung. Für die Beschaffung der Übersetzungen sind Sie selbst verantwortlich. Dies gilt für Gedichte ebenso wie für Beschreibungen von Gemälden, grafischen Arbeiten und Objekten. Ebenso muss die Biografie des Autors in mindestens zwei Sprachen vorgelegt werden.',
-			},
-			{
-				label: 'RECHTE:',
-				text: 'Erstveröffentlichungsrecht für MATHAEATA JOURNAL; nach der Veröffentlichung fallen die Rechte mit Namensnennung an die Autorin bzw. den Autor zurück.',
-			},
-		],
-		sendToLabel: 'UNVERÖFFENTLICHTE ARBEITEN BIS 18.12.2026 SENDEN',
-		subNote:
-			'Fügen Sie Ihrer E-Mail Gedicht(e), eine kurze Biografie und den/die Titel bei. Jede Arbeit muss in mindestens zwei Sprachen eingereicht werden! Bitte halten Sie die Texte während der Prüfung unveröffentlicht.',
-		mastheadTitle: 'MASTHEAD',
-		roleEditor: 'EDITOR-IN-CHIEF',
-		rolePub: 'PUBLIKATION',
-		roleSub: 'EINSENDUNGEN',
-		footFocus: 'MATHEMATISCHE POESIE & SCHAFFEN',
-		footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
+	{
+		title: 'II. DETERMINISM, CHANCE & RUPTURE',
+		body: 'Processes unfold deterministically even when outcomes are unforeseen and an author’s knowledge of governing relations is always partial. Structure is not a cage against freedom; constraint sharpens choice, weight, and resonance. True agency lives both in constructing a system and in knowing the exact moment to break or interrupt it—as architect and saboteur at once.',
 	},
-	cs: {
-		pageTitle: 'MATHAEATA JOURNAL — Poezie, umění a formální tvorba',
-		pageDescription:
-			'Mezinárodní revue pro matematickou poezii, matematické umění, STEM eseje, studie a formální tvorbu. Příspěvky na mathaeata.submissions@gmail.com.',
-		logo: 'MATHAEATA JOURNAL',
-		badge: 'MATEMATICKÁ POEZIE · UMĚNÍ · TVORBA',
-		navManifesto: '01 MANIFEST',
-		navSubmissions: '02 PŘÍSPĚVKY',
-		navMasthead: '03 MASTHEAD',
-		eyebrow: 'KAŽDÝ OBJEKT, MYŠLENKA, ČIN I DÍLO JE MATEMATICKÉ',
-		h1Line1: 'MATEMATIKA',
-		h1Line2: 'JE REALITA.',
-		h1Line3: 'FORMA JE NAPĚTÍ.',
-		heroStatement:
-			'MATHAEATA JOURNAL je mezinárodní prostor pro matematickou poezii, matematické umění a formální tvorbu. V naší praxi označuje matematická poezie způsob práce, při němž je v básni zviditelněna matematická notace – nikoli tvrzení, že jiná poezie stojí mimo matematiku, ani požadavek, aby každý verš byl školním důkazem.',
-		ctaSubmit: 'POSLAT NEPUBLIKOVANOU POEZII →',
-		ctaManifesto: 'ČÍST MANIFEST',
-		metaJournalLabel: 'REVUE',
-		metaFocusLabel: 'ZAMĚŘENÍ',
-		metaFocusValue: 'MATEMATICKÁ POEZIE & UMĚNÍ',
-		metaSubLabel: 'PŘÍSPĚVKY',
-		metaAxiomLabel: 'AXIOM // TRANSFORMACE',
-		manifestoTitle: 'MANIFEST — LOGIKA TVORBY & POETICKÁ STRUKTURA',
-		cards: [
-			{
-				title: 'I. REALITA & VIDITELNÁ NOTACE',
-				body: 'Každý objekt, myšlenka, čin i umělecké dílo existuje v síti matematických vztahů, ať už jsou rozpoznány nebo zůstávají nevysloveny. Dílo se nestává matematickým jen tím, že obsahuje rozpoznatelný vzorec, a rovnice nemusí při proměně ve verš či obraz držet svou původní identitu: výraz se může posunout, zatímco jeho matematický základ zůstává.',
-			},
-			{
-				title: 'II. DETERMINISMUS, NÁHODA & ZLOM',
-				body: 'Procesy probíhají deterministicky, i když výsledky nejsou předvídatelné a autorovo poznání vztahů, které dílo utvářejí, je vždy částečné. Struktura není klecí proti svobodě; omezení zostřuje volbu, váhu a rezonanci. Skutečná svoboda spočívá jak v utváření systému, tak ve schopnosti rozpoznat přesný okamžik jeho narušení – jako architekt i sabotér zároveň.',
-			},
-			{
-				title: 'III. BÁSEŇ, ROVNICE, OBRAZ, AKT',
-				body: 'Různé tvůrčí praxe – poezie, výtvarné umění, notace, diagramy, materiální gesta – mohou sdílet pravidlo, operaci nebo transformaci, aniž by sdílely stejnou vnější podobu. Žádné opakování není v čase, prostoru ani médiu totožné; každý návrat vstupuje do nového pole vztahů a otevírá nový význam.',
-			},
-			{
-				title: 'IV. FORMY & OPERACE',
-				body: 'Vítáme tvorbu pracující s vektory, maticemi, řadami, limitami, analýzou, geometrií, topologií, teorií čísel, logikou, rekurzí, vynecháním, substitucí i hybridními vizuálně-textovými partiturami – tam, kde se formální přísnost a prožitý tlak střetávají bez falešného uhlazování.',
-			},
-		],
-		issueSectionTitle: '02 ČÍSLA (PDF)',
-		issueTitle: 'ČÍSLO 01 — PDF EDICE',
-		issueOneCode: 'ČÍSLO 01',
-		issueOneStatus: 'CÍL: 18.12.2026',
-		issueOneNote: 'Editoval Radoslav Rochallyi. Vícejazyčný PDF archiv.',
-		issueOneLink: 'OTEVŘÍT ČÍSLO 01 →',
-		subTitle: 'VÝZVA K ZASÍLÁNÍ PŘÍSPĚVKŮ — NEPUBLIKOVANÁ MATEMATICKÁ / STEM POEZIE, UMĚNÍ, ESEJE',
-		subLead:
-			'MATHAEATA JOURNAL zve autorky, autory a umělce z celého světa k zaslání dosud nepublikované matematické poezie.',
-		subBody:
-			'Pošlete básně, které zviditelňují matematickou notaci, pracují s formálními či strukturálními pravidly nebo zkoumají hranici mezi matematickým vztahem, sazbou a básnickým jazykem. Texty mohou vycházet z rovnic, posloupností, vektorů, matic, množinových či logických struktur, geometrické/topologické formy nebo vědomých strukturálních posunů.',
-		terms: [
-			{
-				label: 'PŮVODNOST:',
-				text: 'Příspěvky musí být dosud nepublikované (nevyšly tiskem, v online časopisech ani ve veřejných sbírkách).',
-			},
-			{
-				label: 'FORMÁTY:',
-				text: 'Textové básně, vizuální/typografické či notačně bohaté básně a případně stručné poznámky ke strukturálním nebo matematickým operacím.',
-			},
-			{
-				label: 'JAZYK:',
-				text: 'Každé dílo musí být zasláno alespoň ve dvou jazycích! Angličtina + překlad. Za zajištění překladů odpovídáte sami. To platí pro básně i pro popisy maleb, grafických prací a objektů. Stejně tak musí být autorův životopis dodán alespoň ve dvou jazycích.',
-			},
-			{
-				label: 'PRÁVA:',
-				text: 'Právo prvního zveřejnění pro MATHAEATA JOURNAL; po vydání se práva s uvedením autorství vracejí autorovi.',
-			},
-		],
-		sendToLabel: 'NEPUBLIKOVANÉ PRÁCE POSÍLEJTE DO 18.12.2026',
-		subNote:
-			'V e-mailu uveďte název/názvy, přiložte báseň či básně a krátké bio. Každé dílo musí být zasláno alespoň ve dvou jazycích! Během posuzování prosím texty nikde jinde nezveřejňujte.',
-		mastheadTitle: 'MASTHEAD',
-		roleEditor: 'EDITOR-IN-CHIEF',
-		rolePub: 'PUBLIKACE',
-		roleSub: 'PŘÍSPĚVKY',
-		footFocus: 'MATEMATICKÁ POEZIE & TVORBA',
-		footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
+	{
+		title: 'III. POEM, EQUATION, IMAGE, ACT',
+		body: 'Different practices—poetry, visual art, notation, diagrams, material gestures—can share a rule, an operation, or a transformation without sharing a single surface form. No repetition is identical across time, space, or medium; each recurrence enters a new field of relations and opens fresh meaning for the reader.',
 	},
-	fr: {
-		pageTitle: 'MATHAEATA JOURNAL — Poésie, art & création formelle',
-		pageDescription:
-			'Revue internationale de poésie mathématique, d’art mathématique, d’essais STEM, d’études et de création formelle. Contact : mathaeata.submissions@gmail.com.',
-		logo: 'MATHAEATA JOURNAL',
-		badge: 'POÉSIE MATHÉMATIQUE · ART · CRÉATION',
-		navManifesto: '01 MANIFESTE',
-		navSubmissions: '02 SOUMISSIONS',
-		navMasthead: '03 MASTHEAD',
-		eyebrow: 'CHAQUE OBJET, PENSÉE, ACTE ET ŒUVRE EST MATHÉMATIQUE',
-		h1Line1: 'LES MATHÉMATIQUES',
-		h1Line2: 'SONT LA RÉALITÉ.',
-		h1Line3: 'LA FORME EST TENSION.',
-		heroStatement:
-			'MATHAEATA JOURNAL est une revue internationale dédiée à la poésie mathématique, à l’art mathématique et à la création formelle. Dans notre pratique, la poésie mathématique désigne une manière de travailler où la notation mathématique est rendue visible dans le poème – sans affirmer que le reste de la poésie serait hors des mathématiques ni exiger que chaque vers soit une démonstration.',
-		ctaSubmit: 'SOUMETTRE DE LA POÉSIE INÉDITE →',
-		ctaManifesto: 'LIRE LE MANIFESTE',
-		metaJournalLabel: 'REVUE',
-		metaFocusLabel: 'ORIENTATION',
-		metaFocusValue: 'POÉSIE MATHÉMATIQUE & ART',
-		metaSubLabel: 'SOUMISSIONS',
-		metaAxiomLabel: 'AXIOME // TRANSFORMATION',
-		manifestoTitle: 'MANIFESTE — LOGIQUE DE LA FABRIQUE & STRUCTURE POÉTIQUE',
-		cards: [
-			{
-				title: 'I. RÉALITÉ & NOTATION VISIBLE',
-				body: 'Chaque objet, pensée, acte et œuvre d’art s’inscrit dans un réseau de relations mathématiques, qu’elles soient perçues ou laissées implicites. Une œuvre ne devient pas plus mathématique par la seule présence d’une formule reconnaissable, et une équation n’a pas à garder son identité initiale lorsqu’elle passe au vers ou à la matière : l’expression peut se déplacer tandis que le fond mathématique demeure.',
-			},
-			{
-				title: 'II. DÉTERMINISME, HASARD & RUPTURE',
-				body: 'Les processus se déploient de façon déterministe même lorsque l’issue est imprévue et que la connaissance des relations à l’œuvre reste partielle. La contrainte n’est pas une prison opposée à la liberté : elle aiguise le choix, le poids et la résonance. La liberté tient autant à bâtir un système qu’à savoir quand le rompre – architecte et saboteur à la fois.',
-			},
-			{
-				title: 'III. POÈME, ÉQUATION, IMAGE, ACTE',
-				body: 'Différentes pratiques – poésie, arts visuels, notation, schémas, gestes matériels – peuvent partager une règle, une opération ou une transformation sans partager la même forme de surface. Aucune répétition n’est identique dans le temps, l’espace ou le médium ; chaque retour ouvre un champ de relations et de sens nouveau.',
-			},
-			{
-				title: 'IV. FORMES & OPÉRATIONS',
-				body: 'Nous accueillons les œuvres mobilisant vecteurs, matrices, suites, limites, calcul, géométrie, topologie, théorie des nombres, logique, récursion, omission, substitution et partitions hybrides texte-image – là où rigueur formelle et tension vécue se rencontrent sans artifice.',
-			},
-		],
-		issueSectionTitle: '02 NUMÉROS (PDF)',
-		issueTitle: 'NUMÉRO 01 — ÉDITION PDF',
-		issueOneCode: 'NUMÉRO 01',
-		issueOneStatus: 'OBJECTIF : 18.12.2026',
-		issueOneNote: 'Édité par Radoslav Rochallyi. Archive PDF multilingue.',
-		issueOneLink: 'OUVRIR LE NUMÉRO 01 →',
-		subTitle: 'APPEL À SOUMISSIONS — POÉSIE MATHÉMATIQUE / STEM, ART, ESSAIS INÉDITS',
-		subLead:
-			'MATHAEATA JOURNAL invite les poètes et artistes du monde entier à soumettre de la poésie mathématique inédite.',
-		subBody:
-			'Envoyez des poèmes qui rendent visible la notation mathématique, travaillent avec des règles formelles ou structurelles, ou interrogent la frontière entre relation mathématique, mise en page et langage poétique. Les textes peuvent s’appuyer sur des équations, suites, vecteurs, matrices, structures ensemblistes ou logiques, formes géométriques/topologiques ou déplacements structurels.',
-		terms: [
-			{
-				label: 'INÉDIT :',
-				text: 'Les textes soumis doivent être strictement inédits (non publiés sur papier, en revue en ligne ou en recueil public).',
-			},
-			{
-				label: 'FORMATS :',
-				text: 'Poèmes textuels, poèmes visuels/typographiques ou riches en notations, accompagnés si utile de brèves notes sur les opérations formelles ou mathématiques.',
-			},
-			{
-				label: 'LANGUE :',
-				text: 'Chaque œuvre doit être soumise en au moins deux langues ! Anglais + Traduction. Vous êtes responsables d’obtenir vous-mêmes les traductions. Cela s’applique aux poèmes ainsi qu’aux descriptions de peintures, d’œuvres graphiques et d’objets. De même, la biographie de l’auteur doit être fournie en au moins deux langues.',
-			},
-			{
-				label: 'DROITS :',
-				text: 'Droits de première publication pour MATHAEATA JOURNAL ; les droits reviennent à l’auteur après parution avec mention de la revue.',
-			},
-		],
-		sendToLabel: 'ENVOYER LES TEXTES INÉDITS JUSQU’AU 18.12.2026',
-		subNote:
-			'Indiquez le(s) titre(s), joignez votre/vos poème(s) et une courte notice biographique. Chaque œuvre doit être soumise en au moins deux langues ! Merci de garder les textes inédits pendant la lecture.',
-		mastheadTitle: 'MASTHEAD',
-		roleEditor: 'EDITOR-IN-CHIEF',
-		rolePub: 'REVUE',
-		roleSub: 'SOUMISSIONS',
-		footFocus: 'POÉSIE MATHÉMATIQUE & CRÉATION',
-		footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
+	{
+		title: 'IV. FORMS & OPERATIONS',
+		body: 'We welcome work across vectors, matrices, series, limits, calculus, geometry, topology, number theory, logic, recursion, omission, substitution, and hybrid visual-textual scores—where formal rigor and lived human pressure collide without false polish.',
 	},
-	es: {
-		pageTitle: 'MATHAEATA JOURNAL — Poesía, arte y creación formal',
-		pageDescription:
-			'Revista internacional de poesía matemática, arte matemático, ensayos STEM, estudios y creación formal. Contacto: mathaeata.submissions@gmail.com.',
-		logo: 'MATHAEATA JOURNAL',
-		badge: 'POESÍA MATEMÁTICA · ARTE · CREACIÓN',
-		navManifesto: '01 MANIFIESTO',
-		navSubmissions: '02 ENVÍOS',
-		navMasthead: '03 MASTHEAD',
-		eyebrow: 'CADA OBJETO, PENSAMIENTO, ACTO Y OBRA ES MATEMÁTICO',
-		h1Line1: 'LAS MATEMÁTICAS',
-		h1Line2: 'SON REALIDAD.',
-		h1Line3: 'LA FORMA ES TENSIÓN.',
-		heroStatement:
-			'MATHAEATA JOURNAL es un espacio internacional para la poesía matemática, el arte matemático y la creación formal. En nuestra práctica, la poesía matemática nombra un modo de trabajo en el que la notación matemática se hace visible dentro del poema – no la afirmación de que otra poesía quede fuera de las matemáticas ni la exigencia de que cada verso sea una demostración.',
-		ctaSubmit: 'ENVIAR POESÍA INÉDITA →',
-		ctaManifesto: 'LEER MANIFIESTO',
-		metaJournalLabel: 'REVISTA',
-		metaFocusLabel: 'ENFOQUE',
-		metaFocusValue: 'POESÍA MATEMÁTICA & ARTE',
-		metaSubLabel: 'ENVÍOS',
-		metaAxiomLabel: 'AXIOMA // TRANSFORMACIÓN',
-		manifestoTitle: 'MANIFIESTO — LÓGICA DEL HACER & ESTRUCTURA POÉTICA',
-		cards: [
-			{
-				title: 'I. REALIDAD & NOTACIÓN VISIBLE',
-				body: 'Cada objeto, pensamiento, acto y obra existe dentro de una red de relaciones matemáticas, ya sean reconocidas o queden implícitas. Una obra no se vuelve más matemática solo por mostrar una fórmula reconocible, ni una ecuación tiene que conservar su identidad original al pasar al verso o a la materia: la expresión puede desplazarse mientras permanece su base matemática.',
-			},
-			{
-				title: 'II. DETERMINISMO, AZAR & RUPTURA',
-				body: 'Los procesos se despliegan de forma determinista incluso cuando los resultados son imprevistos y el conocimiento del autor sobre las relaciones que rigen la obra es siempre parcial. La estructura no es una jaula frente a la libertad; el límite agudiza la elección, el peso y la resonancia. La libertad está tanto en construir un sistema como en saber cuándo romperlo – como arquitecto y saboteador a la vez.',
-			},
-			{
-				title: 'III. POEMA, ECUACIÓN, IMAGEN, ACTO',
-				body: 'Distintas prácticas – poesía, artes visuales, notación, diagramas, gestos materiales – pueden compartir una regla, una operación o una transformación sin compartir la misma forma superficial. Ninguna repetición es idéntica en el tiempo, el espacio o el medio; cada retorno entra en un nuevo campo de relaciones y abre nuevos sentidos.',
-			},
-			{
-				title: 'IV. FORMAS & OPERACIONES',
-				body: 'Acogemos obras que trabajan con vectores, matrices, series, límites, cálculo, geometría, topología, teoría de números, lógica, recursión, omisión, sustitución y partituras híbridas de texto e imagen – allí donde el rigor formal y la presión vivida chocan sin artificio.',
-			},
-		],
-		issueSectionTitle: '02 EDICIONES (PDF)',
-		issueTitle: 'EDICIÓN 01 — EDICIÓN PDF',
-		issueOneCode: 'NÚMERO 01',
-		issueOneStatus: 'META: 18.12.2026',
-		issueOneNote: 'Editado por Radoslav Rochallyi. Archivo PDF multilingüe.',
-		issueOneLink: 'ABRIR EDICIÓN 01 →',
-		subTitle: 'CONVOCATORIA DE ENVÍOS — POESÍA MATEMÁTICA / STEM, ARTE, ENSAYOS INÉDITOS',
-		subLead:
-			'MATHAEATA JOURNAL invita a poetas y artistas de todo el mundo a enviar poesía matemática inédita.',
-		subBody:
-			'Envía poemas que hagan visible la notación matemática, trabajen con reglas formales o estructurales o exploren el límite entre relación matemática, disposición tipográfica y lenguaje poético. Las obras pueden partir de ecuaciones, sucesiones, vectores, matrices, estructuras de conjuntos o lógica, formas geométricas/topológicas o desplazamientos estructurales.',
-		terms: [
-			{
-				label: 'ORIGINALIDAD:',
-				text: 'Los envíos deben ser inéditos (no publicados en formato impreso, revistas digitales ni colecciones públicas).',
-			},
-			{
-				label: 'FORMATOS:',
-				text: 'Poemas textuales, poemas visuales/tipográficos o con fuerte notación, y si resulta útil, notas breves sobre las operaciones formales o matemáticas.',
-			},
-			{
-				label: 'IDIOMA:',
-				text: '¡Cada obra debe enviarse en al menos dos idiomas! Inglés + Traducción. Ustedes son responsables de conseguir las traducciones por sí mismos. Esto se aplica tanto a los poemas como a las descripciones de pinturas, obras gráficas y objetos. Asimismo, la biografía del autor debe presentarse en al menos dos idiomas.',
-			},
-			{
-				label: 'DERECHOS:',
-				text: 'Derechos de primera publicación para MATHAEATA JOURNAL; tras la publicación los derechos vuelven al autor con la debida mención.',
-			},
-		],
-		sendToLabel: 'ENVIAR OBRAS INÉDITAS HASTA EL 18.12.2026',
-		subNote:
-			'Indica el título o títulos, adjunta tu poema o poemas y una breve nota biográfica. ¡Cada obra debe enviarse en al menos dos idiomas! Por favor, mantén las obras inéditas durante el proceso de lectura.',
-		mastheadTitle: 'MASTHEAD',
-		roleEditor: 'EDITOR-IN-CHIEF',
-		rolePub: 'PUBLICACIÓN',
-		roleSub: 'ENVÍOS',
-		footFocus: 'POESÍA MATEMÁTICA & CREACIÓN',
-		footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
-	},
-};
+];
 
-const countryToLang: Record<string, Lang> = {
-	DE: 'de',
-	AT: 'de',
-	CH: 'de',
-	CZ: 'cs',
-	FR: 'fr',
-	BE: 'fr',
-	LU: 'fr',
-	ES: 'es',
-};
-
-const defaultLang: Lang = 'en';
-const current = translations[defaultLang];
+const terms = [
+	{
+		label: 'ORIGINALITY:',
+		text: 'Submissions must be previously unpublished (not in print, online journals, or public collections at the time of consideration).',
+	},
+	{
+		label: 'FORMATS:',
+		text: 'Text poems, visual/typographic or notation-heavy poems, artwork/sculpture documentation or plates, essays/studies, and concise notes on structural or mathematical operations if helpful.',
+	},
+	{
+		label: 'LANGUAGE:',
+		text: 'All submissions, descriptions of works, and author biographies are published in English.',
+	},
+	{
+		label: 'RIGHTS:',
+		text: 'First publication rights for MATHAEATA JOURNAL; rights revert to the author upon publication with attribution.',
+	},
+];
 ---
 
-<PageLayout
-	title={current.pageTitle}
-	description={current.pageDescription}
-	translations={translations}
-	countryToLang={countryToLang}
-	defaultLang={defaultLang}
->
+<PageLayout title={pageTitle} description={pageDescription}>
 	<section class="hero-block">
 		<div class="hero-left">
-			<p class="eyebrow" data-i18n="eyebrow">{current.eyebrow}</p>
+			<p class="eyebrow">EVERY OBJECT, THOUGHT, ACT, AND WORK IS MATHEMATICAL</p>
 			<h1>
-				<span data-i18n="h1Line1">{current.h1Line1}</span><br />
-				<span data-i18n="h1Line2">{current.h1Line2}</span><br />
-				<span data-i18n="h1Line3">{current.h1Line3}</span>
+				MATHEMATICS<br />
+				IS REALITY.<br />
+				FORM IS TENSION.
 			</h1>
-			<p class="hero-statement" data-i18n="heroStatement">{current.heroStatement}</p>
+			<p class="hero-statement">
+				<strong>MATHAEATA JOURNAL</strong> is an international forum for mathematical poetry,
+				mathematical art, and formal creation. In our practice, <em>mathematical poetry</em> names
+				a way of working in which mathematical notation is made visible within a poem—not a claim
+				that other poetry stands outside mathematics, nor a demand that every line act as a
+				classroom proof.
+			</p>
 			<div class="hero-actions">
-				<a href="#submissions" class="action-btn hot" data-i18n="ctaSubmit">{current.ctaSubmit}</a>
-				<a href="#manifesto" class="action-btn" data-i18n="ctaManifesto">{current.ctaManifesto}</a>
+				<a href="#submissions" class="action-btn hot">SUBMIT UNPUBLISHED WORK →</a>
+				<a href="#manifesto" class="action-btn">READ MANIFESTO</a>
 			</div>
 		</div>
 
 		<aside class="hero-right">
 			<div class="cell">
-				<span class="cell-k" data-i18n="metaJournalLabel">{current.metaJournalLabel}</span>
-				<span class="cell-v" data-i18n="logo">{current.logo}</span>
+				<span class="cell-k">JOURNAL</span>
+				<span class="cell-v">MATHAEATA JOURNAL</span>
 			</div>
 			<div class="cell">
-				<span class="cell-k" data-i18n="metaFocusLabel">{current.metaFocusLabel}</span>
-				<span class="cell-v" data-i18n="metaFocusValue">{current.metaFocusValue}</span>
+				<span class="cell-k">FOCUS</span>
+				<span class="cell-v">MATHEMATICAL POETRY &amp; ART</span>
 			</div>
 			<div class="cell">
-				<span class="cell-k" data-i18n="metaSubLabel">{current.metaSubLabel}</span>
+				<span class="cell-k">SUBMISSIONS</span>
 				<a href="mailto:mathaeata.submissions@gmail.com" class="cell-link">
 					mathaeata.submissions@gmail.com
 				</a>
 			</div>
 			<div class="cell cell-dark">
-				<span class="cell-k" data-i18n="metaAxiomLabel">{current.metaAxiomLabel}</span>
+				<span class="cell-k">AXIOM // TRANSFORMATION</span>
 				<pre class="math-raw"><code>rule → structure → rupture
 identity(x) ⇝ poem(x)</code></pre>
 			</div>
@@ -521,15 +92,15 @@ identity(x) ⇝ poem(x)</code></pre>
 	<section id="manifesto" class="section-block">
 		<div class="section-head">
 			<span class="num">01</span>
-			<h2 data-i18n="manifestoTitle">{current.manifestoTitle}</h2>
+			<h2>MANIFESTO — LOGIC OF MAKING &amp; POETIC STRUCTURE</h2>
 		</div>
 
 		<div class="manifesto-grid">
 			{
-				current.cards.map((card, idx) => (
-					<article class="m-card" data-card-index={idx}>
-						<h3 data-card-title>{card.title}</h3>
-						<p data-card-body>{card.body}</p>
+				cards.map((card) => (
+					<article class="m-card">
+						<h3>{card.title}</h3>
+						<p>{card.body}</p>
 					</article>
 				))
 			}
@@ -539,19 +110,19 @@ identity(x) ⇝ poem(x)</code></pre>
 	<section id="issues" class="section-block">
 		<div class="section-head">
 			<span class="num">02</span>
-			<h2 data-i18n="issueSectionTitle">{current.issueSectionTitle}</h2>
+			<h2>ISSUES (PDF)</h2>
 		</div>
 
 		<div class="issues-grid">
 			<article class="issue-card">
 				<div class="issue-top">
-					<span class="badge" data-i18n="issueOneCode">{current.issueOneCode}</span>
-					<span class="issue-status" data-i18n="issueOneStatus">{current.issueOneStatus}</span>
+					<span class="badge">ISSUE 01</span>
+					<span class="issue-status">TARGET: 18.12.2026</span>
 				</div>
-				<h3 data-i18n="issueTitle">{current.issueTitle}</h3>
-				<p class="issue-note" data-i18n="issueOneNote">{current.issueOneNote}</p>
+				<h3>ISSUE 01 — PDF EDITION</h3>
+				<p class="issue-note">Edited by Radoslav Rochallyi. English PDF edition.</p>
 				<div class="issue-actions">
-					<a href="/issues/01" class="action-btn" data-i18n="issueOneLink">{current.issueOneLink}</a>
+					<a href="/issues/01" class="action-btn">OPEN ISSUE 01 →</a>
 				</div>
 			</article>
 		</div>
@@ -560,19 +131,26 @@ identity(x) ⇝ poem(x)</code></pre>
 	<section id="submissions" class="section-block sub-section">
 		<div class="section-head">
 			<span class="num">03</span>
-			<h2 data-i18n="subTitle">{current.subTitle}</h2>
+			<h2>SUBMISSIONS — UNPUBLISHED MATHEMATICAL/STEM POETRY, ART, ESSAYS</h2>
 		</div>
 
 		<div class="sub-grid">
 			<div class="sub-main">
-				<p class="sub-lead" data-i18n="subLead">{current.subLead}</p>
-				<p data-i18n="subBody">{current.subBody}</p>
+				<p class="sub-lead">
+					MATHAEATA JOURNAL invites previously unpublished mathematical poetry, visual/sculptural
+					works, and formal essays from writers and artists worldwide.
+				</p>
+				<p>
+					Send works that make mathematical notation visible, work through formal or structural
+					rules, or test the boundary between mathematical relation, visual layout, and poetic
+					language. Works may be driven by equations, sequences, vectors, matrices, set or
+					logical structures, geometric/topological form, or deliberate structural shifts.
+				</p>
 				<ul class="terms">
 					{
-						current.terms.map((term, idx) => (
-							<li data-term-index={idx}>
-								<strong data-term-label>{term.label}</strong>{' '}
-								<span data-term-text>{term.text}</span>
+						terms.map((term) => (
+							<li>
+								<strong>{term.label}</strong> {term.text}
 							</li>
 						))
 					}
@@ -580,11 +158,14 @@ identity(x) ⇝ poem(x)</code></pre>
 			</div>
 
 			<div class="sub-box">
-				<span class="cell-k" data-i18n="sendToLabel">{current.sendToLabel}</span>
+				<span class="cell-k">SEND UNPUBLISHED WORK BY 18.12.2026</span>
 				<a href="mailto:mathaeata.submissions@gmail.com" class="big-mail">
 					mathaeata.submissions@gmail.com
 				</a>
-				<p class="sub-note" data-i18n="subNote">{current.subNote}</p>
+				<p class="sub-note">
+					Include your work(s), a short bio, and the title(s) in your email. Please keep work
+					unpublished while under review.
+				</p>
 			</div>
 		</div>
 	</section>
@@ -592,20 +173,20 @@ identity(x) ⇝ poem(x)</code></pre>
 	<section id="masthead" class="section-block">
 		<div class="section-head">
 			<span class="num">04</span>
-			<h2 data-i18n="mastheadTitle">{current.mastheadTitle}</h2>
+			<h2>MASTHEAD</h2>
 		</div>
 
 		<div class="masthead-list">
 			<div class="mh-row">
-				<span class="mh-role" data-i18n="roleEditor">{current.roleEditor}</span>
+				<span class="mh-role">EDITOR-IN-CHIEF</span>
 				<span class="mh-name">Radoslav Rochallyi</span>
 			</div>
 			<div class="mh-row">
-				<span class="mh-role" data-i18n="rolePub">{current.rolePub}</span>
-				<span class="mh-name" data-i18n="logo">{current.logo}</span>
+				<span class="mh-role">PUBLICATION</span>
+				<span class="mh-name">MATHAEATA JOURNAL</span>
 			</div>
 			<div class="mh-row">
-				<span class="mh-role" data-i18n="roleSub">{current.roleSub}</span>
+				<span class="mh-role">SUBMISSIONS</span>
 				<span class="mh-name">
 					<a href="mailto:mathaeata.submissions@gmail.com">mathaeata.submissions@gmail.com</a>
 				</span>
@@ -793,4 +374,186 @@ identity(x) ⇝ poem(x)</code></pre>
 
 	.issues-grid {
 		display: grid;
-		grid-template-columns
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	}
+
+	.issue-card {
+		padding: 1.4rem 1.25rem;
+		border-right: 2px solid var(--line);
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.issue-card:last-child {
+		border-right: none;
+	}
+
+	.issue-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.issue-status {
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		color: var(--signal);
+	}
+
+	.issue-card h3 {
+		margin: 0;
+		font-size: 1.05rem;
+		font-weight: 900;
+		text-transform: uppercase;
+	}
+
+	.issue-note {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+
+	.issue-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 0.25rem;
+	}
+
+	.sub-section {
+		background: #fbfaf7;
+	}
+
+	.sub-grid {
+		display: grid;
+		grid-template-columns: 1.5fr 1fr;
+	}
+
+	.sub-main {
+		padding: 1.5rem 1.25rem;
+		border-right: 2px solid var(--line);
+	}
+
+	.sub-lead {
+		margin: 0 0 0.9rem;
+		font-size: 1.02rem;
+		font-weight: 800;
+	}
+
+	.sub-main p {
+		margin: 0 0 1rem;
+		font-size: 0.92rem;
+	}
+
+	.terms {
+		margin: 0;
+		padding-left: 1.15rem;
+		font-size: 0.88rem;
+	}
+
+	.terms li {
+		margin-bottom: 0.55rem;
+	}
+
+	.sub-box {
+		padding: 1.5rem 1.25rem;
+		background: var(--bg);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.75rem;
+	}
+
+	.big-mail {
+		font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+		font-weight: 900;
+		color: var(--ink);
+		background: var(--surface);
+		border: 3px solid var(--line);
+		padding: 0.75rem;
+		text-decoration: none;
+		box-shadow: 4px 4px 0 var(--line);
+		word-break: break-all;
+	}
+
+	.big-mail:hover {
+		background: var(--signal);
+		color: #ffffff;
+	}
+
+	.sub-note {
+		margin: 0;
+		font-size: 0.82rem;
+		color: var(--muted);
+	}
+
+	.masthead-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.mh-row {
+		display: grid;
+		grid-template-columns: 220px 1fr;
+		gap: 1rem;
+		padding: 0.95rem 1.25rem;
+		border-bottom: 2px solid var(--line);
+	}
+
+	.mh-row:last-child {
+		border-bottom: none;
+	}
+
+	.mh-role {
+		font-size: 0.78rem;
+		font-weight: 900;
+		letter-spacing: 0.06em;
+		color: var(--muted);
+	}
+
+	.mh-name {
+		font-size: 0.95rem;
+		font-weight: 800;
+	}
+
+	.mh-name a {
+		color: var(--ink);
+		text-decoration: none;
+		border-bottom: 2px solid var(--signal);
+	}
+
+	@media (max-width: 900px) {
+		.hero-block,
+		.manifesto-grid,
+		.sub-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-left,
+		.m-card,
+		.sub-main,
+		.issue-card {
+			border-right: none;
+			border-bottom: 2px solid var(--line);
+		}
+
+		.m-card:nth-last-child(-n + 2) {
+			border-bottom: 2px solid var(--line);
+		}
+
+		.m-card:last-child,
+		.sub-main,
+		.issue-card:last-child {
+			border-bottom: none;
+		}
+
+		.mh-row {
+			grid-template-columns: 1fr;
+			gap: 0.25rem;
+		}
+	}
+</style>
