@@ -1,8 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 
-type Lang = 'en' | 'de' | 'cs' | 'fr' | 'es';
-
 interface SamplePiece {
 	code: string;
 	author: string;
@@ -10,333 +8,103 @@ interface SamplePiece {
 	excerpt: string;
 }
 
-interface IssueDict {
+interface IssueData {
 	pageTitle: string;
 	pageDescription: string;
-	logo: string;
-	badge: string;
-	navManifesto: string;
-	navSubmissions: string;
-	navMasthead: string;
-	backToHome: string;
 	issueBadge: string;
 	issueHeading: string;
 	issueSubtitle: string;
-	issueStatusLabel: string;
 	issueStatusValue: string;
-	issueEditorLabel: string;
-	issueLanguagesLabel: string;
 	issueLanguagesValue: string;
-	issuePdfButton: string;
-	issuePreviewTitle: string;
-	issuePreviewNote: string;
-	samplesHeading: string;
+	pdfUrl: string;
+	sampleImage?: string;
+	previewNote: string;
 	samples: SamplePiece[];
-	footFocus: string;
-	footEditor: string;
 }
 
 export async function getStaticPaths() {
-	const issuesData: Record<
-		string,
-		{
-			pdfUrl: string;
-			sampleImage?: string;
-			translations: Record<Lang, IssueDict>;
-		}
-	> = {
+	const issuesData: Record<string, IssueData> = {
 		'01': {
+			pageTitle: 'ISSUE 01 — MATHAEATA JOURNAL',
+			pageDescription:
+				'Issue 01 of MATHAEATA JOURNAL. Mathematical poetry, art, STEM essays, and formal creation.',
+			issueBadge: 'ISSUE 01 · PDF EDITION',
+			issueHeading: 'ISSUE 01 — RELATIONS, NOTATION & FORM',
+			issueSubtitle:
+				'Issue structure and preview items prepared for the December 18, 2026 PDF release.',
+			issueStatusValue: '18.12.2026',
+			issueLanguagesValue: 'ENGLISH',
 			pdfUrl: '/issues/mathaeata-01.pdf',
 			sampleImage: '/logo.png',
-			translations: {
-				en: {
-					pageTitle: 'ISSUE 01 — MATHAEATA JOURNAL',
-					pageDescription:
-						'Issue 01 of MATHAEATA JOURNAL. Mathematical poetry, art, STEM essays, and formal creation.',
-					logo: 'MATHAEATA JOURNAL',
-					badge: 'MATHEMATICAL POETRY · ART · CREATION',
-					navManifesto: '01 MANIFESTO',
-					navSubmissions: '02 SUBMISSIONS',
-					navMasthead: '03 MASTHEAD',
-					backToHome: '← BACK TO JOURNAL',
-					issueBadge: 'ISSUE 01 · PDF EDITION',
-					issueHeading: 'ISSUE 01 — RELATIONS, NOTATION & FORM',
-					issueSubtitle:
-						'Sample issue structure and preview items prepared for the December 18, 2026 PDF release.',
-					issueStatusLabel: 'TARGET RELEASE',
-					issueStatusValue: '18.12.2026',
-					issueEditorLabel: 'EDITOR-IN-CHIEF',
-					issueLanguagesLabel: 'LANGUAGES',
-					issueLanguagesValue: 'EN · DE · CS · FR · ES (BILINGUAL+ SUBMISSIONS)',
-					issuePdfButton: 'OPEN / DOWNLOAD PDF (ISSUE 01) →',
-					issuePreviewTitle: 'VISUAL & TYPOGRAPHIC SPECIMEN (SAMPLE)',
-					issuePreviewNote:
-						'Placeholder visual block showing how artwork plates, diagrams, and typographic scores sit inside an issue page before final PDF layout.',
-					samplesHeading: 'SAMPLE CONTENTS FROM ARCHIVE / ISSUE 01 DRAFT',
-					samples: [
-						{
-							code: '01 / POEM',
-							author: 'Sample Contributor A',
-							title: 'Boundary Condition (Draft)',
-							excerpt:
-								'f(x) holds until the threshold breaks; what repeats is never the same step twice.',
-						},
-						{
-							code: '02 / VISUAL & ESSAY',
-							author: 'Sample Contributor B',
-							title: 'Surface & Constraint (Draft)',
-							excerpt:
-								'Notes on structural tension, visual rhythm, and bilingual translation in formal works.',
-						},
-					],
-					footFocus: 'MATHEMATICAL POETRY & CREATION',
-					footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
+			previewNote:
+				'Specimen block showing how artwork plates, diagrams, and typographic scores sit inside an issue page before final PDF layout.',
+			samples: [
+				{
+					code: '01 / POEM',
+					author: 'Sample Contributor A',
+					title: 'Boundary Condition (Draft)',
+					excerpt:
+						'f(x) holds until the threshold breaks; what repeats is never the same step twice.',
 				},
-				de: {
-					pageTitle: 'AUSGABE 01 — MATHAEATA JOURNAL',
-					pageDescription:
-						'Ausgabe 01 des MATHAEATA JOURNAL. Mathematische Poesie, Kunst, MINT-Essays und formales Schaffen.',
-					logo: 'MATHAEATA JOURNAL',
-					badge: 'MATHEMATISCHE POESIE · KUNST · SCHAFFEN',
-					navManifesto: '01 MANIFEST',
-					navSubmissions: '02 EINSENDUNGEN',
-					navMasthead: '03 MASTHEAD',
-					backToHome: '← ZURÜCK ZUM JOURNAL',
-					issueBadge: 'AUSGABE 01 · PDF-EDITION',
-					issueHeading: 'AUSGABE 01 — RELATIONEN, NOTATION & FORM',
-					issueSubtitle:
-						'Musterstruktur und Vorschau-Einträge für die geplante PDF-Ausgabe am 18. Dezember 2026.',
-					issueStatusLabel: 'GEPLANT',
-					issueStatusValue: '18.12.2026',
-					issueEditorLabel: 'EDITOR-IN-CHIEF',
-					issueLanguagesLabel: 'SPRACHEN',
-					issueLanguagesValue: 'EN · DE · CS · FR · ES (ZWEISPRACHIG+)',
-					issuePdfButton: 'PDF ÖFFNEN / HERUNTERLADEN (AUSGABE 01) →',
-					issuePreviewTitle: 'VISUELLES & TYPOGRAFISCHES MUSTER (VORSCHAU)',
-					issuePreviewNote:
-						'Platzhalter für Bildtafeln, Diagramme und typografische Partituren innerhalb einer Ausgabenseite vor dem finalen PDF-Satz.',
-					samplesHeading: 'BEISPIELINHALTE AUS ARCHIV / ENTWURF AUSGABE 01',
-					samples: [
-						{
-							code: '01 / GEDICHT',
-							author: 'Beispiel-Autor A',
-							title: 'Randbedingung (Entwurf)',
-							excerpt:
-								'f(x) hält, bis die Schwelle bricht; keine Wiederholung wiederholt denselben Schritt.',
-						},
-						{
-							code: '02 / BILD & ESSAY',
-							author: 'Beispiel-Autor B',
-							title: 'Fläche & Begrenzung (Entwurf)',
-							excerpt:
-								'Anmerkungen zu struktureller Spannung, visuellem Rhythmus und Übersetzung in formalen Arbeiten.',
-						},
-					],
-					footFocus: 'MATHEMATISCHE POESIE & SCHAFFEN',
-					footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
+				{
+					code: '02 / VISUAL & ESSAY',
+					author: 'Sample Contributor B',
+					title: 'Surface & Constraint (Draft)',
+					excerpt:
+						'Notes on structural tension, visual rhythm, and formal rules in visual and textual works.',
 				},
-				cs: {
-					pageTitle: 'ČÍSLO 01 — MATHAEATA JOURNAL',
-					pageDescription:
-						'Číslo 01 revue MATHAEATA JOURNAL. Matematická poezie, umění, STEM eseje a formální tvorba.',
-					logo: 'MATHAEATA JOURNAL',
-					badge: 'MATEMATICKÁ POEZIE · UMĚNÍ · TVORBA',
-					navManifesto: '01 MANIFEST',
-					navSubmissions: '02 PŘÍSPĚVKY',
-					navMasthead: '03 MASTHEAD',
-					backToHome: '← ZPĚT NA REVUE',
-					issueBadge: 'ČÍSLO 01 · PDF EDICE',
-					issueHeading: 'ČÍSLO 01 — VZTAHY, NOTACE & FORMA',
-					issueSubtitle:
-						'Ukázková skladba čísla a zkušební položky připravené pro PDF vydání plánované na 18. 12. 2026.',
-					issueStatusLabel: 'PLÁNOVANÝ TERMÍN',
-					issueStatusValue: '18.12.2026',
-					issueEditorLabel: 'EDITOR-IN-CHIEF',
-					issueLanguagesLabel: 'JAZYKY',
-					issueLanguagesValue: 'EN · DE · CS · FR · ES (DVOJJAZYČNĚ+)',
-					issuePdfButton: 'OTEVŘÍT / STÁHNOUT PDF (ČÍSLO 01) →',
-					issuePreviewTitle: 'VIZUÁLNÍ A TYPOGRAFICKÁ UKÁZKA (NÁHLED)',
-					issuePreviewNote:
-						'Zkušební vizuální blok ukazující, jak budou v čísle umístěny obrazové přílohy, diagramy a partitury před finálním PDF.',
-					samplesHeading: 'UKÁZKOVÝ OBSAH Z ARCHIVU / NÁVRH ČÍSLA 01',
-					samples: [
-						{
-							code: '01 / BÁSEŇ',
-							author: 'Ukázkový autor A',
-							title: 'Okrajová podmínka (Návrh)',
-							excerpt:
-								'f(x) drží, dokud se práh nezlomí; žádné opakování neprojde stejným krokem dvakrát.',
-						},
-						{
-							code: '02 / VIZUÁL & ESEJ',
-							author: 'Ukázkový autor B',
-							title: 'Plocha a omezení (Návrh)',
-							excerpt:
-								'Poznámky ke strukturálnímu napětí, vizuálnímu rytmu a překladu ve formální tvorbě.',
-						},
-					],
-					footFocus: 'MATEMATICKÁ POEZIE & TVORBA',
-					footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
-				},
-				fr: {
-					pageTitle: 'NUMÉRO 01 — MATHAEATA JOURNAL',
-					pageDescription:
-						'Numéro 01 de MATHAEATA JOURNAL. Poésie mathématique, art, essais STEM et création formelle.',
-					logo: 'MATHAEATA JOURNAL',
-					badge: 'POÉSIE MATHÉMATIQUE · ART · CRÉATION',
-					navManifesto: '01 MANIFESTE',
-					navSubmissions: '02 SOUMISSIONS',
-					navMasthead: '03 MASTHEAD',
-					backToHome: '← RETOUR À LA REVUE',
-					issueBadge: 'NUMÉRO 01 · ÉDITION PDF',
-					issueHeading: 'NUMÉRO 01 — RELATIONS, NOTATION & FORME',
-					issueSubtitle:
-						'Structure type et extraits d’aperçu préparés pour la sortie PDF prévue le 18 décembre 2026.',
-					issueStatusLabel: 'SORTIE PRÉVUE',
-					issueStatusValue: '18.12.2026',
-					issueEditorLabel: 'EDITOR-IN-CHIEF',
-					issueLanguagesLabel: 'LANGUES',
-					issueLanguagesValue: 'EN · DE · CS · FR · ES (BILINGUE+)',
-					issuePdfButton: 'OUVRIR / TÉLÉCHARGER LE PDF (NUMÉRO 01) →',
-					issuePreviewTitle: 'APERÇU VISUEL ET TYPOGRAPHIQUE (EXEMPLE)',
-					issuePreviewNote:
-						'Bloc d’exemple illustrant l’intégration des planches, schémas et partitions avant la mise en page PDF finale.',
-					samplesHeading: 'EXTRAITS D’ARCHIVES / BROUILLON NUMÉRO 01',
-					samples: [
-						{
-							code: '01 / POÈME',
-							author: 'Contributeur exemple A',
-							title: 'Condition aux limites (Brouillon)',
-							excerpt:
-								'f(x) tient jusqu’à la rupture du seuil ; aucune répétition ne refait le même pas.',
-						},
-						{
-							code: '02 / VISUEL & ESSAI',
-							author: 'Contributeur exemple B',
-							title: 'Surface et contrainte (Brouillon)',
-							excerpt:
-								'Notes sur la tension structurelle, le rythme visuel et la traduction en création formelle.',
-						},
-					],
-					footFocus: 'POÉSIE MATHÉMATIQUE & CRÉATION',
-					footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
-				},
-				es: {
-					pageTitle: 'NÚMERO 01 — MATHAEATA JOURNAL',
-					pageDescription:
-						'Número 01 de MATHAEATA JOURNAL. Poesía matemática, arte, ensayos STEM y creación formal.',
-					logo: 'MATHAEATA JOURNAL',
-					badge: 'POESÍA MATEMÁTICA · ARTE · CREACIÓN',
-					navManifesto: '01 MANIFIESTO',
-					navSubmissions: '02 ENVÍOS',
-					navMasthead: '03 MASTHEAD',
-					backToHome: '← VOLVER A LA REVISTA',
-					issueBadge: 'NÚMERO 01 · EDICIÓN PDF',
-					issueHeading: 'NÚMERO 01 — RELACIONES, NOTACIÓN & FORMA',
-					issueSubtitle:
-						'Estructura de muestra y elementos de vista previa para la edición PDF prevista el 18 de diciembre de 2026.',
-					issueStatusLabel: 'FECHA PREVISTA',
-					issueStatusValue: '18.12.2026',
-					issueEditorLabel: 'EDITOR-IN-CHIEF',
-					issueLanguagesLabel: 'IDIOMAS',
-					issueLanguagesValue: 'EN · DE · CS · FR · ES (BILINGÜE+)',
-					issuePdfButton: 'ABRIR / DESCARGAR PDF (NÚMERO 01) →',
-					issuePreviewTitle: 'MUESTRA VISUAL Y TIPOGRÁFICA (EJEMPLO)',
-					issuePreviewNote:
-						'Bloque de ejemplo que muestra cómo encajan láminas, diagramas y partituras antes del PDF final.',
-					samplesHeading: 'MUESTRAS DE ARCHIVO / BORRADOR NÚMERO 01',
-					samples: [
-						{
-							code: '01 / POEMA',
-							author: 'Colaborador ejemplo A',
-							title: 'Condición de frontera (Borrador)',
-							excerpt:
-								'f(x) sostiene hasta que cede el umbral; ninguna repetición repite el mismo paso.',
-						},
-						{
-							code: '02 / VISUAL & ENSAYO',
-							author: 'Colaborador ejemplo B',
-							title: 'Superficie y límite (Borrador)',
-							excerpt:
-								'Notas sobre tensión estructural, ritmo visual y traducción en la creación formal.',
-						},
-					],
-					footFocus: 'POESÍA MATEMÁTICA & CREACIÓN',
-					footEditor: 'EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI',
-				},
-			},
+			],
 		},
 	};
 
-	return Object.entries(issuesData).map(([id, data]) => ({
+	return Object.entries(issuesData).map(([id, issue]) => ({
 		params: { id },
-		props: { issueId: id, ...data },
+		props: { issueId: id, issue },
 	}));
 }
 
 interface Props {
 	issueId: string;
-	pdfUrl: string;
-	sampleImage?: string;
-	translations: Record<Lang, IssueDict>;
+	issue: IssueData;
 }
 
-const countryToLang: Record<string, Lang> = {
-	DE: 'de',
-	AT: 'de',
-	CH: 'de',
-	CZ: 'cs',
-	FR: 'fr',
-	BE: 'fr',
-	LU: 'fr',
-	ES: 'es',
-};
-
-const defaultLang: Lang = 'en';
-const { pdfUrl, sampleImage, translations } = Astro.props;
-const current = translations[defaultLang];
+const { issue } = Astro.props;
 ---
 
-<PageLayout
-	title={current.pageTitle}
-	description={current.pageDescription}
-	translations={translations}
-	countryToLang={countryToLang}
-	defaultLang={defaultLang}
->
+<PageLayout title={issue.pageTitle} description={issue.pageDescription}>
 	<section class="issue-hero">
 		<div class="issue-hero-main">
 			<div class="issue-top-bar">
-				<a href="/" class="back-link" data-i18n="backToHome">{current.backToHome}</a>
-				<span class="badge" data-i18n="issueBadge">{current.issueBadge}</span>
+				<a href="/" class="back-link">← BACK TO JOURNAL</a>
+				<span class="badge">{issue.issueBadge}</span>
 			</div>
 
-			<h1 data-i18n="issueHeading">{current.issueHeading}</h1>
-			<p class="issue-sub" data-i18n="issueSubtitle">{current.issueSubtitle}</p>
+			<h1>{issue.issueHeading}</h1>
+			<p class="issue-sub">{issue.issueSubtitle}</p>
 
 			<div class="issue-cta-row">
-				<a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="action-btn hot" data-i18n="issuePdfButton">
-					{current.issuePdfButton}
+				<a href={issue.pdfUrl} target="_blank" rel="noopener noreferrer" class="action-btn hot">
+					OPEN / DOWNLOAD PDF →
 				</a>
 			</div>
 		</div>
 
 		<aside class="issue-meta">
 			<div class="cell">
-				<span class="cell-k" data-i18n="issueStatusLabel">{current.issueStatusLabel}</span>
-				<span class="cell-v" data-i18n="issueStatusValue">{current.issueStatusValue}</span>
+				<span class="cell-k">TARGET RELEASE</span>
+				<span class="cell-v">{issue.issueStatusValue}</span>
 			</div>
 			<div class="cell">
-				<span class="cell-k" data-i18n="issueEditorLabel">{current.issueEditorLabel}</span>
+				<span class="cell-k">EDITOR-IN-CHIEF</span>
 				<span class="cell-v">Radoslav Rochallyi</span>
 			</div>
 			<div class="cell">
-				<span class="cell-k" data-i18n="issueLanguagesLabel">{current.issueLanguagesLabel}</span>
-				<span class="cell-v" data-i18n="issueLanguagesValue">{current.issueLanguagesValue}</span>
+				<span class="cell-k">LANGUAGE</span>
+				<span class="cell-v">{issue.issueLanguagesValue}</span>
 			</div>
 			<div class="cell cell-dark">
 				<span class="cell-k">PDF FILE PATH</span>
-				<code class="pdf-path">{pdfUrl}</code>
+				<code class="pdf-path">{issue.pdfUrl}</code>
 			</div>
 		</aside>
 	</section>
@@ -344,23 +112,23 @@ const current = translations[defaultLang];
 	<section class="section-block">
 		<div class="section-head">
 			<span class="num">01</span>
-			<h2 data-i18n="issuePreviewTitle">{current.issuePreviewTitle}</h2>
+			<h2>VISUAL &amp; TYPOGRAPHIC SPECIMEN</h2>
 		</div>
 		<div class="preview-box">
-			{sampleImage && <img src={sampleImage} alt="Issue specimen" class="specimen-img" />}
-			<p class="preview-note" data-i18n="issuePreviewNote">{current.issuePreviewNote}</p>
+			{issue.sampleImage && <img src={issue.sampleImage} alt="Issue specimen" class="specimen-img" />}
+			<p class="preview-note">{issue.previewNote}</p>
 		</div>
 	</section>
 
 	<section class="section-block">
 		<div class="section-head">
 			<span class="num">02</span>
-			<h2 data-i18n="samplesHeading">{current.samplesHeading}</h2>
+			<h2>CONTENTS / PREVIEW</h2>
 		</div>
 
 		<div class="samples-grid">
 			{
-				current.samples.map((item) => (
+				issue.samples.map((item) => (
 					<article class="sample-card">
 						<span class="sample-code">{item.code}</span>
 						<h3>{item.title}</h3>
