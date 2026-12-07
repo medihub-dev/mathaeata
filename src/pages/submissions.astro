@@ -1,0 +1,103 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+	title="Submissions — MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Call for contributions and editorial submission guidelines for Mathaeata Journal."
+>
+	<section class="sub-head">
+		<span class="kicker">CALL FOR CONTRIBUTIONS · OPEN ROLLING READING</span>
+		<h1>SUBMISSIONS</h1>
+		<p>
+			Mathaeata Journal welcomes original works operating at the intersection of mathematics, poetics, visual art, and formal systems. No submission fees or article processing charges apply.
+		</p>
+	</section>
+
+	<section class="sub-body">
+		<div class="sub-block">
+			<h2>01. WHAT WE PUBLISH</h2>
+			<ul>
+				<li><strong>Poetry:</strong> Equational poetry, vector and matrix poems, constraint-based verse, and visual notation (up to 5 poems per submission).</li>
+				<li><strong>STEM Essays & Studies:</strong> Critical essays, philosophy of mathematics, formal poetics, and interdisciplinary notes (1,500–5,000 words).</li>
+				<li><strong>Visual Art & Sculpture:</strong> High-resolution documentation of geometric works, paintings, diagrams, and sculptural studies with structural commentary.</li>
+				<li><strong>Formal Creation:</strong> Algorithmic protocols, generative scores, and experimental notation systems.</li>
+			</ul>
+		</div>
+
+		<div class="sub-block">
+			<h2>02. HOW TO SUBMIT</h2>
+			<p>
+				Send manuscripts as PDF or DOCX (and high-resolution PNG/JPG plates for visual works) to <strong>editorial@mathaeata.org</strong> with the subject line <code>SUBMISSION — [RUBRIC] — [AUTHOR NAME]</code>.
+			</p>
+			<p>
+				Include a short third-person biographical note (max 80 words) and confirm that the work is original and not simultaneously committed elsewhere.
+			</p>
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.sub-head {
+		padding: 2.5rem 1.75rem;
+		border-bottom: 4px solid var(--line);
+		background: var(--bg);
+	}
+
+	.kicker {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--signal);
+		display: block;
+		margin-bottom: 0.5rem;
+	}
+
+	h1 {
+		margin: 0 0 0.85rem;
+		font-size: clamp(2rem, 4vw, 2.9rem);
+		font-weight: 900;
+	}
+
+	.sub-head p {
+		margin: 0;
+		max-width: 66ch;
+		color: var(--muted);
+	}
+
+	.sub-body {
+		padding: 2.25rem 1.75rem;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+	}
+
+	@media (max-width: 780px) {
+		.sub-body {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.sub-block {
+		border: 2px solid var(--line);
+		padding: 1.5rem;
+	}
+
+	.sub-block h2 {
+		margin: 0 0 1rem;
+		font-size: 1.15rem;
+		font-weight: 900;
+	}
+
+	.sub-block ul {
+		margin: 0;
+		padding-left: 1.2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+	}
+
+	.sub-block p {
+		margin: 0 0 0.85rem;
+	}
+</style>
