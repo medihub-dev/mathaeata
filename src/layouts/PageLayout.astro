@@ -1,161 +1,327 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-
 interface Props {
 	title: string;
-	description: string;
+	description?: string;
 }
 
-const { title, description } = Astro.props;
+const {
+	title,
+	description = 'MATHAEATA JOURNAL (ISSN 2841-6708) — Independent serial on mathematical poetry, STEM essays, visual sculpture, and formal creation.',
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" type="image/png" href="/logo.png" />
+		<meta name="citation_journal_title" content="MATHAEATA JOURNAL" />
+		<meta name="citation_issn" content="2841-6708" />
 	</head>
 	<body>
-		<div class="sheet">
-			<header class="masthead-bar">
-				<div class="brand-wrap">
-					<a href="/" class="logo-link">
-						<img src="/logo.png" alt="MATHAEATA JOURNAL" class="logo-img" />
-					</a>
-					<span class="badge">MATHEMATICAL POETRY · ART · CREATION</span>
-				</div>
+		<div class="shell">
+			<div class="issn-strip">
+				<span>ISSN 2841-6708 (ONLINE)</span>
+				<span>ISSUE 01 · VOL. 1 · 2026</span>
+				<span>OPEN ACCESS SERIAL · MATHAEATA.ORG</span>
+			</div>
 
-				<nav class="nav-strip" aria-label="Primary navigation">
-					<a href="/#manifesto">01 MANIFESTO</a>
-					<a href="/#issues">02 ISSUES</a>
-					<a href="/#submissions">03 SUBMISSIONS</a>
-					<a href="/#masthead">04 MASTHEAD</a>
+			<header class="site-header">
+				<a href="/" class="brand">
+					<img src="/logo.png" alt="Mathaeata Journal Emblem" class="brand-logo" />
+					<div class="brand-text">
+						<span class="brand-title">MATHAEATA JOURNAL</span>
+						<span class="brand-sub">MATHEMATICS · POETRY · VISUAL STRUCTURE · FORMAL CREATION</span>
+					</div>
+				</a>
+
+				<nav class="main-nav" aria-label="Primary Navigation">
+					<a href="/">ISSUE 01</a>
+					<a href="/philosophy">PHILOSOPHY OF MAKING</a>
+					<a href="/issues/01">ARCHIVE</a>
+					<a href="/submissions">SUBMISSIONS</a>
+					<a href="/masthead">MASTHEAD</a>
+					<a href="/contact">CONTACT</a>
 				</nav>
 			</header>
 
-			<slot />
+			<main>
+				<slot />
+			</main>
 
-			<footer class="foot-bar">
-				<span>MATHAEATA JOURNAL</span>
-				<span>·</span>
-				<span>MATHEMATICAL POETRY &amp; CREATION</span>
-				<span>·</span>
-				<span>EDITOR-IN-CHIEF: RADOSLAV ROCHALLYI</span>
-				<span>·</span>
-				<span>Licence: CC BY-NC-ND 4.0</span>
+			<footer class="site-footer">
+				<div class="footer-grid">
+					<div class="footer-col">
+						<div class="footer-head">MATHAEATA JOURNAL</div>
+						<p class="footer-desc">
+							An independent electronic serial examining mathematical relations across poetics, STEM essays, spatial sculpture, and deterministic systems.
+						</p>
+						<p class="footer-issn">
+							<strong>e-ISSN:</strong> 2841-6708<br />
+							<strong>Frequency:</strong> Biannual / Serial<br />
+							<strong>URI:</strong> https://mathaeata.org/
+						</p>
+					</div>
+
+					<div class="footer-col">
+						<div class="footer-head">SECTIONS & RUBRICS</div>
+						<ul class="footer-links">
+							<li><a href="/#rubrics">Poetry & Equational Verse</a></li>
+							<li><a href="/#rubrics">STEM Essays & Studies</a></li>
+							<li><a href="/#rubrics">Visual Art & Sculpture</a></li>
+							<li><a href="/#rubrics">Formal Creation</a></li>
+							<li><a href="/philosophy">Philosophy of Making</a></li>
+							<li><a href="/issues/01">Issue 01 Index</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-col">
+						<div class="footer-head">JOURNAL & DESK</div>
+						<ul class="footer-links">
+							<li><a href="/masthead">Masthead & Editorial Board</a></li>
+							<li><a href="/submissions">Submissions & Guidelines</a></li>
+							<li><a href="/contact">Contact & Inquiries</a></li>
+							<li><a href="/legal/editorial-and-ethics-policy">Editorial & Ethics Policy</a></li>
+							<li><a href="/legal/accessibility-statement">Accessibility Statement</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-col">
+						<div class="footer-head">LEGAL & POLICIES</div>
+						<ul class="footer-links">
+							<li><a href="/legal/privacy-policy">Privacy Policy</a></li>
+							<li><a href="/legal/cookie-policy">Cookie Policy</a></li>
+							<li><a href="/legal/terms-and-conditions">Terms & Conditions</a></li>
+							<li><a href="/legal/intellectual-property">Intellectual Property</a></li>
+							<li><a href="/legal/acceptable-use-policy">Acceptable Use Policy</a></li>
+							<li><a href="/legal/refunds-and-returns">Refunds & Returns</a></li>
+							<li><a href="/legal/shipping-policy">Shipping Policy</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="footer-bottom">
+					<span>© 2026 MATHAEATA JOURNAL · ISSN 2841-6708 (ONLINE)</span>
+					<span>ALL INDIVIDUAL WORKS © THEIR RESPECTIVE AUTHORS</span>
+				</div>
 			</footer>
 		</div>
-
-		<style is:global>
-			:root {
-				--bg: #efece4;
-				--surface: #f7f5ef;
-				--ink: #090909;
-				--muted: #3c3c38;
-				--signal: #e62e00;
-				--line: #090909;
-			}
-
-			* {
-				box-sizing: border-box;
-			}
-
-			html,
-			body {
-				margin: 0;
-				padding: 0;
-				background: var(--bg);
-				color: var(--ink);
-				font-family: 'Courier New', Courier, ui-monospace, SFMono-Regular, Menlo, Monaco,
-					monospace;
-				line-height: 1.5;
-			}
-
-			.sheet {
-				max-width: 1320px;
-				margin: 0 auto;
-				background: var(--surface);
-				border-left: 4px solid var(--line);
-				border-right: 4px solid var(--line);
-			}
-
-			.masthead-bar {
-				display: flex;
-				flex-wrap: wrap;
-				justify-content: space-between;
-				align-items: center;
-				gap: 1rem;
-				padding: 1.25rem;
-				border-bottom: 4px solid var(--line);
-				background: var(--bg);
-			}
-
-			.brand-wrap {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: center;
-				gap: 1.5rem;
-			}
-
-			.logo-link {
-				display: inline-block;
-				text-decoration: none;
-			}
-
-			.logo-img {
-				display: block;
-				max-width: 380px;
-				height: auto;
-			}
-
-			.badge {
-				font-size: 0.72rem;
-				font-weight: 700;
-				letter-spacing: 0.06em;
-				background: var(--ink);
-				color: var(--surface);
-				padding: 0.35rem 0.6rem;
-			}
-
-			.nav-strip {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 1.25rem;
-			}
-
-			.nav-strip a {
-				color: var(--ink);
-				text-decoration: none;
-				font-weight: 800;
-				font-size: 0.85rem;
-			}
-
-			.nav-strip a:hover {
-				color: var(--signal);
-				text-decoration: underline;
-			}
-
-			.foot-bar {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.6rem;
-				padding: 1rem 1.25rem;
-				background: var(--ink);
-				color: var(--surface);
-				font-size: 0.78rem;
-				font-weight: 700;
-				letter-spacing: 0.05em;
-			}
-
-			@media (max-width: 900px) {
-				.masthead-bar {
-					flex-direction: column;
-					align-items: flex-start;
-				}
-
-				.logo-img {
-					max-width: 260px;
-				}
-			}
-		</style>
 	</body>
 </html>
+
+<style is:global>
+	:root {
+		--bg: #f4f3ef;
+		--surface: #ffffff;
+		--ink: #111111;
+		--muted: #52524e;
+		--line: #111111;
+		--subtle-line: #d4d2ca;
+		--signal: #b8291e;
+		--mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		--sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+		background: var(--bg);
+		color: var(--ink);
+		font-family: var(--sans);
+		line-height: 1.55;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	.shell {
+		max-width: 1240px;
+		margin: 0 auto;
+		background: var(--surface);
+		border-left: 3px solid var(--line);
+		border-right: 3px solid var(--line);
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.issn-strip {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding: 0.45rem 1.5rem;
+		background: var(--ink);
+		color: var(--surface);
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		letter-spacing: 0.08em;
+		font-weight: 700;
+	}
+
+	.site-header {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1.25rem;
+		padding: 1.25rem 1.5rem;
+		border-bottom: 4px solid var(--line);
+		background: var(--surface);
+	}
+
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		text-decoration: none;
+		color: var(--ink);
+	}
+
+	.brand-logo {
+		width: 48px;
+		height: 48px;
+		object-fit: contain;
+		border: 2px solid var(--line);
+		padding: 3px;
+		background: #fff;
+	}
+
+	.brand-text {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.brand-title {
+		font-size: 1.35rem;
+		font-weight: 900;
+		letter-spacing: -0.02em;
+		line-height: 1.05;
+	}
+
+	.brand-sub {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		color: var(--muted);
+		letter-spacing: 0.06em;
+		margin-top: 0.2rem;
+	}
+
+	.main-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.15rem;
+	}
+
+	.main-nav a {
+		text-decoration: none;
+		color: var(--ink);
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.05em;
+		padding-bottom: 2px;
+		border-bottom: 2px solid transparent;
+	}
+
+	.main-nav a:hover {
+		border-bottom-color: var(--signal);
+		color: var(--signal);
+	}
+
+	main {
+		flex: 1;
+	}
+
+	.badge {
+		display: inline-block;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		padding: 0.25rem 0.55rem;
+		border: 1.5px solid var(--line);
+		background: var(--bg);
+	}
+
+	.site-footer {
+		border-top: 4px solid var(--line);
+		background: var(--bg);
+		padding: 2.5rem 1.5rem 1.5rem;
+	}
+
+	.footer-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 2rem;
+		padding-bottom: 2rem;
+		border-bottom: 2px solid var(--line);
+	}
+
+	@media (max-width: 900px) {
+		.footer-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 560px) {
+		.footer-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.footer-head {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		margin-bottom: 0.85rem;
+		padding-bottom: 0.4rem;
+		border-bottom: 2px solid var(--line);
+	}
+
+	.footer-desc,
+	.footer-issn {
+		font-size: 0.84rem;
+		color: var(--muted);
+		margin: 0 0 0.85rem;
+	}
+
+	.footer-links {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.footer-links a {
+		text-decoration: none;
+		color: var(--ink);
+		font-size: 0.84rem;
+	}
+
+	.footer-links a:hover {
+		color: var(--signal);
+		text-decoration: underline;
+	}
+
+	.footer-bottom {
+		padding-top: 1.25rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.75rem;
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		color: var(--muted);
+	}
+</style>
