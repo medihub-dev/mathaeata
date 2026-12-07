@@ -1,50 +1,43 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { articles } from '../../data/articles';
 ---
 
 <PageLayout
-	title="Issue 01 (2026) — MATHAEATA JOURNAL (ISSN 2841-6708)"
-	description="Complete table of contents and bibliographic record for Mathaeata Journal, Vol. 1, Issue 01 (2026)."
+	title="Issue 01 (Forthcoming) — MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Issue 01 of Mathaeata Journal has not been published yet. Rolling submissions are evaluated at mathaeata.submissions@gmail.com; published issues will be downloadable via the distribution service."
 >
-	<section class="issue-hero">
-		<span class="kicker">SERIAL ARCHIVE · VOL. 1 · NO. 01 · 2026</span>
-		<h1>ISSUE 01: MATHEMATICS AS REALITY</h1>
-		<p>
-			Inaugural electronic edition of <strong>MATHAEATA JOURNAL</strong> (ISSN 2841-6708), featuring six peer-reviewed contributions spanning equational poetry, deterministic theory, visual sculpture, and formal operations.
+	<section class="status-hero">
+		<span class="kicker">SERIAL STATUS · ISSN 2841-6708 (ONLINE)</span>
+		<h1>ISSUE 01 HAS NOT BEEN PUBLISHED YET</h1>
+		<p class="lead">
+			<strong>Issue 01</strong> is currently in preparation and has not yet been released. In the meantime, you can read the editor’s notes and philosophical framework under <strong>About & Editor’s Notes</strong> and <strong>Philosophy of Making</strong>.
 		</p>
 	</section>
 
-	<section class="toc-section">
-		<table class="toc-table">
-			<thead>
-				<tr>
-					<th>NO.</th>
-					<th>RUBRIC</th>
-					<th>TITLE & AUTHOR</th>
-					<th>PAGES</th>
-				</tr>
-			</thead>
-			<tbody>
-				{articles.map((a, i) => (
-					<tr>
-						<td class="mono">0{i + 1}</td>
-						<td><span class="badge">{a.rubric}</span></td>
-						<td>
-							<a href={`/articles/${a.slug}`} class="toc-title">{a.title}</a>
-							<div class="toc-author">{a.author}</div>
-						</td>
-						<td class="mono">{a.pages}</td>
-					</tr>
-				))}
-			</tbody>
-		</table>
+	<section class="status-grid">
+		<div class="s-card">
+			<div class="s-tag">01 / SUBMISSIONS</div>
+			<h2>ROLLING EVALUATION</h2>
+			<p>
+				Contributors may send manuscripts, notes, or discussion responses at any time to <strong>mathaeata.submissions@gmail.com</strong>. Submissions are evaluated on a rolling basis.
+			</p>
+			<a href="/submissions" class="s-link">SUBMISSION GUIDELINES →</a>
+		</div>
+
+		<div class="s-card">
+			<div class="s-tag">02 / DOWNLOADS UPON RELEASE</div>
+			<h2>ISSUE DOWNLOAD SERVICE</h2>
+			<p>
+				Once Issue 01 and subsequent issues are published, complete issues will be available for download via the designated distribution service (link and service details will go live upon publication).
+			</p>
+			<a href="/contact" class="s-link">CONTACT EDITORIAL DESK →</a>
+		</div>
 	</section>
 </PageLayout>
 
 <style>
-	.issue-hero {
-		padding: 2.5rem 1.75rem;
+	.status-hero {
+		padding: 2.75rem 1.75rem;
 		border-bottom: 4px solid var(--line);
 		background: var(--bg);
 	}
@@ -52,67 +45,81 @@ import { articles } from '../../data/articles';
 	.kicker {
 		font-family: var(--mono);
 		font-size: 0.75rem;
-		font-weight: 800;
+		font-weight: 900;
 		color: var(--signal);
 		display: block;
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.6rem;
 	}
 
 	h1 {
-		margin: 0 0 0.85rem;
-		font-size: clamp(1.85rem, 4vw, 2.8rem);
+		margin: 0 0 1rem;
+		font-size: clamp(1.9rem, 4vw, 2.95rem);
 		font-weight: 900;
+		line-height: 1.05;
 	}
 
-	.issue-hero p {
+	.lead {
 		margin: 0;
-		max-width: 66ch;
+		max-width: 68ch;
+		font-size: 1.02rem;
 		color: var(--muted);
 	}
 
-	.toc-section {
-		padding: 2rem 1.75rem;
+	.status-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
 	}
 
-	.toc-table {
-		width: 100%;
-		border-collapse: collapse;
+	@media (max-width: 780px) {
+		.status-grid {
+			grid-template-columns: 1fr;
+		}
 	}
 
-	.toc-table th,
-	.toc-table td {
-		text-align: left;
-		padding: 1rem 0.75rem;
-		border-bottom: 2px solid var(--subtle-line);
-		vertical-align: top;
+	.s-card {
+		padding: 2.25rem 1.75rem;
+		border-right: 3px solid var(--line);
 	}
 
-	.toc-table th {
+	.s-card:last-child {
+		border-right: none;
+	}
+
+	@media (max-width: 780px) {
+		.s-card {
+			border-right: none;
+			border-bottom: 3px solid var(--line);
+		}
+		.s-card:last-child {
+			border-bottom: none;
+		}
+	}
+
+	.s-tag {
 		font-family: var(--mono);
-		font-size: 0.75rem;
-		border-bottom: 3px solid var(--line);
-	}
-
-	.mono {
-		font-family: var(--mono);
-		font-size: 0.82rem;
-		font-weight: 700;
-	}
-
-	.toc-title {
+		font-size: 0.74rem;
 		font-weight: 900;
-		font-size: 1.05rem;
+		color: var(--signal);
+		margin-bottom: 0.45rem;
+	}
+
+	.s-card h2 {
+		margin: 0 0 0.85rem;
+		font-size: 1.25rem;
+		font-weight: 900;
+	}
+
+	.s-card p {
+		margin: 0 0 1.25rem;
+		color: var(--muted);
+	}
+
+	.s-link {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		font-weight: 900;
 		color: var(--ink);
 		text-decoration: none;
-	}
-
-	.toc-title:hover {
-		color: var(--signal);
-	}
-
-	.toc-author {
-		font-size: 0.84rem;
-		color: var(--muted);
-		margin-top: 0.2rem;
+		border-bottom: 2px solid var(--signal);
 	}
 </style>
