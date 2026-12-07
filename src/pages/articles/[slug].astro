@@ -1,0 +1,255 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { articles, type ArticleItem } from '../../data/articles';
+
+export function getStaticPaths() {
+	return articles.map((article) => ({
+		params: { slug: article.slug },
+		props: { article },
+	}));
+}
+
+interface Props {
+	article: ArticleItem;
+}
+
+const { article } = Astro.props;
+const others = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
+---
+
+<PageLayout
+	title={`${article.title} — MATHAEATA JOURNAL (ISSN 2841-6708)`}
+	description={article.summary}
+>
+	<article class="article-wrap">
+		<header class="art-header">
+			<div class="art-top">
+				<a href="/" class="back-btn">← ISSUE 01 INDEX</a>
+				<div class="art-badges">
+					<span class="badge">{article.rubric}</span>
+					<span class="badge">{article.issue} · {article.year}</span>
+					<span class="badge">{article.pages}</span>
+				</div>
+			</div>
+
+			<h1>{article.title}</h1>
+			{article.subtitle && <p class="art-sub">{article.subtitle}</p>}
+
+			<div class="art-byline">
+				<span><strong>Author:</strong> {article.author}</span>
+				{article.affiliation && <span> · {article.affiliation}</span>}
+				<span> · <strong>ID:</strong> {article.doiOrId}</span>
+			</div>
+		</header>
+
+		<div class="art-layout">
+			<div class="art-content">
+				<div class="abstract-box">
+					<div class="box-label">ABSTRACT</div>
+					<p>{article.summary}</p>
+				</div>
+
+				{article.formula && (
+					<div class="notation-box">
+						<div class="box-label">STRUCTURAL NOTATION</div>
+						<code>{article.formula}</code>
+					</div>
+				)}
+
+				<div class="prose">
+					{article.body.map((p) => <p>{p}</p>)}
+				</div>
+
+				<div class="citation-box">
+					<div class="box-label">HOW TO CITE</div>
+					<p>
+						{article.author} ({article.year}). “{article.title}.” <em>MATHAEATA JOURNAL</em>, {article.issue}, {article.pages}. ISSN 2841-6708. https://mathaeata.org/articles/{article.slug}
+					</p>
+				</div>
+			</div>
+
+			<aside class="art-sidebar">
+				<div class="side-card">
+					<div class="box-label">PUBLICATION METADATA</div>
+					<p><strong>Journal:</strong> MATHAEATA JOURNAL</p>
+					<p><strong>e-ISSN:</strong> 2841-6708</p>
+					<p><strong>Rubric:</strong> {article.rubric}</p>
+					<p><strong>License:</strong> Open Access / Author ©</p>
+				</div>
+
+				<div class="side-card">
+					<div class="box-label">MORE IN ISSUE 01</div>
+					<ul class="side-list">
+						{others.map((o) => (
+							<li>
+								<span class="side-rubric">{o.rubric}</span>
+								<a href={`/articles/${o.slug}`}>{o.title}</a>
+							</li>
+						))}
+					</ul>
+				</div>
+			</aside>
+		</div>
+	</article>
+</PageLayout>
+
+<style>
+	.art-header {
+		padding: 2.5rem 1.75rem;
+		border-bottom: 4px solid var(--line);
+		background: var(--bg);
+	}
+
+	.art-top {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.back-btn {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		font-weight: 900;
+		color: var(--ink);
+		text-decoration: none;
+		border-bottom: 2px solid var(--signal);
+	}
+
+	.art-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	h1 {
+		margin: 0 0 0.65rem;
+		font-size: clamp(1.85rem, 4vw, 2.9rem);
+		font-weight: 900;
+		line-height: 1.08;
+	}
+
+	.art-sub {
+		margin: 0 0 1.15rem;
+		font-size: 1.1rem;
+		color: var(--muted);
+		max-width: 68ch;
+	}
+
+	.art-byline {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		color: var(--ink);
+	}
+
+	.art-layout {
+		display: grid;
+		grid-template-columns: 1.8fr 1fr;
+	}
+
+	@media (max-width: 860px) {
+		.art-layout {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.art-content {
+		padding: 2.25rem 1.75rem;
+		border-right: 3px solid var(--line);
+	}
+
+	@media (max-width: 860px) {
+		.art-content {
+			border-right: none;
+			border-bottom: 3px solid var(--line);
+		}
+	}
+
+	.abstract-box,
+	.notation-box,
+	.citation-box {
+		border: 2px solid var(--line);
+		padding: 1.15rem;
+		margin-bottom: 1.5rem;
+		background: var(--bg);
+	}
+
+	.box-label {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		color: var(--signal);
+		margin-bottom: 0.45rem;
+	}
+
+	.abstract-box p,
+	.citation-box p {
+		margin: 0;
+		font-size: 0.92rem;
+	}
+
+	.notation-box code {
+		font-family: var(--mono);
+		font-size: 0.98rem;
+		font-weight: 700;
+	}
+
+	.prose {
+		max-width: 68ch;
+		margin-bottom: 2rem;
+	}
+
+	.prose p {
+		margin: 0 0 1.2rem;
+		font-size: 1.02rem;
+		line-height: 1.7;
+	}
+
+	.art-sidebar {
+		padding: 2.25rem 1.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+		background: var(--surface);
+	}
+
+	.side-card {
+		border: 2px solid var(--line);
+		padding: 1.15rem;
+	}
+
+	.side-card p {
+		margin: 0 0 0.4rem;
+		font-size: 0.85rem;
+	}
+
+	.side-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+
+	.side-rubric {
+		display: block;
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		color: var(--muted);
+	}
+
+	.side-list a {
+		font-size: 0.88rem;
+		font-weight: 800;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.side-list a:hover {
+		color: var(--signal);
+	}
+</style>
