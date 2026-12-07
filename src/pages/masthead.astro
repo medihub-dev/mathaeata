@@ -1,0 +1,115 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+	title="Masthead & Editorial Board — MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Editorial masthead, ISSN registration details, publishing frequency, and governance of Mathaeata Journal."
+>
+	<section class="page-head">
+		<span class="kicker">IMPRINT & GOVERNANCE</span>
+		<h1>MASTHEAD</h1>
+		<p>Bibliographic registration, editorial desks, and publishing standards of Mathaeata Journal.</p>
+	</section>
+
+	<section class="masthead-grid">
+		<div class="m-card">
+			<h2>SERIAL REGISTRATION</h2>
+			<p><strong>Key Title:</strong> MATHAEATA JOURNAL</p>
+			<p><strong>e-ISSN:</strong> 2841-6708 (Online)</p>
+			<p><strong>Primary URL:</strong> https://mathaeata.org/</p>
+			<p><strong>Publication Type:</strong> Electronic Continuing Resource / Serial</p>
+			<p><strong>Language:</strong> English</p>
+			<p><strong>Access Model:</strong> Diamond Open Access (Free to read, free to publish)</p>
+		</div>
+
+		<div class="m-card">
+			<h2>EDITORIAL DESKS</h2>
+			<p><strong>Founding Editor & Theory Desk:</strong> Radoslav Rochallyi</p>
+			<p><strong>Poetry & Equational Verse:</strong> Editorial Poetics Desk</p>
+			<p><strong>STEM Essays & Formal Logic:</strong> STEM & Poetics Section</p>
+			<p><strong>Visual Art & Spatial Sculpture:</strong> Curatorial & Visual Desk</p>
+			<p><strong>Editorial Correspondence:</strong> editorial@mathaeata.org</p>
+		</div>
+
+		<div class="m-card">
+			<h2>ARCHIVING & INDEXING</h2>
+			<p>
+				Each issue and individual article receives a persistent URI under <code>https://mathaeata.org/articles/</code> and standardized citation metadata compatible with academic reference managers and national ISSN registries.
+			</p>
+		</div>
+
+		<div class="m-card">
+			<h2>RIGHTS & LICENSING</h2>
+			<p>
+				Authors retain full copyright to their individual works. Reproduction of published texts or visual plates requires proper attribution to the author and <em>MATHAEATA JOURNAL</em> (ISSN 2841-6708).
+			</p>
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.page-head {
+		padding: 2.5rem 1.75rem;
+		border-bottom: 4px solid var(--line);
+		background: var(--bg);
+	}
+
+	.kicker {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--signal);
+		display: block;
+		margin-bottom: 0.5rem;
+	}
+
+	h1 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(2rem, 4vw, 2.9rem);
+		font-weight: 900;
+	}
+
+	.page-head p {
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.masthead-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	@media (max-width: 780px) {
+		.masthead-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.m-card {
+		padding: 2rem 1.75rem;
+		border-right: 3px solid var(--line);
+		border-bottom: 3px solid var(--line);
+	}
+
+	.m-card:nth-child(2n) {
+		border-right: none;
+	}
+
+	@media (max-width: 780px) {
+		.m-card {
+			border-right: none;
+		}
+	}
+
+	.m-card h2 {
+		margin: 0 0 1rem;
+		font-size: 1.15rem;
+		font-weight: 900;
+	}
+
+	.m-card p {
+		margin: 0 0 0.55rem;
+		font-size: 0.92rem;
+	}
+</style>
