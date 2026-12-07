@@ -1,0 +1,118 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { articles } from '../../data/articles';
+---
+
+<PageLayout
+	title="Issue 01 (2026) — MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Complete table of contents and bibliographic record for Mathaeata Journal, Vol. 1, Issue 01 (2026)."
+>
+	<section class="issue-hero">
+		<span class="kicker">SERIAL ARCHIVE · VOL. 1 · NO. 01 · 2026</span>
+		<h1>ISSUE 01: MATHEMATICS AS REALITY</h1>
+		<p>
+			Inaugural electronic edition of <strong>MATHAEATA JOURNAL</strong> (ISSN 2841-6708), featuring six peer-reviewed contributions spanning equational poetry, deterministic theory, visual sculpture, and formal operations.
+		</p>
+	</section>
+
+	<section class="toc-section">
+		<table class="toc-table">
+			<thead>
+				<tr>
+					<th>NO.</th>
+					<th>RUBRIC</th>
+					<th>TITLE & AUTHOR</th>
+					<th>PAGES</th>
+				</tr>
+			</thead>
+			<tbody>
+				{articles.map((a, i) => (
+					<tr>
+						<td class="mono">0{i + 1}</td>
+						<td><span class="badge">{a.rubric}</span></td>
+						<td>
+							<a href={`/articles/${a.slug}`} class="toc-title">{a.title}</a>
+							<div class="toc-author">{a.author}</div>
+						</td>
+						<td class="mono">{a.pages}</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</section>
+</PageLayout>
+
+<style>
+	.issue-hero {
+		padding: 2.5rem 1.75rem;
+		border-bottom: 4px solid var(--line);
+		background: var(--bg);
+	}
+
+	.kicker {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--signal);
+		display: block;
+		margin-bottom: 0.5rem;
+	}
+
+	h1 {
+		margin: 0 0 0.85rem;
+		font-size: clamp(1.85rem, 4vw, 2.8rem);
+		font-weight: 900;
+	}
+
+	.issue-hero p {
+		margin: 0;
+		max-width: 66ch;
+		color: var(--muted);
+	}
+
+	.toc-section {
+		padding: 2rem 1.75rem;
+	}
+
+	.toc-table {
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+	.toc-table th,
+	.toc-table td {
+		text-align: left;
+		padding: 1rem 0.75rem;
+		border-bottom: 2px solid var(--subtle-line);
+		vertical-align: top;
+	}
+
+	.toc-table th {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		border-bottom: 3px solid var(--line);
+	}
+
+	.mono {
+		font-family: var(--mono);
+		font-size: 0.82rem;
+		font-weight: 700;
+	}
+
+	.toc-title {
+		font-weight: 900;
+		font-size: 1.05rem;
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.toc-title:hover {
+		color: var(--signal);
+	}
+
+	.toc-author {
+		font-size: 0.84rem;
+		color: var(--muted);
+		margin-top: 0.2rem;
+	}
+</style>
