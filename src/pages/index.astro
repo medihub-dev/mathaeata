@@ -2,44 +2,25 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import { articles } from '../data/articles';
 
-const rubrics = [
-	{
-		code: 'SEC-01',
-		name: 'Poetry',
-		desc: 'Equational, algebraic, vector, and constraint-driven poetry where mathematical notation is made visible.',
-	},
-	{
-		code: 'SEC-02',
-		name: 'STEM Essays & Studies',
-		desc: 'Theoretical essays on determinism, formal systems, philosophy of mathematics, and structural poetics.',
-	},
-	{
-		code: 'SEC-03',
-		name: 'Visual Art & Sculpture',
-		desc: 'Geometric constructions, recursive painting, spatial tension, and material notation.',
-	},
-	{
-		code: 'SEC-04',
-		name: 'Formal Creation',
-		desc: 'Operational atlases, generative rules, omission protocols, and cross-media experiments.',
-	},
-];
+const editorNotes = articles.filter((a) => a.rubric !== 'Call for Discussion');
+const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
 ---
 
 <PageLayout
-	title="MATHAEATA JOURNAL — ISSN 2841-6708 | Mathematics, Poetry & Formal Creation"
-	description="Electronic serial publication (ISSN 2841-6708) dedicated to mathematical poetry, STEM studies, visual sculpture, and formal creation."
+	title="MATHAEATA JOURNAL — ISSN 2841-6708 | Issue 01 Forthcoming"
+	description="MATHAEATA JOURNAL (ISSN 2841-6708). Issue 01 is forthcoming. Explore About & Editor’s Notes, Philosophy of Making, Call for Discussion, and rolling submissions."
 >
 	<section class="hero">
 		<div class="hero-main">
-			<div class="hero-kicker">ISSUE 01 · INAUGURAL ELECTRONIC EDITION · 2026</div>
+			<div class="hero-kicker">ISSUE 01: FORTHCOMING · NOT YET PUBLISHED</div>
 			<h1>MATHEMATICS IS REALITY; NOTATION IS FORM.</h1>
 			<p class="hero-lead">
-				<strong>MATHAEATA JOURNAL</strong> (ISSN 2841-6708) is an open-access serial investigating the structural continuum between mathematical relations, poetry, visual art, and deterministic making.
+				<strong>MATHAEATA JOURNAL</strong> (ISSN 2841-6708) is preparing <strong>Issue 01</strong>. While Issue 01 has not yet been published, this page presents <strong>About & Editor’s Notes</strong>, <strong>Philosophy of Making</strong>, and an <strong>Open Call for Discussion</strong>. Submissions are evaluated on a rolling basis at <strong>mathaeata.submissions@gmail.com</strong>, and published issues will be downloadable via the distribution service once released.
 			</p>
 			<div class="hero-actions">
-				<a href="#issue-contents" class="btn-primary">READ ISSUE 01 (6 ARTICLES)</a>
-				<a href="/philosophy" class="btn-secondary">PHILOSOPHY OF MAKING →</a>
+				<a href="#about-notes" class="btn-primary">ABOUT & EDITOR’S NOTES</a>
+				<a href="#discussion" class="btn-secondary">CALL FOR DISCUSSION</a>
+				<a href="/submissions" class="btn-secondary">SUBMIT (ROLLING) →</a>
 			</div>
 		</div>
 
@@ -49,59 +30,46 @@ const rubrics = [
 				<span class="meta-val">ISSN 2841-6708 (Online)</span>
 			</div>
 			<div class="meta-block">
-				<span class="meta-label">CURRENT VOLUME</span>
-				<span class="meta-val">Vol. 1, Issue 01 (2026)</span>
+				<span class="meta-label">ISSUE 01 STATUS</span>
+				<span class="meta-val status-pending">Forthcoming (Not Yet Published)</span>
 			</div>
 			<div class="meta-block">
-				<span class="meta-label">PUBLICATION MODEL</span>
-				<span class="meta-val">Diamond Open Access · No APC</span>
+				<span class="meta-label">SUBMISSIONS (ROLLING)</span>
+				<span class="meta-val">mathaeata.submissions@gmail.com</span>
 			</div>
 			<div class="meta-block">
-				<span class="meta-label">EDITORIAL DESK</span>
-				<span class="meta-val">editorial@mathaeata.org</span>
+				<span class="meta-label">ISSUE DOWNLOADS</span>
+				<span class="meta-val">Via Distribution Service After Release</span>
 			</div>
 		</aside>
 	</section>
 
-	<section id="rubrics" class="section-block">
+	<section id="about-notes" class="section-block">
 		<div class="section-header">
-			<span class="section-num">01 / RUBRICS</span>
-			<h2>EDITORIAL SECTIONS</h2>
-		</div>
-		<div class="rubrics-grid">
-			{rubrics.map((r) => (
-				<div class="rubric-card">
-					<div class="rubric-code">{r.code}</div>
-					<h3>{r.name}</h3>
-					<p>{r.desc}</p>
-				</div>
-			))}
-		</div>
-	</section>
-
-	<section id="issue-contents" class="section-block">
-		<div class="section-header">
-			<span class="section-num">02 / ISSUE 01 CONTENTS</span>
-			<h2>PUBLISHED CONTRIBUTIONS ({articles.length})</h2>
+			<span class="section-num">01 / ABOUT & EDITOR’S NOTES</span>
+			<h2>THOUGHTS FROM THE EDITOR & NOTES ON MAKING</h2>
+			<p class="section-sub">
+				These texts are part of <strong>About & Editor’s Notes</strong> (not published Issue 01 articles), drawn from <em>Code: Logic of Making</em> to frame the journal’s approach to mathematical relations, notation, and form.
+			</p>
 		</div>
 
 		<div class="articles-list">
-			{articles.map((article, idx) => (
+			{editorNotes.map((note, idx) => (
 				<article class="article-row">
 					<div class="article-index">0{idx + 1}</div>
 					<div class="article-info">
 						<div class="article-tags">
-							<span class="badge">{article.rubric}</span>
-							<span class="article-pages">{article.pages} · {article.doiOrId}</span>
+							<span class="badge">{note.rubric}</span>
+							<span class="article-meta">{note.status} · {note.docId}</span>
 						</div>
 						<h3>
-							<a href={`/articles/${article.slug}`}>{article.title}</a>
+							<a href={`/articles/${note.slug}`}>{note.title}</a>
 						</h3>
-						{article.subtitle && <p class="article-subtitle">{article.subtitle}</p>}
-						<p class="article-excerpt">{article.summary}</p>
+						{note.subtitle && <p class="article-subtitle">{note.subtitle}</p>}
+						<p class="article-excerpt">{note.summary}</p>
 						<div class="article-foot">
-							<span class="article-author">By {article.author}</span>
-							<a href={`/articles/${article.slug}`} class="read-link">READ FULL TEXT →</a>
+							<span class="article-author">{note.author}</span>
+							<a href={`/articles/${note.slug}`} class="read-link">READ NOTE →</a>
 						</div>
 					</div>
 				</article>
@@ -109,24 +77,41 @@ const rubrics = [
 		</div>
 	</section>
 
-	<section class="philosophy-banner">
-		<div class="phil-left">
-			<span class="section-num">03 / CORE THESIS</span>
-			<h2>PHILOSOPHY OF MAKING</h2>
-			<p>
-				Drawn from <em>Code: Logic of Making</em>: every object, thought, and work of art is constituted by mathematical relations. Making notation visible is an aesthetic decision—turning strict constraints into a resonant field of interpretive freedom.
+	<section id="discussion" class="section-block bg-alt">
+		<div class="section-header">
+			<span class="section-num">02 / CALL FOR DISCUSSION</span>
+			<h2>OPEN DEBATE & INQUIRIES AHEAD OF ISSUE 01</h2>
+			<p class="section-sub">
+				Responses, notes, and contributions to these open discussions are evaluated continuously at <strong>mathaeata.submissions@gmail.com</strong>.
 			</p>
-			<a href="/philosophy" class="btn-primary">EXPLORE PROPOSITIONS & ATLAS →</a>
 		</div>
-		<div class="phil-right">
-			<div class="formula-box">
-				<div class="formula-label">PROPOSITION I</div>
-				<p>“Every work is constituted by mathematical relations, whether the author recognizes or explicitly represents them or not.”</p>
-			</div>
-			<div class="formula-box">
-				<div class="formula-label">PROPOSITION III</div>
-				<p>“Poetic transformation of notation may produce an expression that no longer holds as an identity, yet the resulting work remains mathematical.”</p>
-			</div>
+
+		<div class="disc-grid">
+			{discussions.map((item) => (
+				<div class="disc-card">
+					<span class="badge">{item.rubric}</span>
+					<h3><a href={`/articles/${item.slug}`}>{item.title}</a></h3>
+					<p>{item.summary}</p>
+					<div class="disc-foot">
+						<span>Send notes to: mathaeata.submissions@gmail.com</span>
+						<a href={`/articles/${item.slug}`} class="read-link">OPEN PROMPT →</a>
+					</div>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="issue-notice">
+		<div>
+			<span class="section-num">03 / ISSUE 01 & DISTRIBUTION</span>
+			<h2>ISSUE 01 HAS NOT BEEN PUBLISHED YET</h2>
+			<p>
+				Issue 01 is currently in preparation. Submissions are evaluated on a rolling basis via <strong>mathaeata.submissions@gmail.com</strong>. When Issue 01 is released, full issues will be available for download through the designated distribution service.
+			</p>
+		</div>
+		<div class="notice-actions">
+			<a href="/issues/01" class="btn-primary">ISSUE 01 STATUS PAGE →</a>
+			<a href="/philosophy" class="btn-secondary">PHILOSOPHY OF MAKING →</a>
 		</div>
 	</section>
 </PageLayout>
@@ -159,7 +144,7 @@ const rubrics = [
 	.hero-kicker {
 		font-family: var(--mono);
 		font-size: 0.76rem;
-		font-weight: 800;
+		font-weight: 900;
 		color: var(--signal);
 		letter-spacing: 0.08em;
 		margin-bottom: 0.85rem;
@@ -167,7 +152,7 @@ const rubrics = [
 
 	.hero h1 {
 		margin: 0 0 1.1rem;
-		font-size: clamp(2rem, 4.4vw, 3.35rem);
+		font-size: clamp(2rem, 4.4vw, 3.3rem);
 		line-height: 1.02;
 		font-weight: 900;
 		letter-spacing: -0.025em;
@@ -175,8 +160,8 @@ const rubrics = [
 
 	.hero-lead {
 		margin: 0 0 1.75rem;
-		font-size: 1.04rem;
-		max-width: 60ch;
+		font-size: 1.02rem;
+		max-width: 64ch;
 		color: var(--muted);
 	}
 
@@ -191,7 +176,7 @@ const rubrics = [
 		display: inline-block;
 		padding: 0.75rem 1.15rem;
 		font-family: var(--mono);
-		font-size: 0.78rem;
+		font-size: 0.76rem;
 		font-weight: 800;
 		text-decoration: none;
 		letter-spacing: 0.05em;
@@ -229,7 +214,7 @@ const rubrics = [
 		border-bottom: 2px solid var(--line);
 		display: flex;
 		flex-direction: column;
-		gap: 0.2rem;
+		gap: 0.25rem;
 	}
 
 	.meta-block:last-child {
@@ -246,13 +231,22 @@ const rubrics = [
 
 	.meta-val {
 		font-family: var(--mono);
-		font-size: 0.9rem;
+		font-size: 0.86rem;
 		font-weight: 800;
+		word-break: break-word;
+	}
+
+	.status-pending {
+		color: var(--signal);
 	}
 
 	.section-block {
 		padding: 2.5rem 1.75rem;
 		border-bottom: 4px solid var(--line);
+	}
+
+	.bg-alt {
+		background: var(--bg);
 	}
 
 	.section-header {
@@ -267,56 +261,19 @@ const rubrics = [
 		font-weight: 800;
 		color: var(--signal);
 		letter-spacing: 0.08em;
+		display: block;
 	}
 
 	.section-header h2 {
-		margin: 0.25rem 0 0;
+		margin: 0.25rem 0 0.45rem;
 		font-size: 1.65rem;
 		font-weight: 900;
-		letter-spacing: -0.01em;
 	}
 
-	.rubrics-grid {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 1.25rem;
-	}
-
-	@media (max-width: 900px) {
-		.rubrics-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-
-	@media (max-width: 540px) {
-		.rubrics-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.rubric-card {
-		border: 2px solid var(--line);
-		padding: 1.25rem;
-		background: var(--bg);
-	}
-
-	.rubric-code {
-		font-family: var(--mono);
-		font-size: 0.72rem;
-		font-weight: 800;
-		color: var(--signal);
-		margin-bottom: 0.4rem;
-	}
-
-	.rubric-card h3 {
-		margin: 0 0 0.5rem;
-		font-size: 1.05rem;
-		font-weight: 900;
-	}
-
-	.rubric-card p {
+	.section-sub {
 		margin: 0;
-		font-size: 0.86rem;
+		max-width: 72ch;
+		font-size: 0.94rem;
 		color: var(--muted);
 	}
 
@@ -360,7 +317,7 @@ const rubrics = [
 		margin-bottom: 0.55rem;
 	}
 
-	.article-pages {
+	.article-meta {
 		font-family: var(--mono);
 		font-size: 0.75rem;
 		color: var(--muted);
@@ -368,9 +325,8 @@ const rubrics = [
 
 	.article-info h3 {
 		margin: 0 0 0.35rem;
-		font-size: 1.35rem;
+		font-size: 1.32rem;
 		font-weight: 900;
-		line-height: 1.2;
 	}
 
 	.article-info h3 a {
@@ -385,7 +341,6 @@ const rubrics = [
 	.article-subtitle {
 		margin: 0 0 0.6rem;
 		font-size: 0.92rem;
-		font-weight: 600;
 		color: var(--muted);
 	}
 
@@ -421,66 +376,86 @@ const rubrics = [
 		text-decoration: underline;
 	}
 
-	.philosophy-banner {
+	.disc-grid {
 		display: grid;
-		grid-template-columns: 1.1fr 1fr;
-		background: var(--bg);
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
 	}
 
-	@media (max-width: 860px) {
-		.philosophy-banner {
+	@media (max-width: 800px) {
+		.disc-grid {
 			grid-template-columns: 1fr;
 		}
 	}
 
-	.phil-left {
-		padding: 2.5rem 1.75rem;
-		border-right: 3px solid var(--line);
-	}
-
-	@media (max-width: 860px) {
-		.phil-left {
-			border-right: none;
-			border-bottom: 3px solid var(--line);
-		}
-	}
-
-	.phil-left h2 {
-		margin: 0.3rem 0 0.9rem;
-		font-size: 1.75rem;
-		font-weight: 900;
-	}
-
-	.phil-left p {
-		margin: 0 0 1.4rem;
-		max-width: 56ch;
-	}
-
-	.phil-right {
-		padding: 2.5rem 1.75rem;
-		display: flex;
-		flex-direction: column;
-		gap: 1.1rem;
-		justify-content: center;
-	}
-
-	.formula-box {
+	.disc-card {
 		background: var(--surface);
 		border: 2px solid var(--line);
-		padding: 1.15rem;
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1rem;
 	}
 
-	.formula-label {
-		font-family: var(--mono);
-		font-size: 0.72rem;
+	.disc-card h3 {
+		margin: 0.65rem 0 0.5rem;
+		font-size: 1.2rem;
 		font-weight: 900;
-		color: var(--signal);
-		margin-bottom: 0.4rem;
 	}
 
-	.formula-box p {
+	.disc-card h3 a {
+		text-decoration: none;
+		color: var(--ink);
+	}
+
+	.disc-card h3 a:hover {
+		color: var(--signal);
+	}
+
+	.disc-card p {
 		margin: 0;
 		font-size: 0.92rem;
-		font-style: italic;
+		color: var(--muted);
+	}
+
+	.disc-foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5rem;
+		padding-top: 0.85rem;
+		border-top: 1.5px solid var(--subtle-line);
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		color: var(--muted);
+	}
+
+	.issue-notice {
+		padding: 2.5rem 1.75rem;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.issue-notice h2 {
+		margin: 0.3rem 0 0.65rem;
+		font-size: 1.5rem;
+		font-weight: 900;
+	}
+
+	.issue-notice p {
+		margin: 0;
+		max-width: 64ch;
+		color: var(--muted);
+	}
+
+	.notice-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
 	}
 </style>
