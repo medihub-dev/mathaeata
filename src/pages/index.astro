@@ -1,559 +1,486 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { articles } from '../data/articles';
 
-const pageTitle = 'MATHAEATA JOURNAL — Poetry, Art & Formal Creation';
-const pageDescription =
-	'International journal of mathematical poetry, mathematical art, STEM Essays, studies, and formal creation. Submissions at mathaeata.submissions@gmail.com.';
-
-const cards = [
+const rubrics = [
 	{
-		title: 'I. REALITY & VISIBLE NOTATION',
-		body: 'Every object, thought, action, and artwork exists within a network of mathematical relations, whether recognized or left unspoken. A work does not become more mathematical merely by displaying a recognizable formula, and equations need not stay bound to their original identity when transformed into verse or visual matter: the expression may shift while its mathematical ground remains.',
+		code: 'SEC-01',
+		name: 'Poetry',
+		desc: 'Equational, algebraic, vector, and constraint-driven poetry where mathematical notation is made visible.',
 	},
 	{
-		title: 'II. DETERMINISM, CHANCE & RUPTURE',
-		body: 'Processes unfold deterministically even when outcomes are unforeseen and an author’s knowledge of governing relations is always partial. Structure is not a cage against freedom; constraint sharpens choice, weight, and resonance. True agency lives both in constructing a system and in knowing the exact moment to break or interrupt it—as architect and saboteur at once.',
+		code: 'SEC-02',
+		name: 'STEM Essays & Studies',
+		desc: 'Theoretical essays on determinism, formal systems, philosophy of mathematics, and structural poetics.',
 	},
 	{
-		title: 'III. POEM, EQUATION, IMAGE, ACT',
-		body: 'Different practices—poetry, visual art, notation, diagrams, material gestures—can share a rule, an operation, or a transformation without sharing a single surface form. No repetition is identical across time, space, or medium; each recurrence enters a new field of relations and opens fresh meaning for the reader.',
+		code: 'SEC-03',
+		name: 'Visual Art & Sculpture',
+		desc: 'Geometric constructions, recursive painting, spatial tension, and material notation.',
 	},
 	{
-		title: 'IV. FORMS & OPERATIONS',
-		body: 'We welcome work across vectors, matrices, series, limits, calculus, geometry, topology, number theory, logic, recursion, omission, substitution, and hybrid visual-textual scores—where formal rigor and lived human pressure collide without false polish.',
-	},
-];
-
-const terms = [
-	{
-		label: 'ORIGINALITY:',
-		text: 'Submissions must be previously unpublished (not in print, online journals, or public collections at the time of consideration).',
-	},
-	{
-		label: 'FORMATS:',
-		text: 'Text poems, visual/typographic or notation-heavy poems, artwork/sculpture documentation or plates, essays/studies, and concise notes on structural or mathematical operations if helpful.',
-	},
-	{
-		label: 'LANGUAGE:',
-		text: 'All submissions, descriptions of works, and author biographies are published in English.',
-	},
-	{
-		label: 'RIGHTS:',
-		text: 'First publication rights for MATHAEATA JOURNAL; rights revert to the author upon publication with attribution.',
+		code: 'SEC-04',
+		name: 'Formal Creation',
+		desc: 'Operational atlases, generative rules, omission protocols, and cross-media experiments.',
 	},
 ];
 ---
 
-<PageLayout title={pageTitle} description={pageDescription}>
-	<section class="hero-block">
-		<div class="hero-left">
-			<p class="eyebrow">EVERY OBJECT, THOUGHT, ACT, AND WORK IS MATHEMATICAL</p>
-			<h1>
-				MATHEMATICS<br />
-				IS REALITY.<br />
-				FORM IS TENSION.
-			</h1>
-			<p class="hero-statement">
-				<strong>MATHAEATA JOURNAL</strong> is an international forum for mathematical poetry,
-				mathematical art, and formal creation. In our practice, <em>mathematical poetry</em> names
-				a way of working in which mathematical notation is made visible within a poem—not a claim
-				that other poetry stands outside mathematics, nor a demand that every line act as a
-				classroom proof.
+<PageLayout
+	title="MATHAEATA JOURNAL — ISSN 2841-6708 | Mathematics, Poetry & Formal Creation"
+	description="Electronic serial publication (ISSN 2841-6708) dedicated to mathematical poetry, STEM studies, visual sculpture, and formal creation."
+>
+	<section class="hero">
+		<div class="hero-main">
+			<div class="hero-kicker">ISSUE 01 · INAUGURAL ELECTRONIC EDITION · 2026</div>
+			<h1>MATHEMATICS IS REALITY; NOTATION IS FORM.</h1>
+			<p class="hero-lead">
+				<strong>MATHAEATA JOURNAL</strong> (ISSN 2841-6708) is an open-access serial investigating the structural continuum between mathematical relations, poetry, visual art, and deterministic making.
 			</p>
 			<div class="hero-actions">
-				<a href="#submissions" class="action-btn hot">SUBMIT UNPUBLISHED WORK →</a>
-				<a href="#manifesto" class="action-btn">READ MANIFESTO</a>
+				<a href="#issue-contents" class="btn-primary">READ ISSUE 01 (6 ARTICLES)</a>
+				<a href="/philosophy" class="btn-secondary">PHILOSOPHY OF MAKING →</a>
 			</div>
 		</div>
 
-		<aside class="hero-right">
-			<div class="cell">
-				<span class="cell-k">JOURNAL</span>
-				<span class="cell-v">MATHAEATA JOURNAL</span>
+		<aside class="hero-meta">
+			<div class="meta-block">
+				<span class="meta-label">SERIAL IDENTIFIER</span>
+				<span class="meta-val">ISSN 2841-6708 (Online)</span>
 			</div>
-			<div class="cell">
-				<span class="cell-k">FOCUS</span>
-				<span class="cell-v">MATHEMATICAL POETRY &amp; ART</span>
+			<div class="meta-block">
+				<span class="meta-label">CURRENT VOLUME</span>
+				<span class="meta-val">Vol. 1, Issue 01 (2026)</span>
 			</div>
-			<div class="cell">
-				<span class="cell-k">SUBMISSIONS</span>
-				<a href="mailto:mathaeata.submissions@gmail.com" class="cell-link">
-					mathaeata.submissions@gmail.com
-				</a>
+			<div class="meta-block">
+				<span class="meta-label">PUBLICATION MODEL</span>
+				<span class="meta-val">Diamond Open Access · No APC</span>
 			</div>
-			<div class="cell cell-dark">
-				<span class="cell-k">AXIOM // TRANSFORMATION</span>
-				<pre class="math-raw"><code>rule → structure → rupture
-identity(x) ⇝ poem(x)</code></pre>
+			<div class="meta-block">
+				<span class="meta-label">EDITORIAL DESK</span>
+				<span class="meta-val">editorial@mathaeata.org</span>
 			</div>
 		</aside>
 	</section>
 
-	<section id="manifesto" class="section-block">
-		<div class="section-head">
-			<span class="num">01</span>
-			<h2>MANIFESTO — LOGIC OF MAKING &amp; POETIC STRUCTURE</h2>
+	<section id="rubrics" class="section-block">
+		<div class="section-header">
+			<span class="section-num">01 / RUBRICS</span>
+			<h2>EDITORIAL SECTIONS</h2>
 		</div>
-
-		<div class="manifesto-grid">
-			{
-				cards.map((card) => (
-					<article class="m-card">
-						<h3>{card.title}</h3>
-						<p>{card.body}</p>
-					</article>
-				))
-			}
-		</div>
-	</section>
-
-	<section id="issues" class="section-block">
-		<div class="section-head">
-			<span class="num">02</span>
-			<h2>ISSUES (PDF)</h2>
-		</div>
-
-		<div class="issues-grid">
-			<article class="issue-card">
-				<div class="issue-top">
-					<span class="badge">ISSUE 01</span>
-					<span class="issue-status">TARGET: 18.12.2026</span>
+		<div class="rubrics-grid">
+			{rubrics.map((r) => (
+				<div class="rubric-card">
+					<div class="rubric-code">{r.code}</div>
+					<h3>{r.name}</h3>
+					<p>{r.desc}</p>
 				</div>
-				<h3>ISSUE 01 — PDF EDITION</h3>
-				<p class="issue-note">Edited by Radoslav Rochallyi. English PDF edition.</p>
-				<div class="issue-actions">
-					<a href="/issues/01" class="action-btn">OPEN ISSUE 01 →</a>
-				</div>
-			</article>
+			))}
 		</div>
 	</section>
 
-	<section id="submissions" class="section-block sub-section">
-		<div class="section-head">
-			<span class="num">03</span>
-			<h2>SUBMISSIONS — UNPUBLISHED MATHEMATICAL/STEM POETRY, ART, ESSAYS</h2>
+	<section id="issue-contents" class="section-block">
+		<div class="section-header">
+			<span class="section-num">02 / ISSUE 01 CONTENTS</span>
+			<h2>PUBLISHED CONTRIBUTIONS ({articles.length})</h2>
 		</div>
 
-		<div class="sub-grid">
-			<div class="sub-main">
-				<p class="sub-lead">
-					MATHAEATA JOURNAL invites previously unpublished mathematical poetry, visual/sculptural
-					works, and formal essays from writers and artists worldwide.
-				</p>
-				<p>
-					Send works that make mathematical notation visible, work through formal or structural
-					rules, or test the boundary between mathematical relation, visual layout, and poetic
-					language. Works may be driven by equations, sequences, vectors, matrices, set or
-					logical structures, geometric/topological form, or deliberate structural shifts.
-				</p>
-				<ul class="terms">
-					{
-						terms.map((term) => (
-							<li>
-								<strong>{term.label}</strong> {term.text}
-							</li>
-						))
-					}
-				</ul>
-			</div>
-
-			<div class="sub-box">
-				<span class="cell-k">SEND UNPUBLISHED WORK BY 18.12.2026</span>
-				<a href="mailto:mathaeata.submissions@gmail.com" class="big-mail">
-					mathaeata.submissions@gmail.com
-				</a>
-				<p class="sub-note">
-					Include your work(s), a short bio, and the title(s) in your email. Please keep work
-					unpublished while under review.
-				</p>
-			</div>
+		<div class="articles-list">
+			{articles.map((article, idx) => (
+				<article class="article-row">
+					<div class="article-index">0{idx + 1}</div>
+					<div class="article-info">
+						<div class="article-tags">
+							<span class="badge">{article.rubric}</span>
+							<span class="article-pages">{article.pages} · {article.doiOrId}</span>
+						</div>
+						<h3>
+							<a href={`/articles/${article.slug}`}>{article.title}</a>
+						</h3>
+						{article.subtitle && <p class="article-subtitle">{article.subtitle}</p>}
+						<p class="article-excerpt">{article.summary}</p>
+						<div class="article-foot">
+							<span class="article-author">By {article.author}</span>
+							<a href={`/articles/${article.slug}`} class="read-link">READ FULL TEXT →</a>
+						</div>
+					</div>
+				</article>
+			))}
 		</div>
 	</section>
 
-	<section id="masthead" class="section-block">
-		<div class="section-head">
-			<span class="num">04</span>
-			<h2>MASTHEAD</h2>
+	<section class="philosophy-banner">
+		<div class="phil-left">
+			<span class="section-num">03 / CORE THESIS</span>
+			<h2>PHILOSOPHY OF MAKING</h2>
+			<p>
+				Drawn from <em>Code: Logic of Making</em>: every object, thought, and work of art is constituted by mathematical relations. Making notation visible is an aesthetic decision—turning strict constraints into a resonant field of interpretive freedom.
+			</p>
+			<a href="/philosophy" class="btn-primary">EXPLORE PROPOSITIONS & ATLAS →</a>
 		</div>
-
-		<div class="masthead-list">
-			<div class="mh-row">
-				<span class="mh-role">EDITOR-IN-CHIEF</span>
-				<span class="mh-name">Radoslav Rochallyi</span>
+		<div class="phil-right">
+			<div class="formula-box">
+				<div class="formula-label">PROPOSITION I</div>
+				<p>“Every work is constituted by mathematical relations, whether the author recognizes or explicitly represents them or not.”</p>
 			</div>
-			<div class="mh-row">
-				<span class="mh-role">PUBLICATION</span>
-				<span class="mh-name">MATHAEATA JOURNAL</span>
-			</div>
-			<div class="mh-row">
-				<span class="mh-role">SUBMISSIONS</span>
-				<span class="mh-name">
-					<a href="mailto:mathaeata.submissions@gmail.com">mathaeata.submissions@gmail.com</a>
-				</span>
+			<div class="formula-box">
+				<div class="formula-label">PROPOSITION III</div>
+				<p>“Poetic transformation of notation may produce an expression that no longer holds as an identity, yet the resulting work remains mathematical.”</p>
 			</div>
 		</div>
 	</section>
 </PageLayout>
 
 <style>
-	.hero-block {
+	.hero {
 		display: grid;
-		grid-template-columns: 1.6fr 1fr;
+		grid-template-columns: 1.65fr 1fr;
 		border-bottom: 4px solid var(--line);
 	}
 
-	.hero-left {
-		padding: 2.25rem 1.5rem;
-		border-right: 4px solid var(--line);
+	@media (max-width: 860px) {
+		.hero {
+			grid-template-columns: 1fr;
+		}
 	}
 
-	.eyebrow {
-		margin: 0 0 1rem;
+	.hero-main {
+		padding: 2.75rem 1.75rem;
+		border-right: 3px solid var(--line);
+	}
+
+	@media (max-width: 860px) {
+		.hero-main {
+			border-right: none;
+			border-bottom: 3px solid var(--line);
+		}
+	}
+
+	.hero-kicker {
+		font-family: var(--mono);
 		font-size: 0.76rem;
 		font-weight: 800;
-		letter-spacing: 0.08em;
 		color: var(--signal);
+		letter-spacing: 0.08em;
+		margin-bottom: 0.85rem;
 	}
 
-	h1 {
-		margin: 0 0 1.25rem;
-		font-size: clamp(2.2rem, 5.8vw, 4.9rem);
-		line-height: 0.94;
+	.hero h1 {
+		margin: 0 0 1.1rem;
+		font-size: clamp(2rem, 4.4vw, 3.35rem);
+		line-height: 1.02;
 		font-weight: 900;
-		letter-spacing: -0.04em;
-		text-transform: uppercase;
+		letter-spacing: -0.025em;
 	}
 
-	.hero-statement {
+	.hero-lead {
 		margin: 0 0 1.75rem;
-		max-width: 66ch;
-		font-size: 0.98rem;
+		font-size: 1.04rem;
+		max-width: 60ch;
+		color: var(--muted);
 	}
 
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.9rem;
+		gap: 0.85rem;
 	}
 
-	.action-btn {
+	.btn-primary,
+	.btn-secondary {
 		display: inline-block;
-		padding: 0.75rem 1.1rem;
-		border: 3px solid var(--line);
-		background: var(--surface);
-		color: var(--ink);
+		padding: 0.75rem 1.15rem;
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		font-weight: 800;
 		text-decoration: none;
-		font-weight: 900;
-		font-size: 0.82rem;
-		box-shadow: 5px 5px 0 var(--line);
+		letter-spacing: 0.05em;
+		border: 2px solid var(--line);
 	}
 
-	.action-btn:hover {
-		transform: translate(2px, 2px);
-		box-shadow: 3px 3px 0 var(--line);
-	}
-
-	.action-btn.hot {
-		background: var(--signal);
-		color: #ffffff;
-	}
-
-	.hero-right {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.cell {
-		padding: 1rem 1.25rem;
-		border-bottom: 2px solid var(--line);
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-	}
-
-	.cell:last-child {
-		border-bottom: none;
-		flex: 1;
-		justify-content: center;
-	}
-
-	.cell-dark {
+	.btn-primary {
 		background: var(--ink);
 		color: var(--surface);
 	}
 
-	.cell-k {
-		font-size: 0.7rem;
+	.btn-primary:hover {
+		background: var(--signal);
+		border-color: var(--signal);
+	}
+
+	.btn-secondary {
+		background: var(--surface);
+		color: var(--ink);
+	}
+
+	.btn-secondary:hover {
+		background: var(--bg);
+	}
+
+	.hero-meta {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		background: var(--bg);
+	}
+
+	.meta-block {
+		padding: 1.15rem 1.5rem;
+		border-bottom: 2px solid var(--line);
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+	}
+
+	.meta-block:last-child {
+		border-bottom: none;
+	}
+
+	.meta-label {
+		font-family: var(--mono);
+		font-size: 0.68rem;
 		font-weight: 800;
+		color: var(--muted);
 		letter-spacing: 0.08em;
-		opacity: 0.75;
 	}
 
-	.cell-v {
-		font-size: 0.92rem;
+	.meta-val {
+		font-family: var(--mono);
+		font-size: 0.9rem;
 		font-weight: 800;
-	}
-
-	.cell-link {
-		font-size: 0.88rem;
-		font-weight: 800;
-		color: var(--signal);
-		text-decoration: none;
-		word-break: break-all;
-	}
-
-	.cell-link:hover {
-		text-decoration: underline;
-	}
-
-	.math-raw {
-		margin: 0.35rem 0 0;
-		font-size: 0.85rem;
-		line-height: 1.45;
-		white-space: pre-wrap;
 	}
 
 	.section-block {
+		padding: 2.5rem 1.75rem;
 		border-bottom: 4px solid var(--line);
 	}
 
-	.section-head {
-		display: flex;
-		align-items: baseline;
-		gap: 1rem;
-		padding: 0.9rem 1.25rem;
-		border-bottom: 3px solid var(--line);
-		background: var(--bg);
-	}
-
-	.num {
-		font-size: 1.05rem;
-		font-weight: 900;
-		color: var(--signal);
-	}
-
-	h2 {
-		margin: 0;
-		font-size: clamp(1.1rem, 2.3vw, 1.55rem);
-		font-weight: 900;
-		letter-spacing: -0.02em;
-		text-transform: uppercase;
-	}
-
-	.manifesto-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-	}
-
-	.m-card {
-		padding: 1.4rem 1.25rem;
-		border-right: 2px solid var(--line);
+	.section-header {
+		margin-bottom: 1.75rem;
+		padding-bottom: 0.85rem;
 		border-bottom: 2px solid var(--line);
 	}
 
-	.m-card:nth-child(2n) {
-		border-right: none;
-	}
-
-	.m-card:nth-last-child(-n + 2) {
-		border-bottom: none;
-	}
-
-	.m-card h3 {
-		margin: 0 0 0.65rem;
-		font-size: 0.98rem;
-		font-weight: 900;
-		text-transform: uppercase;
-	}
-
-	.m-card p {
-		margin: 0;
-		font-size: 0.92rem;
-		color: var(--muted);
-	}
-
-	.issues-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-	}
-
-	.issue-card {
-		padding: 1.4rem 1.25rem;
-		border-right: 2px solid var(--line);
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.issue-card:last-child {
-		border-right: none;
-	}
-
-	.issue-top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
-		flex-wrap: wrap;
-	}
-
-	.issue-status {
-		font-size: 0.72rem;
+	.section-num {
+		font-family: var(--mono);
+		font-size: 0.75rem;
 		font-weight: 800;
-		letter-spacing: 0.06em;
 		color: var(--signal);
+		letter-spacing: 0.08em;
 	}
 
-	.issue-card h3 {
-		margin: 0;
-		font-size: 1.05rem;
+	.section-header h2 {
+		margin: 0.25rem 0 0;
+		font-size: 1.65rem;
 		font-weight: 900;
-		text-transform: uppercase;
+		letter-spacing: -0.01em;
 	}
 
-	.issue-note {
-		margin: 0;
-		font-size: 0.9rem;
-		color: var(--muted);
-	}
-
-	.issue-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 0.25rem;
-	}
-
-	.sub-section {
-		background: #fbfaf7;
-	}
-
-	.sub-grid {
+	.rubrics-grid {
 		display: grid;
-		grid-template-columns: 1.5fr 1fr;
-	}
-
-	.sub-main {
-		padding: 1.5rem 1.25rem;
-		border-right: 2px solid var(--line);
-	}
-
-	.sub-lead {
-		margin: 0 0 0.9rem;
-		font-size: 1.02rem;
-		font-weight: 800;
-	}
-
-	.sub-main p {
-		margin: 0 0 1rem;
-		font-size: 0.92rem;
-	}
-
-	.terms {
-		margin: 0;
-		padding-left: 1.15rem;
-		font-size: 0.88rem;
-	}
-
-	.terms li {
-		margin-bottom: 0.55rem;
-	}
-
-	.sub-box {
-		padding: 1.5rem 1.25rem;
-		background: var(--bg);
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		gap: 0.75rem;
-	}
-
-	.big-mail {
-		font-size: clamp(0.95rem, 1.8vw, 1.25rem);
-		font-weight: 900;
-		color: var(--ink);
-		background: var(--surface);
-		border: 3px solid var(--line);
-		padding: 0.75rem;
-		text-decoration: none;
-		box-shadow: 4px 4px 0 var(--line);
-		word-break: break-all;
-	}
-
-	.big-mail:hover {
-		background: var(--signal);
-		color: #ffffff;
-	}
-
-	.sub-note {
-		margin: 0;
-		font-size: 0.82rem;
-		color: var(--muted);
-	}
-
-	.masthead-list {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.mh-row {
-		display: grid;
-		grid-template-columns: 220px 1fr;
-		gap: 1rem;
-		padding: 0.95rem 1.25rem;
-		border-bottom: 2px solid var(--line);
-	}
-
-	.mh-row:last-child {
-		border-bottom: none;
-	}
-
-	.mh-role {
-		font-size: 0.78rem;
-		font-weight: 900;
-		letter-spacing: 0.06em;
-		color: var(--muted);
-	}
-
-	.mh-name {
-		font-size: 0.95rem;
-		font-weight: 800;
-	}
-
-	.mh-name a {
-		color: var(--ink);
-		text-decoration: none;
-		border-bottom: 2px solid var(--signal);
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1.25rem;
 	}
 
 	@media (max-width: 900px) {
-		.hero-block,
-		.manifesto-grid,
-		.sub-grid {
+		.rubrics-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 540px) {
+		.rubrics-grid {
 			grid-template-columns: 1fr;
 		}
+	}
 
-		.hero-left,
-		.m-card,
-		.sub-main,
-		.issue-card {
+	.rubric-card {
+		border: 2px solid var(--line);
+		padding: 1.25rem;
+		background: var(--bg);
+	}
+
+	.rubric-code {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 800;
+		color: var(--signal);
+		margin-bottom: 0.4rem;
+	}
+
+	.rubric-card h3 {
+		margin: 0 0 0.5rem;
+		font-size: 1.05rem;
+		font-weight: 900;
+	}
+
+	.rubric-card p {
+		margin: 0;
+		font-size: 0.86rem;
+		color: var(--muted);
+	}
+
+	.articles-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.article-row {
+		display: grid;
+		grid-template-columns: 64px 1fr;
+		gap: 1.25rem;
+		padding: 1.65rem 0;
+		border-bottom: 2px solid var(--subtle-line);
+	}
+
+	.article-row:last-child {
+		border-bottom: none;
+		padding-bottom: 0;
+	}
+
+	@media (max-width: 600px) {
+		.article-row {
+			grid-template-columns: 1fr;
+			gap: 0.5rem;
+		}
+	}
+
+	.article-index {
+		font-family: var(--mono);
+		font-size: 1.5rem;
+		font-weight: 900;
+		color: var(--muted);
+	}
+
+	.article-tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 0.55rem;
+	}
+
+	.article-pages {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		color: var(--muted);
+	}
+
+	.article-info h3 {
+		margin: 0 0 0.35rem;
+		font-size: 1.35rem;
+		font-weight: 900;
+		line-height: 1.2;
+	}
+
+	.article-info h3 a {
+		text-decoration: none;
+		color: var(--ink);
+	}
+
+	.article-info h3 a:hover {
+		color: var(--signal);
+	}
+
+	.article-subtitle {
+		margin: 0 0 0.6rem;
+		font-size: 0.92rem;
+		font-weight: 600;
+		color: var(--muted);
+	}
+
+	.article-excerpt {
+		margin: 0 0 0.95rem;
+		max-width: 74ch;
+		font-size: 0.94rem;
+	}
+
+	.article-foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	.article-author {
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		font-weight: 800;
+	}
+
+	.read-link {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		font-weight: 900;
+		color: var(--signal);
+		text-decoration: none;
+	}
+
+	.read-link:hover {
+		text-decoration: underline;
+	}
+
+	.philosophy-banner {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		background: var(--bg);
+	}
+
+	@media (max-width: 860px) {
+		.philosophy-banner {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.phil-left {
+		padding: 2.5rem 1.75rem;
+		border-right: 3px solid var(--line);
+	}
+
+	@media (max-width: 860px) {
+		.phil-left {
 			border-right: none;
-			border-bottom: 2px solid var(--line);
+			border-bottom: 3px solid var(--line);
 		}
+	}
 
-		.m-card:nth-last-child(-n + 2) {
-			border-bottom: 2px solid var(--line);
-		}
+	.phil-left h2 {
+		margin: 0.3rem 0 0.9rem;
+		font-size: 1.75rem;
+		font-weight: 900;
+	}
 
-		.m-card:last-child,
-		.sub-main,
-		.issue-card:last-child {
-			border-bottom: none;
-		}
+	.phil-left p {
+		margin: 0 0 1.4rem;
+		max-width: 56ch;
+	}
 
-		.mh-row {
-			grid-template-columns: 1fr;
-			gap: 0.25rem;
-		}
+	.phil-right {
+		padding: 2.5rem 1.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.1rem;
+		justify-content: center;
+	}
+
+	.formula-box {
+		background: var(--surface);
+		border: 2px solid var(--line);
+		padding: 1.15rem;
+	}
+
+	.formula-label {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 900;
+		color: var(--signal);
+		margin-bottom: 0.4rem;
+	}
+
+	.formula-box p {
+		margin: 0;
+		font-size: 0.92rem;
+		font-style: italic;
 	}
 </style>
