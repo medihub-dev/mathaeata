@@ -1,0 +1,124 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+
+<PageLayout
+	title="Contact — MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Editorial desk, ISSN bibliographic inquiries, permissions, and legal contact channels for Mathaeata Journal."
+>
+	<section class="c-head">
+		<span class="kicker">CORRESPONDENCE & DESKS</span>
+		<h1>CONTACT</h1>
+		<p>Direct channels for manuscripts, indexing inquiries, permissions, and reader support.</p>
+	</section>
+
+	<section class="c-grid">
+		<div class="c-card">
+			<div class="c-tag">DESK 01</div>
+			<h2>EDITORIAL & SUBMISSIONS</h2>
+			<p>Manuscripts, peer-review correspondence, and general editorial inquiries.</p>
+			<a href="mailto:editorial@mathaeata.org" class="c-mail">editorial@mathaeata.org</a>
+		</div>
+
+		<div class="c-card">
+			<div class="c-tag">DESK 02</div>
+			<h2>ISSN, LIBRARIES & INDEXING</h2>
+			<p>Cataloguing records, national ISSN centers, repositories, and institutional archiving.</p>
+			<a href="mailto:editorial@mathaeata.org" class="c-mail">editorial@mathaeata.org</a>
+		</div>
+
+		<div class="c-card">
+			<div class="c-tag">DESK 03</div>
+			<h2>LEGAL, PRIVACY & PERMISSIONS</h2>
+			<p>Data protection requests, copyright permissions, and physical edition inquiries.</p>
+			<a href="mailto:editorial@mathaeata.org" class="c-mail">editorial@mathaeata.org</a>
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.c-head {
+		padding: 2.5rem 1.75rem;
+		border-bottom: 4px solid var(--line);
+		background: var(--bg);
+	}
+
+	.kicker {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--signal);
+		display: block;
+		margin-bottom: 0.5rem;
+	}
+
+	h1 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(2rem, 4vw, 2.9rem);
+		font-weight: 900;
+	}
+
+	.c-head p {
+		margin: 0;
+		color: var(--muted);
+	}
+
+	.c-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	@media (max-width: 820px) {
+		.c-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.c-card {
+		padding: 2rem 1.75rem;
+		border-right: 3px solid var(--line);
+	}
+
+	.c-card:last-child {
+		border-right: none;
+	}
+
+	@media (max-width: 820px) {
+		.c-card {
+			border-right: none;
+			border-bottom: 3px solid var(--line);
+		}
+		.c-card:last-child {
+			border-bottom: none;
+		}
+	}
+
+	.c-tag {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 800;
+		color: var(--signal);
+		margin-bottom: 0.4rem;
+	}
+
+	.c-card h2 {
+		margin: 0 0 0.65rem;
+		font-size: 1.1rem;
+		font-weight: 900;
+	}
+
+	.c-card p {
+		margin: 0 0 1.1rem;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+
+	.c-mail {
+		font-family: var(--mono);
+		font-size: 0.85rem;
+		font-weight: 800;
+		color: var(--ink);
+		text-decoration: none;
+		border-bottom: 2px solid var(--signal);
+	}
+</style>
