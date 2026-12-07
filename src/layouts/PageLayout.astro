@@ -6,7 +6,7 @@ interface Props {
 
 const {
 	title,
-	description = 'MATHAEATA JOURNAL (ISSN 2841-6708) — Independent serial on mathematical poetry, STEM essays, visual sculpture, and formal creation.',
+	description = 'MATHAEATA JOURNAL (ISSN 2841-6708) — Issue 01 forthcoming. Editor’s notes, philosophy of making, call for discussion, and rolling submissions.',
 } = Astro.props;
 ---
 
@@ -25,23 +25,27 @@ const {
 		<div class="shell">
 			<div class="issn-strip">
 				<span>ISSN 2841-6708 (ONLINE)</span>
-				<span>ISSUE 01 · VOL. 1 · 2026</span>
-				<span>OPEN ACCESS SERIAL · MATHAEATA.ORG</span>
+				<span>ISSUE 01: FORTHCOMING (NOT YET PUBLISHED)</span>
+				<span>SUBMISSIONS: MATHAEATA.SUBMISSIONS@GMAIL.COM</span>
 			</div>
 
 			<header class="site-header">
-				<a href="/" class="brand">
-					<img src="/logo.png" alt="Mathaeata Journal Emblem" class="brand-logo" />
+				<a href="/" class="brand" aria-label="Mathaeata Journal Home">
+					<span class="delta-mark" aria-hidden="true">
+						<span class="delta-top">∆</span>
+						<span class="delta-eq">=</span>
+					</span>
 					<div class="brand-text">
 						<span class="brand-title">MATHAEATA JOURNAL</span>
-						<span class="brand-sub">MATHEMATICS · POETRY · VISUAL STRUCTURE · FORMAL CREATION</span>
+						<span class="brand-sub">MATHEMATICS · POETRY · PHILOSOPHY OF MAKING · DISCUSSION</span>
 					</div>
 				</a>
 
 				<nav class="main-nav" aria-label="Primary Navigation">
-					<a href="/">ISSUE 01</a>
+					<a href="/">HOME</a>
+					<a href="/#about-notes">ABOUT & NOTES</a>
 					<a href="/philosophy">PHILOSOPHY OF MAKING</a>
-					<a href="/issues/01">ARCHIVE</a>
+					<a href="/issues/01">ISSUE 01 (FORTHCOMING)</a>
 					<a href="/submissions">SUBMISSIONS</a>
 					<a href="/masthead">MASTHEAD</a>
 					<a href="/contact">CONTACT</a>
@@ -57,40 +61,38 @@ const {
 					<div class="footer-col">
 						<div class="footer-head">MATHAEATA JOURNAL</div>
 						<p class="footer-desc">
-							An independent electronic serial examining mathematical relations across poetics, STEM essays, spatial sculpture, and deterministic systems.
+							Issue 01 has not been published yet. Rolling submissions are evaluated continuously via <strong>mathaeata.submissions@gmail.com</strong>, and published issues will be downloadable via the distribution service upon release.
 						</p>
 						<p class="footer-issn">
 							<strong>e-ISSN:</strong> 2841-6708<br />
-							<strong>Frequency:</strong> Biannual / Serial<br />
+							<strong>Issue 01:</strong> Forthcoming<br />
 							<strong>URI:</strong> https://mathaeata.org/
 						</p>
 					</div>
 
 					<div class="footer-col">
-						<div class="footer-head">SECTIONS & RUBRICS</div>
+						<div class="footer-head">ABOUT & DISCUSSION</div>
 						<ul class="footer-links">
-							<li><a href="/#rubrics">Poetry & Equational Verse</a></li>
-							<li><a href="/#rubrics">STEM Essays & Studies</a></li>
-							<li><a href="/#rubrics">Visual Art & Sculpture</a></li>
-							<li><a href="/#rubrics">Formal Creation</a></li>
+							<li><a href="/#about-notes">About & Editor’s Notes</a></li>
 							<li><a href="/philosophy">Philosophy of Making</a></li>
-							<li><a href="/issues/01">Issue 01 Index</a></li>
+							<li><a href="/#discussion">Call for Discussion</a></li>
+							<li><a href="/issues/01">Issue 01 (Forthcoming)</a></li>
+							<li><a href="/submissions">Submissions (Rolling)</a></li>
 						</ul>
 					</div>
 
 					<div class="footer-col">
 						<div class="footer-head">JOURNAL & DESK</div>
 						<ul class="footer-links">
-							<li><a href="/masthead">Masthead & Editorial Board</a></li>
-							<li><a href="/submissions">Submissions & Guidelines</a></li>
-							<li><a href="/contact">Contact & Inquiries</a></li>
+							<li><a href="/masthead">Masthead</a></li>
+							<li><a href="/contact">Contact</a></li>
 							<li><a href="/legal/editorial-and-ethics-policy">Editorial & Ethics Policy</a></li>
 							<li><a href="/legal/accessibility-statement">Accessibility Statement</a></li>
 						</ul>
 					</div>
 
 					<div class="footer-col">
-						<div class="footer-head">LEGAL & POLICIES</div>
+						<div class="footer-head">POLICIES & LEGAL</div>
 						<ul class="footer-links">
 							<li><a href="/legal/privacy-policy">Privacy Policy</a></li>
 							<li><a href="/legal/cookie-policy">Cookie Policy</a></li>
@@ -104,8 +106,8 @@ const {
 				</div>
 
 				<div class="footer-bottom">
-					<span>© 2026 MATHAEATA JOURNAL · ISSN 2841-6708 (ONLINE)</span>
-					<span>ALL INDIVIDUAL WORKS © THEIR RESPECTIVE AUTHORS</span>
+					<span>© 2026 MATHAEATA JOURNAL · ISSN 2841-6708 (ONLINE) · ISSUE 01 FORTHCOMING</span>
+					<span>SUBMISSIONS: MATHAEATA.SUBMISSIONS@GMAIL.COM</span>
 				</div>
 			</footer>
 		</div>
@@ -160,7 +162,7 @@ const {
 		background: var(--ink);
 		color: var(--surface);
 		font-family: var(--mono);
-		font-size: 0.74rem;
+		font-size: 0.72rem;
 		letter-spacing: 0.08em;
 		font-weight: 700;
 	}
@@ -184,13 +186,31 @@ const {
 		color: var(--ink);
 	}
 
-	.brand-logo {
-		width: 48px;
-		height: 48px;
-		object-fit: contain;
-		border: 2px solid var(--line);
-		padding: 3px;
-		background: #fff;
+	.delta-mark {
+		width: 52px;
+		height: 56px;
+		border: 2.5px solid var(--line);
+		background: var(--bg);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		line-height: 0.9;
+		flex-shrink: 0;
+	}
+
+	.delta-top {
+		font-size: 1.65rem;
+		font-weight: 900;
+		color: var(--ink);
+	}
+
+	.delta-eq {
+		font-family: var(--mono);
+		font-size: 1.05rem;
+		font-weight: 900;
+		color: var(--signal);
+		margin-top: 1px;
 	}
 
 	.brand-text {
@@ -210,20 +230,20 @@ const {
 		font-size: 0.68rem;
 		color: var(--muted);
 		letter-spacing: 0.06em;
-		margin-top: 0.2rem;
+		margin-top: 0.25rem;
 	}
 
 	.main-nav {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1.15rem;
+		gap: 1rem;
 	}
 
 	.main-nav a {
 		text-decoration: none;
 		color: var(--ink);
 		font-family: var(--mono);
-		font-size: 0.78rem;
+		font-size: 0.76rem;
 		font-weight: 800;
 		letter-spacing: 0.05em;
 		padding-bottom: 2px;
