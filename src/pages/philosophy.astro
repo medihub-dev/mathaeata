@@ -1,0 +1,277 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+
+const propositions = [
+	{
+		num: 'I',
+		text: 'Every work is constituted by mathematical relations, whether the author recognizes or explicitly represents them or not. These relationships can be perceived in different ways and to varying degrees.',
+	},
+	{
+		num: 'II',
+		text: 'Different artistic practices, such as poetry and painting, can share a rule without sharing a form. A copy enters a different network of place, time, material, and context; no work is identical in every respect to another.',
+	},
+	{
+		num: 'III',
+		text: 'A mathematical identity holds within its domain. Poetic transformation of its notation may produce an expression that no longer holds as an identity—yet the resulting work remains mathematical.',
+	},
+	{
+		num: 'IV',
+		text: 'The same rule can give rise to a work that the author did not foresee.',
+	},
+	{
+		num: 'V',
+		text: 'An author’s knowledge of the relations governing a work is always partial. Deliberate choices account for only some of these relations.',
+	},
+];
+
+const operations = [
+	{
+		name: 'Accumulation & Drift',
+		desc: 'A fixed baseline establishes an initial point of reference while an integral or step-by-step increment records the accumulated effect of small influences over time.',
+	},
+	{
+		name: 'Boundary & Omission',
+		desc: 'A boundary becomes visible through aligned endpoints rather than a drawn line; omission leaves a single expected coordinate empty in a 3×3 array so surrounding marks articulate absence.',
+	},
+	{
+		name: 'Cantor Recursion',
+		desc: 'Repeatedly subtracting the middle third of a band generates order through subtraction—presence shaped by absence over a noisy field.',
+	},
+	{
+		name: 'Interrupted Pattern',
+		desc: 'Three structural blocks establish predictability; replacing the expected fourth block—or leaving a gap in a circular arc—turns closure into inquiry.',
+	},
+	{
+		name: 'Inscription & Partial Legibility',
+		desc: 'Marks inscribed in ink and worked beneath wet gesso create stratified legibility between recognizable operators and half-erased traces.',
+	},
+	{
+		name: 'Hermeneutics of Precision',
+		desc: 'A work governed by deterministic rules is closed as a formal system yet open as a field of meaning, compelling the reader to reconstruct its structure.',
+	},
+];
+---
+
+<PageLayout
+	title="Philosophy of Making — MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Foundational editorial philosophy drawn from Code: Logic of Making — mathematical relations, five propositions, determinism, and the Atlas of Forms."
+>
+	<section class="page-hero">
+		<div class="kicker">FOUNDATIONAL STATEMENT · CODE: LOGIC OF MAKING</div>
+		<h1>PHILOSOPHY OF MAKING</h1>
+		<p class="lead">
+			Mathaeata Journal is grounded in the premise that mathematics is reality: every object, thought, action, and artwork exists within mathematical relations. Making notation visible is an aesthetic decision about how those relations are disclosed.
+		</p>
+	</section>
+
+	<section class="two-col">
+		<div class="col-box">
+			<h2>01. MATHEMATICS AS REALITY</h2>
+			<p>
+				Throughout our editorial practice, “mathematical poetry” and “formal creation” refer to methods in which mathematical notation, rules, or spatial constraints are made perceptible in the work. This does not imply that conventional poetry or painting stands outside mathematics.
+			</p>
+			<p>
+				Just as the paper on which a poem is written cannot exist outside physical and geometric laws, no artwork exists outside mathematical relations. Recognizing an equation may enrich perception, yet mathematics lies beneath the symbol itself.
+			</p>
+		</div>
+		<div class="col-box">
+			<h2>02. DETERMINISM & SOVEREIGNTY</h2>
+			<p>
+				Every creative process is determined, including the maker’s decisions. Determinism does not mean predictability: even a precise calculation describes only a selected fraction of the whole, and strict formal rules routinely produce outcomes the author could not foresee.
+			</p>
+			<p>
+				Freedom in making is not the absence of structure, but sovereignty within constraint—and the precision to know when to introduce an intentional breach or asymmetry.
+			</p>
+		</div>
+	</section>
+
+	<section class="section-pad">
+		<div class="sec-title">
+			<span class="kicker">03 / AXIOMATIC FRAMEWORK</span>
+			<h2>FIVE PROPOSITIONS ON MAKING</h2>
+		</div>
+		<div class="prop-list">
+			{propositions.map((p) => (
+				<div class="prop-item">
+					<div class="prop-num">PROP. {p.num}</div>
+					<p>{p.text}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="section-pad bg-alt">
+		<div class="sec-title">
+			<span class="kicker">04 / OPERATIONAL GRAMMAR</span>
+			<h2>ATLAS OF FORMAL OPERATIONS</h2>
+		</div>
+		<div class="ops-grid">
+			{operations.map((op) => (
+				<div class="op-card">
+					<h3>{op.name}</h3>
+					<p>{op.desc}</p>
+				</div>
+			))}
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.page-hero {
+		padding: 2.75rem 1.75rem;
+		border-bottom: 4px solid var(--line);
+		background: var(--bg);
+	}
+
+	.kicker {
+		font-family: var(--mono);
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--signal);
+		letter-spacing: 0.08em;
+		margin-bottom: 0.5rem;
+		display: block;
+	}
+
+	.page-hero h1 {
+		margin: 0 0 1rem;
+		font-size: clamp(2rem, 4vw, 3.1rem);
+		font-weight: 900;
+		line-height: 1.05;
+	}
+
+	.lead {
+		margin: 0;
+		max-width: 68ch;
+		font-size: 1.05rem;
+		color: var(--muted);
+	}
+
+	.two-col {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-bottom: 4px solid var(--line);
+	}
+
+	@media (max-width: 800px) {
+		.two-col {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.col-box {
+		padding: 2.25rem 1.75rem;
+		border-right: 3px solid var(--line);
+	}
+
+	.col-box:last-child {
+		border-right: none;
+	}
+
+	@media (max-width: 800px) {
+		.col-box {
+			border-right: none;
+			border-bottom: 3px solid var(--line);
+		}
+		.col-box:last-child {
+			border-bottom: none;
+		}
+	}
+
+	.col-box h2 {
+		margin: 0 0 1rem;
+		font-size: 1.25rem;
+		font-weight: 900;
+	}
+
+	.section-pad {
+		padding: 2.5rem 1.75rem;
+		border-bottom: 4px solid var(--line);
+	}
+
+	.bg-alt {
+		background: var(--bg);
+		border-bottom: none;
+	}
+
+	.sec-title {
+		margin-bottom: 1.5rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 2px solid var(--line);
+	}
+
+	.sec-title h2 {
+		margin: 0;
+		font-size: 1.55rem;
+		font-weight: 900;
+	}
+
+	.prop-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.prop-item {
+		display: grid;
+		grid-template-columns: 110px 1fr;
+		gap: 1rem;
+		padding: 1.15rem;
+		border: 2px solid var(--line);
+		background: var(--bg);
+	}
+
+	@media (max-width: 600px) {
+		.prop-item {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.prop-num {
+		font-family: var(--mono);
+		font-weight: 900;
+		font-size: 0.85rem;
+		color: var(--signal);
+	}
+
+	.prop-item p {
+		margin: 0;
+		font-size: 0.96rem;
+	}
+
+	.ops-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.25rem;
+	}
+
+	@media (max-width: 900px) {
+		.ops-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 580px) {
+		.ops-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.op-card {
+		background: var(--surface);
+		border: 2px solid var(--line);
+		padding: 1.25rem;
+	}
+
+	.op-card h3 {
+		margin: 0 0 0.55rem;
+		font-size: 1.05rem;
+		font-weight: 900;
+	}
+
+	.op-card p {
+		margin: 0;
+		font-size: 0.88rem;
+		color: var(--muted);
+	}
+</style>
