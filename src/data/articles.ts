@@ -1,20 +1,19 @@
 export type Rubric =
-	| 'Poetry'
-	| 'STEM Essays & Studies'
-	| 'Visual Art & Sculpture'
-	| 'Formal Creation';
+	| 'Editor’s Notes'
+	| 'Philosophy of Making'
+	| 'Visual & Formal Notes'
+	| 'Call for Discussion';
 
 export interface ArticleItem {
 	slug: string;
-	issue: string;
+	status: string;
 	year: string;
 	rubric: Rubric;
 	title: string;
 	subtitle?: string;
 	author: string;
 	affiliation?: string;
-	pages: string;
-	doiOrId: string;
+	docId: string;
 	summary: string;
 	formula?: string;
 	body: string[];
@@ -23,122 +22,116 @@ export interface ArticleItem {
 export const articles: ArticleItem[] = [
 	{
 		slug: 'boundary-condition-and-recurrence',
-		issue: 'Issue 01',
+		status: 'About & Editor’s Notes',
 		year: '2026',
-		rubric: 'Poetry',
+		rubric: 'Editor’s Notes',
 		title: 'Boundary Condition & Recurrence',
-		subtitle: 'Three equational poems on limits, remainder, and incomplete closure',
+		subtitle: 'Editor’s note on division with remainder, continued fractions, and incomplete closure',
 		author: 'Radoslav Rochallyi',
-		affiliation: 'Independent Researcher & Poet',
-		pages: 'pp. 04–11',
-		doiOrId: 'MJ-01-2026-001',
+		affiliation: 'Editor, Mathaeata Journal',
+		docId: 'MJ-NOTE-001',
 		summary:
-			'A sequence of formal poems treating division with remainder, continued fractions, and vertical alignment as structural carriers of human tension.',
+			'Editor’s note examining division with remainder, continued fractions, and vertical alignment as structural carriers of tension ahead of Issue 01.',
 		formula: 'φ = 1 + 1 / (1 + 1 / (1 + 1 / …)) ≈ 1.618034',
 		body: [
 			'17 : 5 = 3, remainder 2. 29 : 9 = 3, remainder 2. 11 : 3 = 3, remainder 2. 23 : 7 = 3, remainder 2. What cannot be absorbed into whole integer symmetry remains as two irreducible units: You and Me.',
 			'Extended indefinitely, the continued fraction approaches the golden ratio φ ≈ 1.618, yet every finite stage produces a ratio of consecutive Fibonacci integers that nears the limit without ever arriving. Is not achieving the goal the very definition of a process?',
-			'In mathematical poetry, notation is never decorative ornament. When an equation is transposed into verse, it may cease to hold as a classical identity while remaining fully embedded within mathematical relations—disclosing how constraint sharpens semantic friction.',
+			'In mathematical poetry, notation is never decorative ornament. When an equation is transposed into verse, it may cease to hold as a classical identity while remaining embedded within mathematical relations.',
 		],
 	},
 	{
 		slug: 'relations-determinism-and-visible-notation',
-		issue: 'Issue 01',
+		status: 'Philosophy of Making',
 		year: '2026',
-		rubric: 'STEM Essays & Studies',
+		rubric: 'Philosophy of Making',
 		title: 'Relations, Determinism, and Visible Notation',
-		subtitle: 'On the ontology of mathematical structure in aesthetic making',
+		subtitle: 'Thoughts from the editor on mathematical relations and aesthetic disclosure',
 		author: 'Radoslav Rochallyi',
-		affiliation: 'Editorial Board, Mathaeata Journal',
-		pages: 'pp. 12–23',
-		doiOrId: 'MJ-01-2026-002',
+		affiliation: 'Editor, Mathaeata Journal',
+		docId: 'MJ-PHIL-002',
 		summary:
-			'An inquiry into why every object, thought, and artwork is constituted by mathematical relations, and how making notation visible becomes a deliberate aesthetic choice.',
-		formula: '∀x ∈ Work : R(x) ⊆ Reality',
+			'Foundational note on why every object, thought, and artwork is constituted by mathematical relations, and why making notation visible is an aesthetic choice.',
+		formula: '∆ = R(x) ⊆ Reality',
 		body: [
-			'Every object, thought, action, and work of art exists within mathematical relations. Just as the physical paper on which a poem is printed cannot exist outside geometry and physics, no poem or sculpture stands outside mathematics.',
-			'We must distinguish between the mathematical nature of a work and the mathematics it makes visible. A painting or poem does not become more mathematical simply because it displays a recognizable formula; rather, disclosing notation is an aesthetic decision about how underlying relations are brought to perception.',
-			'Every creative process is determined, including the author’s sequence of choices. Determinism here does not imply that the maker foresees the outcome—an author’s knowledge of the relations governing a work is always partial, and strict rules routinely generate unforeseen forms.',
+			'Every object, thought, action, and work of art exists within mathematical relations. Just as the physical paper on which a poem is written cannot exist outside geometry and physics, no poem or sculpture stands outside mathematics.',
+			'We distinguish between the mathematical nature of a work and the mathematics it makes visible. A painting or poem does not become more mathematical simply because it displays a recognizable formula; disclosing notation is an aesthetic decision.',
+			'Every process is determined, including the author’s sequence of choices. Determinism here does not mean foreseeing the outcome—an author’s knowledge of the relations governing a work is always partial.',
 		],
 	},
 	{
 		slug: 'cantor-drift-and-ouroboros-studies',
-		issue: 'Issue 01',
+		status: 'About & Visual Notes',
 		year: '2026',
-		rubric: 'Visual Art & Sculpture',
+		rubric: 'Visual & Formal Notes',
 		title: 'The Cantor Drift & Ouroboros Studies',
-		subtitle: 'Order created by subtraction and interrupted geometric closure on canvas',
-		author: 'Visual & Spatial Desk',
-		affiliation: 'Mathaeata Curatorial Archive',
-		pages: 'pp. 24–33',
-		doiOrId: 'MJ-01-2026-003',
+		subtitle: 'Notes on order created by subtraction and interrupted geometric closure',
+		author: 'Radoslav Rochallyi',
+		affiliation: 'Editor, Mathaeata Journal',
+		docId: 'MJ-NOTE-003',
 		summary:
-			'Visual documentation and structural analysis of recursive middle-third subtraction and broken circular arcs in mixed-media works.',
+			'Editorial notes on recursive middle-third subtraction and broken circular arcs in mixed-media studies.',
 		formula: 'Cₙ = Cₙ₋₁ \\ ⋃ ((3k + 1)/3ⁿ, (3k + 2)/3ⁿ)',
 		body: [
-			'In The Cantor Drift (2026, acrylic and oil pastel on canvas), a solid horizontal band is repeatedly reduced by removing its middle third across successive iterations. What emerges is order created by subtraction—presence articulated through systematic absence.',
-			'Beneath this strict recursive foreground lies a noisy field of intersecting colored vectors, posing a central structural question: how does a precise formal rule preserve its identity when situated over drift, material grain, and chance?',
-			'Similarly, in Ouroboros Study No. 3, a painted arc establishes the expectation of complete circular closure before stopping short, leaving an open gap where the ends would meet. Structural interruption transforms a closed loop into an active question.',
+			'In The Cantor Drift (2026, acrylic and oil pastel on canvas), a band is repeatedly reduced by removing its middle third across successive iterations. What emerges is order created by subtraction—presence shaped by absence.',
+			'Beneath this recursive foreground lies a field of intersecting colored lines suggesting drift, noise, and direction, raising the question of how a precise rule holds its identity amid chance.',
+			'In Ouroboros Study No. 3, a painted arc suggests a circle yet leaves an open gap where the ends would meet—turning closure into an open question.',
 		],
 	},
 	{
 		slug: 'taxonomy-of-mathematical-poetry',
-		issue: 'Issue 01',
+		status: 'About & Theory',
 		year: '2026',
-		rubric: 'STEM Essays & Studies',
+		rubric: 'Philosophy of Making',
 		title: 'A Structural Taxonomy of Mathematical Poetry',
-		subtitle: 'From algebraic vectors and matrix stanzas to topological and set-theoretic forms',
+		subtitle: 'Mapping algebraic, calculus, analytic, geometric, number-theoretic, and logic forms',
 		author: 'Radoslav Rochallyi',
-		affiliation: 'STEM & Poetics Section',
-		pages: 'pp. 34–45',
-		doiOrId: 'MJ-01-2026-004',
+		affiliation: 'Editor, Mathaeata Journal',
+		docId: 'MJ-PHIL-004',
 		summary:
-			'A systematic classification mapping pure mathematical disciplines—algebra, calculus, analysis, topology, number theory, and logic—onto concrete poetic operations.',
+			'Overview of how pure mathematical branches—algebra, calculus, analysis, geometry, number theory, and logic—inform formal poetic structures.',
 		formula: '∃x (youth(x) ∧ ∀y (P(y) → Q(x, y)))',
 		body: [
-			'Classifying mathematical poetry according to branches of pure mathematics clarifies how formal rules govern poetic space. In Algebraic Poetry, vectors assign magnitude and direction to semantic units, while matrices replace classical stanzas with multi-dimensional relational grids.',
-			'In Calculus and Analysis Poetry, derivatives model the rate of emotional or semantic change near an initial state, whereas Fourier series and limit notations frame recurrence, asymptotic approach, and boundary behavior.',
-			'In Number Theory and Logic Poetry, sequences such as the golden ratio (1 / 6 / 1 / 8 / 0 / 3 / 4) constrain syllable or word counts, while atomic and axiomatic statements eliminate syntactic ambiguity in favor of declarative precision.',
+			'Mapping mathematical poetry by branches of pure mathematics clarifies how formal rules operate on poetic material: vectors and matrices organize relational space, while derivatives, integrals, and limits model change and approach.',
+			'Number-theoretic sequences—such as the golden ratio digits 1 / 6 / 1 / 8 / 0 / 3 / 4—can govern line or syllable counts, while atomic and axiomatic statements test declarative clarity and logical consequence.',
+			'These notes serve as an open conceptual map for contributors preparing work for upcoming issues.',
 		],
 	},
 	{
 		slug: 'atlas-of-formal-operations',
-		issue: 'Issue 01',
+		status: 'Call for Discussion',
 		year: '2026',
-		rubric: 'Formal Creation',
-		title: 'Atlas of Formal Operations in Making',
-		subtitle: 'Field manual on accumulation, omission, piecewise branching, and inscription',
-		author: 'Formal Creation Workshop',
-		affiliation: 'Mathaeata Laboratory',
-		pages: 'pp. 46–54',
-		doiOrId: 'MJ-01-2026-005',
+		rubric: 'Call for Discussion',
+		title: 'Open Discussion: Formal Operations & Making',
+		subtitle: 'Invitation to debate accumulation, omission, piecewise rules, and notation as gesture',
+		author: 'Editorial Desk',
+		affiliation: 'Mathaeata Journal',
+		docId: 'MJ-DISC-005',
 		summary:
-			'Practical compositional protocols translating mathematical operations—baseline and drift, omission in 3×3 arrays, and gesso overpainting—into cross-media practice.',
+			'Open call for discussion on compositional operations—baseline and drift, omission in 3×3 grids, gesso overpainting—and how readers and makers test them.',
 		formula: 'V_result = V(Baseline) + ∫₀¹ y(t) dt',
 		body: [
-			'Accumulation & Drift: Establish a fixed baseline—whether a 20 mm drawn segment or an invariant opening phrase—and introduce controlled increments (+1 mm, +2 mm, +3 mm) across steps so gradual deviation becomes measurable.',
-			'Omission & Boundary: In a three-by-three array of marks, leaving the central position empty makes the surrounding eight marks define an active void. Conversely, starting strokes at irregular coordinates while terminating them along a single un-drawn vertical line renders the boundary visible solely through alignment.',
-			'Inscription & Partial Legibility: Drawing mathematical and invented signs in ink, covering them with wet gesso, and working the surface with rollers creates a stratified field where certain operators remain sharp while others recede into faint structural traces.',
+			'How do formal operations behave when moved from a mathematical expression into a poem, a drawing, or a physical object? We open this discussion ahead of Issue 01.',
+			'Topics open for response and debate: (1) accumulation and drift over a fixed baseline, (2) omission and boundary alignment without a drawn border, and (3) partial legibility when ink inscriptions are worked beneath wet gesso.',
+			'Send reflections, responses, or working notes for continuous evaluation to mathaeata.submissions@gmail.com.',
 		],
 	},
 	{
 		slug: 'freedom-within-deterministic-structures',
-		issue: 'Issue 01',
+		status: 'Call for Discussion',
 		year: '2026',
-		rubric: 'STEM Essays & Studies',
-		title: 'Sovereignty Within Constraint: Freedom in Deterministic Systems',
-		subtitle: 'Hermeneutics of precision and the poet as architect and saboteur',
-		author: 'Editorial & Theory Desk',
-		affiliation: 'Mathaeata Journal',
-		pages: 'pp. 55–62',
-		doiOrId: 'MJ-01-2026-006',
+		rubric: 'Call for Discussion',
+		title: 'Open Discussion: Determinism, Constraint, and Creative Rupture',
+		subtitle: 'Where does formal structure end and creative freedom or deliberate break begin?',
+		author: 'Radoslav Rochallyi',
+		affiliation: 'Editor, Mathaeata Journal',
+		docId: 'MJ-DISC-006',
 		summary:
-			'Examining how strict formal systems act not as prisons of expression, but as resonant chambers that compel vertical depth and interpretive openness.',
-		formula: 'System(Closed) ⇒ Meaning(Open)',
+			'Discussion prompt on the hermeneutics of precision, deterministic rules, and the moment when an author or system breaks a rule.',
+		formula: '∆ = Architect + Saboteur',
 		body: [
-			'Popular intuition opposes freedom to constraint, assuming rules diminish creative agency. Yet historical forms—from the sonnet to algorithmic and fractal poetics—demonstrate that constraint eliminates redundancy and forces vertical depth of choice.',
-			'We call this the hermeneutics of precision: a poem governed by a deterministic rule is closed as a formal system yet open as a field of meaning. Because readers recognize the underlying rule, reading becomes an active epistemic reconstruction.',
-			'Ultimately, creative sovereignty lies not only in constructing the formal law, but in knowing precisely when to introduce an asymmetry or rupture. The maker operates simultaneously as architect and saboteur.',
+			'Does a strict rule limit creative freedom, or does a chosen constraint create a sharper field for decision and meaning? We invite essays, replies, and critical notes on this tension.',
+			'A system closed in its rule can remain open in how readers interpret and reconstruct its structure—yet there is also the decisive moment when structure is deliberately broken.',
+			'Contributions are evaluated on a rolling basis at mathaeata.submissions@gmail.com.',
 		],
 	},
 ];
