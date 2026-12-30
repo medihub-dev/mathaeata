@@ -10,7 +10,7 @@ export default defineConfig({
 	site: "https://mathaeata.org",
 	integrations: [mdx(), sitemap()],
 	redirects: {
-		"/about": "/#about-notes",
+		"/about": "/masthead",
 		"/issues/001": "/issues/01",
 		"/autors": "/authors",
 		"/autors/[slug]": "/authors/[slug]",

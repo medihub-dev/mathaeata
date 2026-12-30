@@ -28,7 +28,6 @@ const nav = [
 	{ href: `/issues/${currentIssue.slug}`, label: `ISSUE ${currentIssue.number}`, match: (p: string) => p === `/issues/${currentIssue.slug}` },
 	{ href: '/issues', label: 'ARCHIVE', match: (p: string) => p === '/issues' },
 	{ href: '/authors', label: 'OUR AUTHORS', match: (p: string) => p.startsWith('/authors') },
-	{ href: '/#about-notes', label: 'ABOUT & NOTES', match: (p: string) => p.startsWith('/articles') },
 	{ href: '/philosophy', label: 'PHILOSOPHY OF MAKING', match: (p: string) => p === '/philosophy' },
 	{ href: '/submissions', label: 'SUBMISSIONS', match: (p: string) => p === '/submissions' },
 	{ href: '/masthead', label: 'MASTHEAD', match: (p: string) => p === '/masthead' },
@@ -130,9 +129,7 @@ const ldBlocks = [journalLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jso
 							<li><a href={`/issues/${currentIssue.slug}`}>Current Issue {currentIssue.number}</a></li>
 							<li><a href="/issues">Issue Archive</a></li>
 							<li><a href="/authors">Our Authors</a></li>
-							<li><a href="/#about-notes">About & Editor’s Notes</a></li>
 							<li><a href="/philosophy">Philosophy of Making</a></li>
-							<li><a href="/#discussion">Call for Discussion</a></li>
 						</ul>
 					</div>
 

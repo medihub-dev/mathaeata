@@ -1,13 +1,10 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Byline from '../components/Byline.astro';
-import { articles } from '../data/articles';
 import { authors } from '../data/authors';
 import { currentIssue as issue, doiUrl, pdfUrl, issueUrl, LICENSE } from '../data/issues';
 import { SUBMISSIONS } from '../data/submissions';
 
-const editorNotes = articles.filter((a) => a.rubric !== 'Call for Discussion');
-const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
 const contributions = issue.contents.filter((c) => c.authors.length > 0);
 const issueAuthors = contributions.flatMap((c) => c.authors.map((slug) => ({ slug, c })));
 const authorBy = (slug: string) => authors.find((a) => a.slug === slug)!;
@@ -122,66 +119,9 @@ const authorBy = (slug: string) => authors.find((a) => a.slug === slug)!;
 		</div>
 	</section>
 
-	<section id="about-notes" class="section-block">
-		<div class="section-header">
-			<span class="section-num">03 / ABOUT & EDITOR’S NOTES</span>
-			<h2>THOUGHTS FROM THE EDITOR & NOTES ON MAKING</h2>
-			<p class="section-sub">
-				These texts are part of <strong>About & Editor’s Notes</strong>, drawn from <em>Code: Logic of Making</em> to frame the journal’s approach to mathematical relations, notation, and form.
-			</p>
-		</div>
-
-		<div class="articles-list">
-			{editorNotes.map((note, idx) => (
-				<article class="article-row">
-					<div class="article-index">0{idx + 1}</div>
-					<div class="article-info">
-						<div class="article-tags">
-							<span class="badge">{note.rubric}</span>
-							<span class="article-meta">{note.status} · {note.docId}</span>
-						</div>
-						<h3>
-							<a href={`/articles/${note.slug}`}>{note.title}</a>
-						</h3>
-						{note.subtitle && <p class="article-subtitle">{note.subtitle}</p>}
-						<p class="article-excerpt">{note.summary}</p>
-						<div class="article-foot">
-							<span class="article-author">{note.author}</span>
-							<a href={`/articles/${note.slug}`} class="read-link">READ NOTE →</a>
-						</div>
-					</div>
-				</article>
-			))}
-		</div>
-	</section>
-
-	<section id="discussion" class="section-block bg-alt">
-		<div class="section-header">
-			<span class="section-num">04 / CALL FOR DISCUSSION</span>
-			<h2>OPEN DEBATE & INQUIRIES</h2>
-			<p class="section-sub">
-				Responses, notes, and contributions to these open discussions are evaluated continuously at <strong>mathaeata.submissions@gmail.com</strong>.
-			</p>
-		</div>
-
-		<div class="disc-grid">
-			{discussions.map((item) => (
-				<div class="disc-card">
-					<span class="badge">{item.rubric}</span>
-					<h3><a href={`/articles/${item.slug}`}>{item.title}</a></h3>
-					<p>{item.summary}</p>
-					<div class="disc-foot">
-						<span>Send notes to: mathaeata.submissions@gmail.com</span>
-						<a href={`/articles/${item.slug}`} class="read-link">OPEN PROMPT →</a>
-					</div>
-				</div>
-			))}
-		</div>
-	</section>
-
 	<section class="issue-notice">
 		<div>
-			<span class="section-num">05 / SUBMISSIONS</span>
+			<span class="section-num">03 / SUBMISSIONS</span>
 			<h2>WRITE FOR THE NEXT ISSUE</h2>
 			<p>
 				Submissions for the next issue are open until <strong>{SUBMISSIONS.deadline}</strong>. Send one submission to <strong>{SUBMISSIONS.email}</strong>. We read mathematical poetry, visual work and essays on the philosophy of making, and we reply only to accepted work.
@@ -507,61 +447,6 @@ const authorBy = (slug: string) => authors.find((a) => a.slug === slug)!;
 		text-decoration: underline;
 	}
 
-	.disc-grid {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 1.5rem;
-	}
-
-	@media (max-width: 800px) {
-		.disc-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.disc-card {
-		background: var(--surface);
-		border: 2px solid var(--line);
-		padding: 1.5rem;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-
-	.disc-card h3 {
-		margin: 0.65rem 0 0.5rem;
-		font-size: 1.2rem;
-		font-weight: 900;
-	}
-
-	.disc-card h3 a {
-		text-decoration: none;
-		color: var(--ink);
-	}
-
-	.disc-card h3 a:hover {
-		color: var(--signal);
-	}
-
-	.disc-card p {
-		margin: 0;
-		font-size: 0.92rem;
-		color: var(--muted);
-	}
-
-	.disc-foot {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: center;
-		gap: 0.5rem;
-		padding-top: 0.85rem;
-		border-top: 1.5px solid var(--subtle-line);
-		font-family: var(--mono);
-		font-size: 0.74rem;
-		color: var(--muted);
-	}
 
 	.issue-notice {
 		padding: 2.5rem 1.75rem;
