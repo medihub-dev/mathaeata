@@ -102,6 +102,20 @@ export const legalPages: LegalPage[] = [
 				paragraphs: [
 					'© 2026 the authors. Published under CC BY-NC-ND 4.0. All rights revert to the authors upon publication.',
 					'Open Access: all content is free to read, download and share for non-commercial purposes.',
+					'Unless otherwise stated for a specific item, this license applies to all content of a published issue.',
+				],
+			},
+			{
+				heading: '3. Third-Party Material & Author Portraits',
+				paragraphs: [
+					'Photographs, illustrations and other material owned by third parties are credited where they appear. Material marked “all rights reserved” or “used with permission” is not covered by the Creative Commons license, and all rights remain with its owners.',
+					'Author portraits on mathaeata.org are supplied by the authors and are not covered by the Creative Commons license. All rights remain with the photographers.',
+				],
+			},
+			{
+				heading: '4. Permanence of the License',
+				paragraphs: [
+					'Creative Commons licenses are irrevocable. Once a work is published under CC BY-NC-ND 4.0, the license cannot be withdrawn for copies that have already been distributed. The conditions authors accept before publication are set out on the Submissions page (mathaeata.org/submissions).',
 				],
 			},
 		],
@@ -190,7 +204,7 @@ export const legalPages: LegalPage[] = [
 		code: 'DOC-09',
 		title: 'Editorial & Ethics Policy',
 		updated: 'December 2026',
-		summary: 'Rolling evaluation process, originality standards, and editorial independence.',
+		summary: 'Rolling evaluation process, originality standards, licensing and author consent.',
 		sections: [
 			{
 				heading: '1. Rolling Evaluation',
@@ -202,6 +216,12 @@ export const legalPages: LegalPage[] = [
 				heading: '2. Originality & Corrections',
 				paragraphs: [
 					'Contributors must submit original work or properly cite sources. Corrections or clarifications are issued transparently when needed.',
+				],
+			},
+			{
+				heading: '3. Licensing & Author Consent',
+				paragraphs: [
+					'Accepted works are published only after the author confirms by email, in reply to the final proof, that they agree to publication in open access under CC BY-NC-ND 4.0, including print-on-demand copies of the issue. The full conditions are set out on the Submissions page (mathaeata.org/submissions).',
 				],
 			},
 		],

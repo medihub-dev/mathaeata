@@ -43,7 +43,7 @@ const jsonLd = {
 		<div class="author-photo-col">
 			<figure class="j-cover author-figure">
 				<img src={author.photo} alt={`Portrait of ${author.name}`} />
-				{author.photoCredit && <figcaption>Photo: {author.photoCredit}</figcaption>}
+				<figcaption>{author.photoCredit ? `Photo: ${author.photoCredit}` : 'Portrait supplied by the author'} (all rights reserved)</figcaption>
 			</figure>
 		</div>
 
