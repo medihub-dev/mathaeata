@@ -28,7 +28,7 @@ export const legalPages: LegalPage[] = [
 			{
 				heading: '2. Correspondence & Submissions',
 				paragraphs: [
-					'When you write to mathaeata.submissions@gmail.com or editorial@mathaeata.org, we use your email address and submitted materials solely for editorial evaluation, correspondence, and publication administration.',
+					'When you write to mathaeata.submissions@gmail.com, we use your email address and submitted materials solely for editorial evaluation, correspondence, and publication administration.',
 					'Standard technical server logs are handled through our web delivery infrastructure to maintain security and uptime.',
 				],
 			},

@@ -1,125 +1,303 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { SUBMISSIONS, CONTACT_EMAIL } from '../data/submissions';
+import { currentIssue, issueUrl, LICENSE } from '../data/issues';
+
+const topics = [
+	{
+		num: '01',
+		title: 'Submissions',
+		text: `Mathematical poetry, visual work and essays for the next issue. Submissions are open until ${SUBMISSIONS.deadline}. One submission per author. We reply only to accepted work.`,
+		email: SUBMISSIONS.email,
+		subject: 'Submission: ',
+		link: { href: '/submissions', label: 'SUBMISSION GUIDELINES' },
+	},
+	{
+		num: '02',
+		title: 'Published work, corrections and permissions',
+		text: `Questions about published issues and contributions, requests for corrections, and any reuse that goes beyond the ${LICENSE.name} license.`,
+		email: CONTACT_EMAIL,
+		subject: 'Published work: ',
+		link: { href: '/legal/intellectual-property', label: 'INTELLECTUAL PROPERTY' },
+	},
+	{
+		num: '03',
+		title: 'Indexing and bibliographic records',
+		text: 'ISSN 2841-6708, DOIs, archiving on Zenodo and requests from libraries and indexing services.',
+		email: CONTACT_EMAIL,
+		subject: 'Indexing: ',
+		link: { href: '/masthead', label: 'MASTHEAD' },
+	},
+	{
+		num: '04',
+		title: 'Privacy and accessibility',
+		text: 'Requests about your personal data, and any accessibility problem you meet on this site.',
+		email: CONTACT_EMAIL,
+		subject: 'Privacy or accessibility: ',
+		link: { href: '/legal/privacy-policy', label: 'PRIVACY POLICY' },
+	},
+];
+
+const mailto = (email: string, subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ContactPage',
+	url: 'https://mathaeata.org/contact',
+	mainEntity: {
+		'@type': 'Periodical',
+		name: 'MATHAEATA',
+		issn: '2841-6708',
+		editor: { '@type': 'Person', name: 'Radoslav Rochallyi' },
+		contactPoint: [
+			{ '@type': 'ContactPoint', contactType: 'submissions', email: SUBMISSIONS.email },
+			{ '@type': 'ContactPoint', contactType: 'editorial office', email: CONTACT_EMAIL },
+		],
+	},
+};
 ---
 
 <PageLayout
-	title="Contact — MATHAEATA JOURNAL (ISSN 2841-6708)"
-	description="Contact Mathaeata Journal for submissions, discussions, ISSN inquiries, and policies."
+	title="Contact · MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Contact the editorial office of MATHAEATA, an open access journal of mathematics, poetry and the philosophy of making, edited in Břeclav, Czech Republic."
+	jsonLd={jsonLd}
 >
-	<section class="c-head">
-		<span class="kicker">CORRESPONDENCE & SUBMISSIONS</span>
+	<section class="j-page-head">
+		<span class="j-kicker">EDITORIAL OFFICE</span>
 		<h1>CONTACT</h1>
-		<p>Submissions are open until 1 April 2027 and are sent by email. We reply only to accepted work. Radoslav Rochallyi is the editor of the journal, which is published in Břeclav, Czech Republic.</p>
+		<p>MATHAEATA is edited and published by Radoslav Rochallyi in Břeclav, Czech Republic. All correspondence is handled by email. Please choose the topic that matches your message and state it in the subject line.</p>
 	</section>
 
-	<section class="c-grid">
-		<div class="c-card">
-			<div class="c-tag">DESK 01</div>
-			<h2>SUBMISSIONS & DISCUSSIONS</h2>
-			<p>Manuscripts, notes, and responses to open discussions. One submission per author, open until 1 April 2027.</p>
-			<a href="mailto:mathaeata.submissions@gmail.com" class="c-mail">mathaeata.submissions@gmail.com</a>
-		</div>
+	<section class="contact-layout">
+		<aside class="office">
+			<div class="office-card">
+				<div class="office-label">EDITORIAL OFFICE</div>
+				<address>
+					<strong>MATHAEATA JOURNAL</strong><br />
+					Mathematics, poetry and the philosophy of making<br />
+					<br />
+					Radoslav Rochallyi<br />
+					<span class="role">Editor and publisher</span><br />
+					Břeclav, Czech Republic<br />
+					<br />
+					<a class="office-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+				</address>
+				<dl class="j-meta office-meta">
+					<dt>ISSN</dt>
+					<dd>2841-6708 (online)</dd>
+					<dt>WEB</dt>
+					<dd><a href="/">mathaeata.org</a></dd>
+					<dt>LANGUAGE</dt>
+					<dd>English</dd>
+				</dl>
+			</div>
+		</aside>
 
-		<div class="c-card">
-			<div class="c-tag">DESK 02</div>
-			<h2>ISSN & SERIAL RECORD</h2>
-			<p>Bibliographic and indexing inquiries regarding ISSN 2841-6708, published issues and DOIs.</p>
-			<a href="mailto:editorial@mathaeata.org" class="c-mail">editorial@mathaeata.org</a>
+		<div class="topics">
+			<div class="topics-head">
+				<span class="j-kicker">WRITE TO US ABOUT</span>
+			</div>
+			<ol class="topic-list">
+				{topics.map((t) => (
+					<li class="topic">
+						<span class="topic-num">{t.num}</span>
+						<div class="topic-body">
+							<h2>{t.title}</h2>
+							<p>{t.text}</p>
+							<div class="topic-links">
+								<a class="j-btn j-btn-primary j-btn-small" href={mailto(t.email, t.subject)}>{t.email}</a>
+								<a class="j-btn j-btn-small" href={t.link.href}>{t.link.label} →</a>
+							</div>
+						</div>
+					</li>
+				))}
+			</ol>
 		</div>
+	</section>
 
-		<div class="c-card">
-			<div class="c-tag">DESK 03</div>
-			<h2>LEGAL & POLICIES</h2>
-			<p>Questions regarding privacy, intellectual property, terms, and issue downloads.</p>
-			<a href="mailto:mathaeata.submissions@gmail.com" class="c-mail">mathaeata.submissions@gmail.com</a>
+	<section class="j-section j-section-alt">
+		<div class="j-section-head">
+			<span class="j-kicker">BEFORE YOU WRITE</span>
+			<h2>QUICK ANSWERS</h2>
+		</div>
+		<div class="faq">
+			<div class="faq-item">
+				<h3>Downloading an issue</h3>
+				<p>All issues and contributions are free to download as PDF. Start with <a href={issueUrl(currentIssue)}>Issue {currentIssue.number} ({currentIssue.year})</a> or the <a href="/issues">archive</a>.</p>
+			</div>
+			<div class="faq-item">
+				<h3>Citing a contribution</h3>
+				<p>Every contribution has its own DOI. A ready citation is on the issue page and on each <a href="/authors">author page</a>.</p>
+			</div>
+			<div class="faq-item">
+				<h3>Sharing published work</h3>
+				<p>Non-commercial sharing with attribution and without changes is allowed under <a href={LICENSE.url} rel="license">{LICENSE.name}</a>. You do not need to ask. Material credited to third parties, such as author portraits, is excluded.</p>
+			</div>
+			<div class="faq-item">
+				<h3>Status of a submission</h3>
+				<p>We reply only to accepted work. If you have not heard from us, your submission has not been accepted. Please do not send more than one submission.</p>
+			</div>
 		</div>
 	</section>
 </PageLayout>
 
 <style>
-	.c-head {
-		padding: 2.5rem 1.75rem;
-		border-bottom: 4px solid var(--line);
-		background: var(--bg);
-	}
-
-	.kicker {
-		font-family: var(--mono);
-		font-size: 0.75rem;
-		font-weight: 900;
-		color: var(--signal);
-		display: block;
-		margin-bottom: 0.5rem;
-	}
-
-	h1 {
-		margin: 0 0 0.75rem;
-		font-size: clamp(2rem, 4vw, 2.9rem);
-		font-weight: 900;
-	}
-
-	.c-head p {
-		margin: 0;
-		color: var(--muted);
-	}
-
-	.c-grid {
+	.contact-layout {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: minmax(260px, 380px) 1fr;
+		border-bottom: 4px solid var(--line);
 	}
 
-	@media (max-width: 820px) {
-		.c-grid {
+	@media (max-width: 860px) {
+		.contact-layout {
 			grid-template-columns: 1fr;
 		}
 	}
 
-	.c-card {
+	.office {
 		padding: 2rem 1.75rem;
+		background: var(--bg);
 		border-right: 3px solid var(--line);
 	}
 
-	.c-card:last-child {
-		border-right: none;
-	}
-
-	@media (max-width: 820px) {
-		.c-card {
+	@media (max-width: 860px) {
+		.office {
 			border-right: none;
 			border-bottom: 3px solid var(--line);
 		}
-		.c-card:last-child {
-			border-bottom: none;
-		}
 	}
 
-	.c-tag {
+	.office-card {
+		background: var(--surface);
+		border: 3px solid var(--line);
+		box-shadow: 8px 8px 0 var(--ink);
+		padding: 1.4rem 1.4rem 0.6rem;
+	}
+
+	.office-label {
 		font-family: var(--mono);
-		font-size: 0.72rem;
+		font-size: 0.7rem;
 		font-weight: 900;
+		letter-spacing: 0.08em;
 		color: var(--signal);
-		margin-bottom: 0.4rem;
+		margin-bottom: 0.85rem;
 	}
 
-	.c-card h2 {
-		margin: 0 0 0.65rem;
-		font-size: 1.1rem;
-		font-weight: 900;
+	address {
+		font-style: normal;
+		font-size: 0.95rem;
+		line-height: 1.6;
+		margin-bottom: 1.25rem;
 	}
 
-	.c-card p {
-		margin: 0 0 1.1rem;
-		font-size: 0.9rem;
+	.office-meta dd {
+		font-size: 0.8rem;
+	}
+
+	.role {
 		color: var(--muted);
 	}
 
-	.c-mail {
+	.office-mail {
 		font-family: var(--mono);
-		font-size: 0.82rem;
+		font-size: 0.8rem;
 		font-weight: 800;
 		color: var(--ink);
-		text-decoration: none;
-		border-bottom: 2px solid var(--signal);
-		word-break: break-word;
+		text-decoration-color: var(--signal);
+		text-decoration-thickness: 2px;
+		white-space: nowrap;
+	}
+
+	.topics {
+		padding: 2rem 1.75rem;
+	}
+
+	.topic-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.topic {
+		display: grid;
+		grid-template-columns: 52px 1fr;
+		gap: 1rem;
+		padding: 1.35rem 0;
+		border-bottom: 2px solid var(--subtle-line);
+	}
+
+	.topic:first-child {
+		border-top: 2px solid var(--line);
+	}
+
+	.topic:last-child {
+		border-bottom: none;
+	}
+
+	.topic-num {
+		font-family: var(--mono);
+		font-size: 1.3rem;
+		font-weight: 900;
+		color: var(--muted);
+	}
+
+	.topic h2 {
+		margin: 0 0 0.4rem;
+		font-size: 1.15rem;
+		font-weight: 900;
+	}
+
+	.topic p {
+		margin: 0 0 0.85rem;
+		max-width: 64ch;
+		font-size: 0.93rem;
+		color: var(--muted);
+	}
+
+	.topic-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+	}
+
+	.topic-links .j-btn-primary {
+		text-transform: none;
+		letter-spacing: 0.02em;
+	}
+
+	.faq {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.25rem;
+	}
+
+	@media (max-width: 760px) {
+		.faq {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.faq-item {
+		background: var(--surface);
+		border: 2px solid var(--line);
+		padding: 1.25rem 1.35rem;
+	}
+
+	.faq-item h3 {
+		margin: 0 0 0.45rem;
+		font-size: 1rem;
+		font-weight: 900;
+	}
+
+	.faq-item p {
+		margin: 0;
+		font-size: 0.92rem;
+		color: var(--muted);
+	}
+
+	.faq-item a {
+		color: var(--ink);
+		text-decoration-color: var(--signal);
+		text-decoration-thickness: 2px;
 	}
 </style>
