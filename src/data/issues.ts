@@ -164,7 +164,7 @@ export function citation(c: Contribution, issue: Issue): string {
 	const names = c.citationAuthors;
 	const who = names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}` : names[0];
 	const link = c.doi ? doiUrl(c.doi) : doiUrl(issue.doi);
-	return `${who} (${issue.year}). ${c.title}. MATHAEATA, ${issue.number}, ${c.pages}. ${link}`;
+	return `${who} (${issue.year}). ${c.title}. MATHAEATA, ${issue.number}, ${c.pages}. ISSN 2841-6708. ${link}`;
 }
 
 export function issueCitation(issue: Issue): string {
