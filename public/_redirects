@@ -1,0 +1,7 @@
+# Trailing-slash variants of retired URLs (Astro writes the variants without a slash)
+/about/              /masthead       301
+/issues/001/         /issues/01/     301
+/autors/             /authors/       301
+/autors/*            /authors/:splat 301
+/articles/           /               301
+/articles/*          /               301
