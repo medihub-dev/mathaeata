@@ -1,125 +1,234 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
+import Byline from '../../components/Byline.astro';
+import { authorBySlug } from '../../data/authors';
+import {
+	issues,
+	citation,
+	issueCitation,
+	doiUrl,
+	recordUrl,
+	pdfUrl,
+	LICENSE,
+} from '../../data/issues';
+
+const issue = issues.find((i) => i.slug === '01')!;
+const site = 'https://mathaeata.org';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'PublicationIssue',
+	name: issue.title,
+	issueNumber: issue.number,
+	datePublished: issue.published,
+	numberOfPages: issue.pageCount,
+	url: `${site}/issues/${issue.slug}`,
+	sameAs: doiUrl(issue.doi),
+	identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: issue.doi },
+	image: `${site}${issue.cover}`,
+	isAccessibleForFree: true,
+	license: LICENSE.url,
+	editor: { '@type': 'Person', name: issue.editor },
+	isPartOf: { '@type': 'Periodical', name: 'MATHAEATA', issn: '2841-6708', url: `${site}/` },
+	hasPart: issue.contents
+		.filter((c) => c.doi)
+		.map((c) => ({
+			'@type': 'CreativeWork',
+			name: c.title,
+			genre: c.section,
+			pagination: c.pages,
+			sameAs: doiUrl(c.doi!),
+			author: c.citationAuthors.map((n) => ({ '@type': 'Person', name: n })),
+		})),
+};
 ---
 
 <PageLayout
-	title="Issue 01 (Forthcoming) — MATHAEATA JOURNAL (ISSN 2841-6708)"
-	description="Issue 01 of Mathaeata Journal has not been published yet. Rolling submissions are evaluated at mathaeata.submissions@gmail.com; published issues will be downloadable via the distribution service."
+	title={`${issue.title} · MATHAEATA JOURNAL (ISSN 2841-6708)`}
+	description={`${issue.description} Open access. ${issue.pageCount} pages. DOI ${issue.doi}.`}
+	image={issue.cover}
+	jsonLd={jsonLd}
 >
-	<section class="status-hero">
-		<span class="kicker">SERIAL STATUS · ISSN 2841-6708 (ONLINE)</span>
-		<h1>ISSUE 01 HAS NOT BEEN PUBLISHED YET</h1>
-		<p class="lead">
-			<strong>Issue 01</strong> is currently in preparation and has not yet been released. In the meantime, you can read the editor’s notes and philosophical framework under <strong>About & Editor’s Notes</strong> and <strong>Philosophy of Making</strong>.
-		</p>
-	</section>
+	<Fragment slot="head">
+		<meta name="citation_title" content={issue.title} />
+		<meta name="citation_publication_date" content={issue.published.replaceAll('-', '/')} />
+		<meta name="citation_issue" content={issue.number} />
+		<meta name="citation_doi" content={issue.doi} />
+		<meta name="citation_pdf_url" content={pdfUrl(issue.zenodoId, issue.pdfFile)} />
+	</Fragment>
 
-	<section class="status-grid">
-		<div class="s-card">
-			<div class="s-tag">01 / SUBMISSIONS</div>
-			<h2>ROLLING EVALUATION</h2>
-			<p>
-				Contributors may send manuscripts, notes, or discussion responses at any time to <strong>mathaeata.submissions@gmail.com</strong>. Submissions are evaluated on a rolling basis.
-			</p>
-			<a href="/submissions" class="s-link">SUBMISSION GUIDELINES →</a>
+	<section class="issue-hero">
+		<div class="issue-main">
+			<div class="j-crumbs"><a href="/issues">ARCHIVE</a> / ISSUE {issue.number}</div>
+			<span class="j-kicker">ISSUE {issue.number} · {issue.year} · OPEN ACCESS</span>
+			<h1>MATHAEATA<span>Issue {issue.number} ({issue.year})</span></h1>
+			<p class="motto">{issue.motto}</p>
+			<p class="lead">{issue.description}</p>
+
+			<div class="j-actions">
+				<a class="j-btn j-btn-primary" href={pdfUrl(issue.zenodoId, issue.pdfFile)}>DOWNLOAD FULL ISSUE · PDF {issue.pdfSize}</a>
+				<a class="j-btn" href={recordUrl(issue.zenodoId)}>VIEW ON ZENODO</a>
+				<a class="j-btn" href="#contents">CONTENTS ↓</a>
+			</div>
+
+			<dl class="j-meta issue-meta">
+				<dt>PUBLISHED</dt>
+				<dd>{issue.publishedLabel}</dd>
+				<dt>DOI</dt>
+				<dd><a href={doiUrl(issue.doi)}>{issue.doi}</a></dd>
+				<dt>ISSN</dt>
+				<dd>2841-6708 (online)</dd>
+				<dt>EDITOR</dt>
+				<dd>{issue.editor}</dd>
+				<dt>EXTENT</dt>
+				<dd>{issue.pageCount} pages · {issue.contents.length - 1} contributions · English</dd>
+				<dt>LICENSE</dt>
+				<dd><a href={LICENSE.url} rel="license">{LICENSE.name}</a></dd>
+				<dt>ARCHIVE</dt>
+				<dd>Zenodo (CERN)</dd>
+			</dl>
 		</div>
 
-		<div class="s-card">
-			<div class="s-tag">02 / DOWNLOADS UPON RELEASE</div>
-			<h2>ISSUE DOWNLOAD SERVICE</h2>
-			<p>
-				Once Issue 01 and subsequent issues are published, complete issues will be available for download via the designated distribution service (link and service details will go live upon publication).
-			</p>
-			<a href="/contact" class="s-link">CONTACT EDITORIAL DESK →</a>
+		<aside class="issue-cover">
+			<figure class="j-cover">
+				<img src={issue.cover} alt={issue.coverAlt} width="900" height="1165" />
+				<figcaption>{issue.coverCredit}</figcaption>
+			</figure>
+		</aside>
+	</section>
+
+	<section id="contents" class="j-section">
+		<div class="j-section-head">
+			<span class="j-kicker">01 / CONTENTS</span>
+			<h2>IN THIS ISSUE</h2>
+			<p>Every contribution has its own DOI and can be downloaded as a separate PDF. The editorial is included in the full issue.</p>
+		</div>
+
+		<ol class="j-toc">
+			{issue.contents.map((c) => (
+				<li class="j-toc-item" id={c.id}>
+					<div class="j-toc-pages">p. {c.pages}</div>
+					<div>
+						<div class="j-toc-section">{c.section}</div>
+						<h3 class="j-toc-title">{c.title}</h3>
+						<p class="j-toc-byline"><Byline text={c.byline} authors={c.authors} /></p>
+						{c.description && <p class="j-toc-desc">{c.description}</p>}
+						{c.doi ? (
+							<div class="j-toc-doi">DOI <a href={doiUrl(c.doi)}>{c.doi}</a></div>
+						) : (
+							<div class="j-toc-doi">Included in the full issue PDF · DOI <a href={doiUrl(issue.doi)}>{issue.doi}</a></div>
+						)}
+					</div>
+					<div class="j-toc-links">
+						{c.zenodoId && c.pdfFile ? (
+							<>
+								<a class="j-btn j-btn-primary j-btn-small" href={pdfUrl(c.zenodoId, c.pdfFile)}>PDF · {c.pdfSize}</a>
+								<a class="j-btn j-btn-small" href={recordUrl(c.zenodoId)}>ZENODO RECORD</a>
+							</>
+						) : (
+							<a class="j-btn j-btn-small" href={pdfUrl(issue.zenodoId, issue.pdfFile)}>FULL ISSUE PDF</a>
+						)}
+						{c.authors.map((slug) => (
+							<a class="j-btn j-btn-small" href={`/authors/${slug}`}>ABOUT {authorBySlug(slug)?.sortName.toUpperCase()}</a>
+						))}
+					</div>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<section class="j-section j-section-alt">
+		<div class="j-section-head">
+			<span class="j-kicker">02 / HOW TO CITE</span>
+			<h2>CITATION</h2>
+			<p>Cite the whole issue with the issue DOI, and individual contributions with their own DOI.</p>
+		</div>
+		<p class="j-cite">{issueCitation(issue)}</p>
+		{issue.contents.filter((c) => c.doi).map((c) => <p class="j-cite">{citation(c, issue)}</p>)}
+	</section>
+
+	<section class="j-section">
+		<div class="j-section-head">
+			<span class="j-kicker">03 / OPEN ACCESS</span>
+			<h2>RIGHTS & LICENSE</h2>
+		</div>
+		<div class="j-prose">
+			<p>© {issue.year} the authors. Published under <a href={LICENSE.url} rel="license">{LICENSE.name}</a>. All rights revert to the authors upon publication.</p>
+			<p>Open Access: all content is free to read, download and share for non-commercial purposes.</p>
 		</div>
 	</section>
 </PageLayout>
 
 <style>
-	.status-hero {
-		padding: 2.75rem 1.75rem;
-		border-bottom: 4px solid var(--line);
-		background: var(--bg);
-	}
-
-	.kicker {
-		font-family: var(--mono);
-		font-size: 0.75rem;
-		font-weight: 900;
-		color: var(--signal);
-		display: block;
-		margin-bottom: 0.6rem;
-	}
-
-	h1 {
-		margin: 0 0 1rem;
-		font-size: clamp(1.9rem, 4vw, 2.95rem);
-		font-weight: 900;
-		line-height: 1.05;
-	}
-
-	.lead {
-		margin: 0;
-		max-width: 68ch;
-		font-size: 1.02rem;
-		color: var(--muted);
-	}
-
-	.status-grid {
+	.issue-hero {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1.55fr 1fr;
+		border-bottom: 4px solid var(--line);
 	}
 
-	@media (max-width: 780px) {
-		.status-grid {
+	@media (max-width: 900px) {
+		.issue-hero {
 			grid-template-columns: 1fr;
 		}
 	}
 
-	.s-card {
-		padding: 2.25rem 1.75rem;
+	.issue-main {
+		padding: 2.5rem 1.75rem;
 		border-right: 3px solid var(--line);
 	}
 
-	.s-card:last-child {
-		border-right: none;
-	}
-
-	@media (max-width: 780px) {
-		.s-card {
+	@media (max-width: 900px) {
+		.issue-main {
 			border-right: none;
 			border-bottom: 3px solid var(--line);
 		}
-		.s-card:last-child {
-			border-bottom: none;
-		}
 	}
 
-	.s-tag {
+	h1 {
+		margin: 0 0 0.9rem;
+		font-size: clamp(2.4rem, 5.5vw, 4rem);
+		font-weight: 900;
+		line-height: 0.95;
+		letter-spacing: -0.03em;
+	}
+
+	h1 span {
+		display: block;
+		font-size: 0.5em;
+		letter-spacing: -0.01em;
+		margin-top: 0.35rem;
+	}
+
+	.motto {
+		margin: 0 0 0.75rem;
 		font-family: var(--mono);
-		font-size: 0.74rem;
-		font-weight: 900;
+		font-weight: 800;
+		font-size: 0.9rem;
 		color: var(--signal);
-		margin-bottom: 0.45rem;
 	}
 
-	.s-card h2 {
-		margin: 0 0 0.85rem;
-		font-size: 1.25rem;
-		font-weight: 900;
-	}
-
-	.s-card p {
-		margin: 0 0 1.25rem;
+	.lead {
+		margin: 0 0 1.5rem;
+		max-width: 60ch;
+		font-size: 1.02rem;
 		color: var(--muted);
 	}
 
-	.s-link {
-		font-family: var(--mono);
-		font-size: 0.78rem;
-		font-weight: 900;
-		color: var(--ink);
-		text-decoration: none;
-		border-bottom: 2px solid var(--signal);
+	.issue-meta {
+		margin-top: 1.75rem;
+	}
+
+	.issue-cover {
+		padding: 2rem 1.75rem;
+		background: var(--bg);
+		display: flex;
+		align-items: flex-start;
+		justify-content: center;
+	}
+
+	.issue-cover .j-cover {
+		max-width: 420px;
+		width: 100%;
+		box-shadow: 10px 10px 0 var(--ink);
 	}
 </style>

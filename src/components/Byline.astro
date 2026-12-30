@@ -1,0 +1,25 @@
+---
+import { authorBySlug } from '../data/authors';
+
+interface Props {
+	text: string;
+	authors: string[];
+}
+
+const { text, authors } = Astro.props;
+
+// Split the byline so that every contributor name links to their author page.
+type Part = { text: string; href?: string };
+let parts: Part[] = [{ text }];
+for (const slug of authors) {
+	const author = authorBySlug(slug);
+	if (!author) continue;
+	parts = parts.flatMap((part) => {
+		if (part.href || !part.text.includes(author.name)) return [part];
+		const [before, ...rest] = part.text.split(author.name);
+		return [{ text: before }, { text: author.name, href: `/authors/${slug}` }, { text: rest.join(author.name) }];
+	});
+}
+---
+
+{parts.map((p) => (p.href ? <a href={p.href}>{p.text}</a> : p.text))}

@@ -1,13 +1,52 @@
 ---
+import { currentIssue, doiUrl, LICENSE } from '../data/issues';
+import '../styles/journal.css';
+
 interface Props {
 	title: string;
 	description?: string;
+	image?: string;
+	type?: 'website' | 'article' | 'profile';
+	jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
 	title,
-	description = 'MATHAEATA JOURNAL (ISSN 2841-6708) — Issue 01 forthcoming. Editor’s notes, philosophy of making, call for discussion, and rolling submissions.',
+	description = 'MATHAEATA is an open access journal of mathematics, poetry and the philosophy of making (ISSN 2841-6708). Issue 001 (2026) is out now.',
+	image = currentIssue.cover,
+	type = 'website',
+	jsonLd,
 } = Astro.props;
+
+const site = Astro.site ?? new URL('https://mathaeata.org');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const nav = [
+	{ href: `/issues/${currentIssue.slug}`, label: `ISSUE ${currentIssue.number}`, match: (p: string) => p === `/issues/${currentIssue.slug}` },
+	{ href: '/issues', label: 'ARCHIVE', match: (p: string) => p === '/issues' },
+	{ href: '/authors', label: 'OUR AUTHORS', match: (p: string) => p.startsWith('/authors') },
+	{ href: '/#about-notes', label: 'ABOUT & NOTES', match: (p: string) => p.startsWith('/articles') },
+	{ href: '/philosophy', label: 'PHILOSOPHY OF MAKING', match: (p: string) => p === '/philosophy' },
+	{ href: '/submissions', label: 'SUBMISSIONS', match: (p: string) => p === '/submissions' },
+	{ href: '/masthead', label: 'MASTHEAD', match: (p: string) => p === '/masthead' },
+	{ href: '/contact', label: 'CONTACT', match: (p: string) => p === '/contact' },
+];
+
+const journalLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Periodical',
+	name: 'MATHAEATA',
+	alternateName: 'Mathaeata Journal',
+	issn: '2841-6708',
+	url: 'https://mathaeata.org/',
+	inLanguage: 'en',
+	isAccessibleForFree: true,
+	license: LICENSE.url,
+	publisher: { '@type': 'Person', name: 'Radoslav Rochallyi' },
+};
+const ldBlocks = [journalLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
 ---
 
 <!doctype html>
@@ -17,15 +56,31 @@ const {
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" href="/logo.png" />
-		<meta name="citation_journal_title" content="MATHAEATA JOURNAL" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:site_name" content="MATHAEATA JOURNAL" />
+		<meta property="og:type" content={type} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<meta name="citation_journal_title" content="MATHAEATA" />
 		<meta name="citation_issn" content="2841-6708" />
+		<slot name="head" />
+		{ldBlocks.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
 	</head>
 	<body>
 		<div class="shell">
+			<a class="skip-link" href="#main">Skip to content</a>
 			<div class="issn-strip">
 				<span>ISSN 2841-6708 (ONLINE)</span>
-				<span>ISSUE 01: FORTHCOMING (NOT YET PUBLISHED)</span>
+				<a href={`/issues/${currentIssue.slug}`}>CURRENT ISSUE: {currentIssue.number} ({currentIssue.year}) · OPEN ACCESS</a>
 				<span>SUBMISSIONS: MATHAEATA.SUBMISSIONS@GMAIL.COM</span>
 			</div>
 
@@ -42,17 +97,13 @@ const {
 				</a>
 
 				<nav class="main-nav" aria-label="Primary Navigation">
-					<a href="/">HOME</a>
-					<a href="/#about-notes">ABOUT & NOTES</a>
-					<a href="/philosophy">PHILOSOPHY OF MAKING</a>
-					<a href="/issues/01">ISSUE 01 (FORTHCOMING)</a>
-					<a href="/submissions">SUBMISSIONS</a>
-					<a href="/masthead">MASTHEAD</a>
-					<a href="/contact">CONTACT</a>
+					{nav.map((item) => (
+						<a href={item.href} aria-current={item.match(path) ? 'page' : undefined}>{item.label}</a>
+					))}
 				</nav>
 			</header>
 
-			<main>
+			<main id="main">
 				<slot />
 			</main>
 
@@ -61,29 +112,33 @@ const {
 					<div class="footer-col">
 						<div class="footer-head">MATHAEATA JOURNAL</div>
 						<p class="footer-desc">
-							Issue 01 has not been published yet. Rolling submissions are evaluated continuously via <strong>mathaeata.submissions@gmail.com</strong>, and published issues will be downloadable via the distribution service upon release.
+							An open access journal of mathematics, poetry and the philosophy of making. Every issue and every contribution is archived on Zenodo with its own DOI. Submissions are evaluated on a rolling basis via <strong>mathaeata.submissions@gmail.com</strong>.
 						</p>
 						<p class="footer-issn">
-							<strong>ISSN:</strong> 2841-6708<br />
-							<strong>Issue 01:</strong> Forthcoming<br />
+							<strong>ISSN:</strong> 2841-6708 (online)<br />
+							<strong>Current issue:</strong> <a href={`/issues/${currentIssue.slug}`}>{currentIssue.number} ({currentIssue.year})</a><br />
+							<strong>DOI:</strong> <a href={doiUrl(currentIssue.doi)}>{currentIssue.doi}</a><br />
+							<strong>License:</strong> <a href={LICENSE.url} rel="license">{LICENSE.name}</a><br />
 							<strong>URI:</strong> https://mathaeata.org/
 						</p>
 					</div>
 
 					<div class="footer-col">
-						<div class="footer-head">ABOUT & DISCUSSION</div>
+						<div class="footer-head">READ</div>
 						<ul class="footer-links">
+							<li><a href={`/issues/${currentIssue.slug}`}>Current Issue {currentIssue.number}</a></li>
+							<li><a href="/issues">Issue Archive</a></li>
+							<li><a href="/authors">Our Authors</a></li>
 							<li><a href="/#about-notes">About & Editor’s Notes</a></li>
 							<li><a href="/philosophy">Philosophy of Making</a></li>
 							<li><a href="/#discussion">Call for Discussion</a></li>
-							<li><a href="/issues/01">Issue 01 (Forthcoming)</a></li>
-							<li><a href="/submissions">Submissions (Rolling)</a></li>
 						</ul>
 					</div>
 
 					<div class="footer-col">
 						<div class="footer-head">JOURNAL & DESK</div>
 						<ul class="footer-links">
+							<li><a href="/submissions">Submissions (Rolling)</a></li>
 							<li><a href="/masthead">Masthead</a></li>
 							<li><a href="/contact">Contact</a></li>
 							<li><a href="/legal/editorial-and-ethics-policy">Editorial & Ethics Policy</a></li>
@@ -106,7 +161,7 @@ const {
 				</div>
 
 				<div class="footer-bottom">
-					<span>© 2026 MATHAEATA JOURNAL · ISSN 2841-6708 (ONLINE) · ISSUE 01 FORTHCOMING</span>
+					<span>© 2026 MATHAEATA JOURNAL AND THE AUTHORS · ISSN 2841-6708 (ONLINE) · ISSUE CONTENT {LICENSE.name}</span>
 					<span>SUBMISSIONS: MATHAEATA.SUBMISSIONS@GMAIL.COM</span>
 				</div>
 			</footer>
@@ -250,9 +305,47 @@ const {
 		border-bottom: 2px solid transparent;
 	}
 
-	.main-nav a:hover {
+	.main-nav a:hover,
+	.main-nav a[aria-current='page'] {
 		border-bottom-color: var(--signal);
 		color: var(--signal);
+	}
+
+	.issn-strip a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.issn-strip a:hover {
+		text-decoration: underline;
+	}
+
+	.skip-link {
+		position: absolute;
+		left: -9999px;
+		top: 0;
+		background: var(--ink);
+		color: var(--surface);
+		padding: 0.5rem 0.85rem;
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		z-index: 10;
+	}
+
+	.skip-link:focus {
+		left: 0.5rem;
+		top: 0.5rem;
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--signal);
+		outline-offset: 2px;
+	}
+
+	img {
+		max-width: 100%;
+		height: auto;
+		display: block;
 	}
 
 	main {
@@ -305,6 +398,10 @@ const {
 		margin-bottom: 0.85rem;
 		padding-bottom: 0.4rem;
 		border-bottom: 2px solid var(--line);
+	}
+
+	.footer-issn a {
+		color: var(--ink);
 	}
 
 	.footer-desc,

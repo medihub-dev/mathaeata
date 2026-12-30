@@ -1,0 +1,38 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { authorsAlphabetical } from '../../data/authors';
+import { contributionsBy } from '../../data/issues';
+---
+
+<PageLayout
+	title="Our Authors · MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="Poets, artists and researchers published in MATHAEATA, an open access journal of mathematics, poetry and the philosophy of making."
+>
+	<section class="j-page-head">
+		<span class="j-kicker">CONTRIBUTORS · {authorsAlphabetical.length} AUTHORS</span>
+		<h1>OUR AUTHORS</h1>
+		<p>Poets, artists and researchers whose work appears in MATHAEATA. Each page gives the author’s biography and the place of their work in the journal.</p>
+	</section>
+
+	<section class="j-section">
+		<div class="j-author-grid">
+			{authorsAlphabetical.map((a) => {
+				const works = contributionsBy(a.slug);
+				return (
+					<a href={`/authors/${a.slug}`} class="j-author-card">
+						<img class="j-author-photo" src={a.photo} alt={`Portrait of ${a.name}`} loading="lazy" />
+						<div class="j-author-body">
+							<span class="j-author-name">{a.name}</span>
+							{works.map(({ issue, contribution }) => (
+								<>
+									<span class="j-author-work">{contribution.title}</span>
+									<span class="j-author-issue">ISSUE {issue.number} · {issue.year}</span>
+								</>
+							))}
+						</div>
+					</a>
+				);
+			})}
+		</div>
+	</section>
+</PageLayout>

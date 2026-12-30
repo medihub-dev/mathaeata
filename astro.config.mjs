@@ -7,8 +7,14 @@ import cloudflare from "@astrojs/cloudflare";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://example.com",
+	site: "https://mathaeata.org",
 	integrations: [mdx(), sitemap()],
+	redirects: {
+		"/about": "/#about-notes",
+		"/issues/001": "/issues/01",
+		"/autors": "/authors",
+		"/autors/[slug]": "/authors/[slug]",
+	},
 	adapter: cloudflare({
 		platformProxy: {
 			enabled: true,

@@ -1,15 +1,16 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { currentIssue, doiUrl, LICENSE } from '../data/issues';
 ---
 
 <PageLayout
 	title="Masthead — MATHAEATA JOURNAL (ISSN 2841-6708)"
-	description="Masthead, ISSN registration details, rolling submissions, and issue distribution for Mathaeata Journal."
+	description="Masthead of MATHAEATA JOURNAL: editor, publisher, ISSN 2841-6708, current issue DOI, open access license and archiving."
 >
 	<section class="page-head">
 		<span class="kicker">IMPRINT & SERIAL RECORD</span>
 		<h1>MASTHEAD</h1>
-		<p>Bibliographic record, editorial desk, and issue publication status for Mathaeata Journal.</p>
+		<p>Mathematics, poetry and the philosophy of making. Bibliographic record, editorial desk, license and archiving.</p>
 	</section>
 
 	<section class="masthead-grid">
@@ -18,26 +19,30 @@ import PageLayout from '../layouts/PageLayout.astro';
 			<p><strong>Title:</strong> MATHAEATA JOURNAL</p>
 			<p><strong>e-ISSN:</strong> 2841-6708 (Online)</p>
 			<p><strong>Primary URL:</strong> https://mathaeata.org/</p>
-			<p><strong>Issue 01 Status:</strong> Forthcoming (Not Yet Published)</p>
+			<p><strong>Current Issue:</strong> <a href={`/issues/${currentIssue.slug}`}>Issue {currentIssue.number} ({currentIssue.year})</a></p>
+			<p><strong>Issue DOI:</strong> <a href={doiUrl(currentIssue.doi)}>{currentIssue.doi}</a></p>
 			<p><strong>Language:</strong> English</p>
 		</div>
 
 		<div class="m-card">
 			<h2>EDITORIAL DESK & SUBMISSIONS</h2>
 			<p><strong>Editor:</strong> Radoslav Rochallyi</p>
+			<p><strong>Publisher:</strong> Mathaeata Journal is published by Radoslav Rochallyi</p>
 			<p><strong>Submissions (Rolling Evaluation):</strong> mathaeata.submissions@gmail.com</p>
 			<p><strong>General Inquiries:</strong> editorial@mathaeata.org</p>
 		</div>
 
 		<div class="m-card">
-			<h2>DISTRIBUTION & DOWNLOADS</h2>
+			<h2>DISTRIBUTION & ARCHIVING</h2>
 			<p>
-				Issue 01 has not been published yet. Once issues are released, they will be available for download through the designated distribution service.
+				Issues and individual contributions are published open access and archived on <a href="https://zenodo.org/">Zenodo</a>, operated by CERN. Each issue and each contribution receives its own DOI. All issues are listed in the <a href="/issues">archive</a>.
 			</p>
 		</div>
 
 		<div class="m-card">
 			<h2>RIGHTS & POLICIES</h2>
+			<p>© 2026 the authors. Published under <a href={LICENSE.url} rel="license">{LICENSE.name}</a>. All rights revert to the authors upon publication.</p>
+			<p>Open Access: all content is free to read, download and share for non-commercial purposes.</p>
 			<p>
 				Review full terms in <a href="/legal/intellectual-property">Intellectual Property</a>, <a href="/legal/terms-and-conditions">Terms & Conditions</a>, and <a href="/legal/privacy-policy">Privacy Policy</a>.
 			</p>

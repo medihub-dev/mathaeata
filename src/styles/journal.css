@@ -1,0 +1,381 @@
+/* Shared components for issue, archive and author pages */
+
+.j-kicker {
+	font-family: var(--mono);
+	font-size: 0.75rem;
+	font-weight: 900;
+	color: var(--signal);
+	letter-spacing: 0.08em;
+	display: block;
+	margin-bottom: 0.6rem;
+}
+
+.j-crumbs {
+	font-family: var(--mono);
+	font-size: 0.74rem;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	margin-bottom: 1.1rem;
+	color: var(--muted);
+}
+
+.j-crumbs a {
+	color: var(--ink);
+	text-decoration: none;
+	border-bottom: 2px solid var(--signal);
+}
+
+.j-page-head {
+	padding: 2.5rem 1.75rem;
+	border-bottom: 4px solid var(--line);
+	background: var(--bg);
+}
+
+.j-page-head h1 {
+	margin: 0 0 0.85rem;
+	font-size: clamp(2rem, 4vw, 2.9rem);
+	font-weight: 900;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+}
+
+.j-page-head p {
+	margin: 0;
+	max-width: 70ch;
+	color: var(--muted);
+}
+
+.j-section {
+	padding: 2.5rem 1.75rem;
+	border-bottom: 4px solid var(--line);
+}
+
+.j-section:last-child {
+	border-bottom: none;
+}
+
+.j-section-alt {
+	background: var(--bg);
+}
+
+.j-section-head {
+	margin-bottom: 1.5rem;
+	padding-bottom: 0.85rem;
+	border-bottom: 2px solid var(--line);
+}
+
+.j-section-head h2 {
+	margin: 0.25rem 0 0.35rem;
+	font-size: 1.6rem;
+	font-weight: 900;
+}
+
+.j-section-head p {
+	margin: 0;
+	max-width: 72ch;
+	font-size: 0.94rem;
+	color: var(--muted);
+}
+
+.j-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.j-btn {
+	display: inline-block;
+	padding: 0.7rem 1.05rem;
+	font-family: var(--mono);
+	font-size: 0.74rem;
+	font-weight: 800;
+	letter-spacing: 0.05em;
+	text-decoration: none;
+	border: 2px solid var(--line);
+	background: var(--surface);
+	color: var(--ink);
+}
+
+.j-btn:hover {
+	background: var(--bg);
+}
+
+.j-btn-primary {
+	background: var(--ink);
+	color: var(--surface);
+}
+
+.j-btn-primary:hover {
+	background: var(--signal);
+	border-color: var(--signal);
+	color: var(--surface);
+}
+
+.j-btn-small {
+	padding: 0.45rem 0.7rem;
+	font-size: 0.7rem;
+}
+
+.j-meta {
+	margin: 0;
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	border-top: 2px solid var(--line);
+}
+
+.j-meta dt,
+.j-meta dd {
+	margin: 0;
+	padding: 0.6rem 0;
+	border-bottom: 1.5px solid var(--subtle-line);
+	font-size: 0.86rem;
+}
+
+.j-meta dt {
+	font-family: var(--mono);
+	font-size: 0.7rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	color: var(--muted);
+	padding-right: 1.25rem;
+	padding-top: 0.75rem;
+}
+
+.j-meta dd {
+	font-family: var(--mono);
+	font-weight: 700;
+	word-break: break-word;
+}
+
+.j-meta a {
+	color: var(--ink);
+}
+
+.j-meta a:hover {
+	color: var(--signal);
+}
+
+.j-cover {
+	margin: 0;
+	border: 3px solid var(--line);
+	background: var(--surface);
+}
+
+.j-cover img {
+	width: 100%;
+	height: auto;
+}
+
+.j-cover figcaption,
+.j-credit {
+	font-family: var(--mono);
+	font-size: 0.68rem;
+	color: var(--muted);
+	padding: 0.5rem 0.65rem;
+	border-top: 2px solid var(--line);
+	background: var(--bg);
+}
+
+.j-cite {
+	font-family: var(--mono);
+	font-size: 0.82rem;
+	line-height: 1.6;
+	background: var(--bg);
+	border: 2px solid var(--line);
+	padding: 1rem 1.15rem;
+	margin: 0 0 1rem;
+	word-break: break-word;
+}
+
+.j-prose a {
+	color: var(--ink);
+	text-decoration-color: var(--signal);
+	text-decoration-thickness: 2px;
+}
+
+.j-prose a:hover {
+	color: var(--signal);
+}
+
+.j-prose p {
+	margin: 0 0 1rem;
+	max-width: 72ch;
+	font-size: 1rem;
+	line-height: 1.7;
+}
+
+/* Table of contents */
+
+.j-toc {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.j-toc-item {
+	display: grid;
+	grid-template-columns: 70px 1fr auto;
+	gap: 1.25rem;
+	padding: 1.5rem 0;
+	border-bottom: 2px solid var(--subtle-line);
+	scroll-margin-top: 1rem;
+}
+
+.j-toc-item:last-child {
+	border-bottom: none;
+}
+
+@media (max-width: 760px) {
+	.j-toc-item {
+		grid-template-columns: 1fr;
+		gap: 0.5rem;
+	}
+}
+
+.j-toc-pages {
+	font-family: var(--mono);
+	font-size: 0.8rem;
+	font-weight: 900;
+	color: var(--muted);
+	padding-top: 0.2rem;
+}
+
+.j-toc-section {
+	font-family: var(--mono);
+	font-size: 0.7rem;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	color: var(--signal);
+	text-transform: uppercase;
+}
+
+.j-toc-title {
+	margin: 0.3rem 0 0.25rem;
+	font-size: 1.3rem;
+	font-weight: 900;
+	line-height: 1.2;
+}
+
+.j-toc-byline {
+	margin: 0 0 0.6rem;
+	font-size: 0.92rem;
+	font-style: italic;
+	color: var(--muted);
+}
+
+.j-toc-byline a {
+	color: var(--ink);
+	font-style: normal;
+	font-weight: 700;
+	text-decoration: none;
+	border-bottom: 2px solid var(--signal);
+}
+
+.j-toc-desc {
+	margin: 0 0 0.75rem;
+	max-width: 72ch;
+	font-size: 0.92rem;
+}
+
+.j-toc-doi {
+	font-family: var(--mono);
+	font-size: 0.76rem;
+	color: var(--muted);
+	word-break: break-word;
+}
+
+.j-toc-doi a {
+	color: var(--ink);
+}
+
+.j-toc-links {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	align-items: stretch;
+	min-width: 170px;
+}
+
+@media (max-width: 760px) {
+	.j-toc-links {
+		flex-direction: row;
+		flex-wrap: wrap;
+		margin-top: 0.5rem;
+	}
+}
+
+/* Author grid */
+
+.j-author-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 1.5rem;
+}
+
+.j-author-card {
+	border: 2px solid var(--line);
+	background: var(--surface);
+	text-decoration: none;
+	color: var(--ink);
+	display: flex;
+	flex-direction: column;
+}
+
+.j-author-card:hover {
+	border-color: var(--signal);
+}
+
+.j-author-card:hover .j-author-name {
+	color: var(--signal);
+}
+
+.j-author-photo {
+	aspect-ratio: 1 / 1;
+	width: 100%;
+	object-fit: cover;
+	border-bottom: 2px solid var(--line);
+	filter: grayscale(100%);
+	transition: filter 0.2s ease;
+}
+
+.j-author-card:hover .j-author-photo {
+	filter: none;
+}
+
+.j-author-body {
+	padding: 0.9rem 1rem 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+}
+
+.j-author-name {
+	font-size: 1.08rem;
+	font-weight: 900;
+	line-height: 1.2;
+}
+
+.j-author-work {
+	font-size: 0.84rem;
+	color: var(--muted);
+}
+
+.j-author-issue {
+	font-family: var(--mono);
+	font-size: 0.68rem;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	color: var(--signal);
+}
+
+/* Plain text links inside page content */
+main a:not([class]) {
+	color: var(--ink);
+	text-decoration-color: var(--signal);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 2px;
+}
+
+main a:not([class]):hover {
+	color: var(--signal);
+}

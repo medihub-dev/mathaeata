@@ -67,7 +67,7 @@ export const legalPages: LegalPage[] = [
 		code: 'DOC-03',
 		title: 'Terms & Conditions',
 		updated: 'December 2026',
-		summary: 'Conditions governing use of mathaeata.org, forthcoming Issue 01 notices, and issue downloads.',
+		summary: 'Conditions governing use of mathaeata.org and access to published issues.',
 		sections: [
 			{
 				heading: '1. Scope of Use',
@@ -76,9 +76,9 @@ export const legalPages: LegalPage[] = [
 				],
 			},
 			{
-				heading: '2. Forthcoming Issue 01 & Issue Downloads',
+				heading: '2. Published Issues & Downloads',
 				paragraphs: [
-					'Issue 01 is currently in preparation and has not yet been published. Once published, issues will be available for download via the designated distribution service linked on the site.',
+					'Published issues and individual contributions are open access. They are archived on Zenodo, where each receives its own DOI, and can be downloaded free of charge from the issue pages on this site.',
 				],
 			},
 		],
@@ -94,7 +94,14 @@ export const legalPages: LegalPage[] = [
 				heading: '1. Copyright & Attribution',
 				paragraphs: [
 					'All texts, editor’s notes, philosophical statements, visual works, and structural notations on mathaeata.org are protected by copyright.',
-					'No part of the site or forthcoming issues may be reproduced, republished commercially, or redistributed without prior written permission and proper attribution to MATHAEATA JOURNAL (ISSN 2841-6708).',
+					'Site texts that are not part of a published issue, such as editor’s notes and policies, may not be reproduced, republished commercially, or redistributed without prior written permission and proper attribution to MATHAEATA JOURNAL (ISSN 2841-6708).',
+				],
+			},
+			{
+				heading: '2. Published Issues',
+				paragraphs: [
+					'© 2026 the authors. Published under CC BY-NC-ND 4.0. All rights revert to the authors upon publication.',
+					'Open Access: all content is free to read, download and share for non-commercial purposes.',
 				],
 			},
 		],
@@ -120,12 +127,12 @@ export const legalPages: LegalPage[] = [
 		code: 'DOC-06',
 		title: 'Refunds & Returns',
 		updated: 'December 2026',
-		summary: 'Terms regarding issue downloads via the distribution service and any physical or paid items.',
+		summary: 'Terms regarding free issue downloads and any physical or paid items.',
 		sections: [
 			{
 				heading: '1. Issue Downloads & Service Terms',
 				paragraphs: [
-					'Once Issue 01 is released, issue downloads will be handled through the designated distribution service; any download or purchase terms are governed by that service and applicable consumer law.',
+					'Published issues are free to download from Zenodo. If printed copies or other paid items are offered through a third-party service, purchase, refund and return terms are governed by that service and applicable consumer law.',
 				],
 			},
 			{
@@ -141,12 +148,12 @@ export const legalPages: LegalPage[] = [
 		code: 'DOC-07',
 		title: 'Shipping Policy',
 		updated: 'December 2026',
-		summary: 'Digital issue availability upon release and physical dispatch rules where applicable.',
+		summary: 'Availability of electronic issues and physical dispatch rules where applicable.',
 		sections: [
 			{
-				heading: '1. Electronic Issues After Release',
+				heading: '1. Electronic Issues',
 				paragraphs: [
-					'Issue 01 has not been published yet. Upon publication, issues will be downloadable through the designated service.',
+					'Published issues are available immediately as free PDF downloads via Zenodo, linked from each issue page on this site.',
 				],
 			},
 			{

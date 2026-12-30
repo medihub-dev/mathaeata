@@ -1,55 +1,132 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import Byline from '../components/Byline.astro';
 import { articles } from '../data/articles';
+import { authors } from '../data/authors';
+import { currentIssue as issue, doiUrl, pdfUrl, issueUrl, LICENSE } from '../data/issues';
 
 const editorNotes = articles.filter((a) => a.rubric !== 'Call for Discussion');
 const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
+const contributions = issue.contents.filter((c) => c.authors.length > 0);
+const issueAuthors = contributions.flatMap((c) => c.authors.map((slug) => ({ slug, c })));
+const authorBy = (slug: string) => authors.find((a) => a.slug === slug)!;
 ---
 
 <PageLayout
-	title="MATHAEATA JOURNAL — ISSN 2841-6708 | Issue 01 Forthcoming"
-	description="MATHAEATA JOURNAL (ISSN 2841-6708). Issue 01 is forthcoming. Explore About & Editor’s Notes, Philosophy of Making, Call for Discussion, and rolling submissions."
+	title={`MATHAEATA JOURNAL · ISSN 2841-6708 | Issue ${issue.number} (${issue.year}) out now`}
+	description={`MATHAEATA is an open access journal of mathematics, poetry and the philosophy of making (ISSN 2841-6708). ${issue.description}`}
 >
 	<section class="hero">
 		<div class="hero-main">
-			<div class="hero-kicker">ISSUE 01: FORTHCOMING · NOT YET PUBLISHED</div>
+			<div class="hero-kicker">CURRENT ISSUE · {issue.number} · {issue.year} · OPEN ACCESS</div>
 			<h1>MATHEMATICS IS REALITY; NOTATION IS FORM.</h1>
 			<p class="hero-lead">
-				<strong>MATHAEATA JOURNAL</strong> (ISSN 2841-6708) is preparing <strong>Issue 01</strong>. While Issue 01 has not yet been published, this page presents <strong>About & Editor’s Notes</strong>, <strong>Philosophy of Making</strong>, and an <strong>Open Call for Discussion</strong>. Submissions are evaluated on a rolling basis at <strong>mathaeata.submissions@gmail.com</strong>, and published issues will be downloadable via the distribution service once released.
+				<strong>MATHAEATA</strong> is an open access journal of mathematics, poetry and the philosophy of making. <strong>Issue {issue.number} ({issue.year})</strong> brings together interviews, poetry, visual art and essays at the meeting point of mathematics and the arts.
 			</p>
 			<div class="hero-actions">
-				<a href="#about-notes" class="btn-primary">ABOUT & EDITOR’S NOTES</a>
-				<a href="#discussion" class="btn-secondary">CALL FOR DISCUSSION</a>
-				<a href="/submissions" class="btn-secondary">SUBMIT (ROLLING) →</a>
+				<a href={issueUrl(issue)} class="btn-primary">READ ISSUE {issue.number} →</a>
+				<a href={pdfUrl(issue.zenodoId, issue.pdfFile)} class="btn-secondary">DOWNLOAD PDF · {issue.pdfSize}</a>
+				<a href="/authors" class="btn-secondary">OUR AUTHORS</a>
 			</div>
 		</div>
 
-		<aside class="hero-meta">
-			<div class="meta-block">
-				<span class="meta-label">SERIAL IDENTIFIER</span>
-				<span class="meta-val">ISSN 2841-6708</span>
-			</div>
-			<div class="meta-block">
-				<span class="meta-label">ISSUE 01 STATUS</span>
-				<span class="meta-val status-pending">Forthcoming (Not Yet Published)</span>
-			</div>
-			<div class="meta-block">
-				<span class="meta-label">SUBMISSIONS (ROLLING)</span>
-				<span class="meta-val">mathaeata.submissions@gmail.com</span>
-			</div>
-			<div class="meta-block">
-				<span class="meta-label">ISSUE DOWNLOADS</span>
-				<span class="meta-val">Via Distribution Service After Release</span>
-			</div>
+		<aside class="hero-cover">
+			<a href={issueUrl(issue)} class="cover-link" aria-label={`Open ${issue.title}`}>
+				<figure class="j-cover">
+					<img src={issue.cover} alt={issue.coverAlt} width="900" height="1165" />
+					<figcaption>{issue.coverCredit}</figcaption>
+				</figure>
+			</a>
 		</aside>
+	</section>
+
+	<section class="meta-strip" aria-label="Journal identifiers">
+		<div class="meta-block">
+			<span class="meta-label">SERIAL IDENTIFIER</span>
+			<span class="meta-val">ISSN 2841-6708 (online)</span>
+		</div>
+		<div class="meta-block">
+			<span class="meta-label">ISSUE {issue.number} DOI</span>
+			<span class="meta-val"><a href={doiUrl(issue.doi)}>{issue.doi}</a></span>
+		</div>
+		<div class="meta-block">
+			<span class="meta-label">ACCESS & LICENSE</span>
+			<span class="meta-val">Open access · <a href={LICENSE.url} rel="license">{LICENSE.name}</a></span>
+		</div>
+		<div class="meta-block">
+			<span class="meta-label">SUBMISSIONS (ROLLING)</span>
+			<span class="meta-val"><a href="mailto:mathaeata.submissions@gmail.com">mathaeata.submissions@gmail.com</a></span>
+		</div>
+	</section>
+
+	<section id="current-issue" class="section-block">
+		<div class="section-header">
+			<span class="section-num">01 / IN THIS ISSUE</span>
+			<h2>ISSUE {issue.number} · {issue.year}</h2>
+			<p class="section-sub">
+				Published {issue.publishedLabel}. {issue.pageCount} pages. Every contribution has its own DOI and can be downloaded as a separate PDF.
+			</p>
+		</div>
+
+		<div class="articles-list">
+			{issue.contents.map((c, idx) => (
+				<article class="article-row">
+					<div class="article-index">{String(idx).padStart(2, '0')}</div>
+					<div class="article-info">
+						<div class="article-tags">
+							<span class="badge">{c.section}</span>
+							<span class="article-meta">pp. {c.pages}{c.doi && <> · DOI {c.doi}</>}</span>
+						</div>
+						<h3>
+							<a href={`${issueUrl(issue)}#${c.id}`}>{c.title}</a>
+						</h3>
+						<p class="article-subtitle"><Byline text={c.byline} authors={c.authors} /></p>
+						{c.description && <p class="article-excerpt">{c.description}</p>}
+						<div class="article-foot">
+							<span class="article-author">ISSUE {issue.number} · {issue.year}</span>
+							{c.zenodoId && c.pdfFile ? (
+								<a href={pdfUrl(c.zenodoId, c.pdfFile)} class="read-link">DOWNLOAD PDF · {c.pdfSize} →</a>
+							) : (
+								<a href={`${issueUrl(issue)}#${c.id}`} class="read-link">IN THE FULL ISSUE →</a>
+							)}
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section id="authors" class="section-block bg-alt">
+		<div class="section-header">
+			<span class="section-num">02 / OUR AUTHORS</span>
+			<h2>CONTRIBUTORS TO ISSUE {issue.number}</h2>
+			<p class="section-sub">Biographies and published work of everyone in the issue.</p>
+		</div>
+		<div class="j-author-grid">
+			{issueAuthors.map(({ slug, c }) => {
+				const a = authorBy(slug);
+				return (
+					<a href={`/authors/${slug}`} class="j-author-card">
+						<img class="j-author-photo" src={a.photo} alt={`Portrait of ${a.name}`} loading="lazy" />
+						<div class="j-author-body">
+							<span class="j-author-name">{a.name}</span>
+							<span class="j-author-work">{c.title}</span>
+						</div>
+					</a>
+				);
+			})}
+		</div>
+		<div class="section-more">
+			<a href="/authors" class="read-link">ALL AUTHORS →</a>
+		</div>
 	</section>
 
 	<section id="about-notes" class="section-block">
 		<div class="section-header">
-			<span class="section-num">01 / ABOUT & EDITOR’S NOTES</span>
+			<span class="section-num">03 / ABOUT & EDITOR’S NOTES</span>
 			<h2>THOUGHTS FROM THE EDITOR & NOTES ON MAKING</h2>
 			<p class="section-sub">
-				These texts are part of <strong>About & Editor’s Notes</strong> (not published Issue 01 articles), drawn from <em>Code: Logic of Making</em> to frame the journal’s approach to mathematical relations, notation, and form.
+				These texts are part of <strong>About & Editor’s Notes</strong>, drawn from <em>Code: Logic of Making</em> to frame the journal’s approach to mathematical relations, notation, and form.
 			</p>
 		</div>
 
@@ -79,8 +156,8 @@ const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
 
 	<section id="discussion" class="section-block bg-alt">
 		<div class="section-header">
-			<span class="section-num">02 / CALL FOR DISCUSSION</span>
-			<h2>OPEN DEBATE & INQUIRIES AHEAD OF ISSUE 01</h2>
+			<span class="section-num">04 / CALL FOR DISCUSSION</span>
+			<h2>OPEN DEBATE & INQUIRIES</h2>
 			<p class="section-sub">
 				Responses, notes, and contributions to these open discussions are evaluated continuously at <strong>mathaeata.submissions@gmail.com</strong>.
 			</p>
@@ -103,15 +180,15 @@ const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
 
 	<section class="issue-notice">
 		<div>
-			<span class="section-num">03 / ISSUE 01 & DISTRIBUTION</span>
-			<h2>ISSUE 01 HAS NOT BEEN PUBLISHED YET</h2>
+			<span class="section-num">05 / SUBMISSIONS</span>
+			<h2>WRITE FOR THE NEXT ISSUE</h2>
 			<p>
-				Issue 01 is currently in preparation. Submissions are evaluated on a rolling basis via <strong>mathaeata.submissions@gmail.com</strong>. When Issue 01 is released, full issues will be available for download through the designated distribution service.
+				Submissions are evaluated on a rolling basis via <strong>mathaeata.submissions@gmail.com</strong>. We read mathematical poetry, visual work and essays on the philosophy of making for future issues.
 			</p>
 		</div>
 		<div class="notice-actions">
-			<a href="/issues/01" class="btn-primary">ISSUE 01 STATUS PAGE →</a>
-			<a href="/philosophy" class="btn-secondary">PHILOSOPHY OF MAKING →</a>
+			<a href="/submissions" class="btn-primary">SUBMISSION GUIDELINES →</a>
+			<a href="/issues" class="btn-secondary">ISSUE ARCHIVE →</a>
 		</div>
 	</section>
 </PageLayout>
@@ -202,23 +279,80 @@ const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
 		background: var(--bg);
 	}
 
-	.hero-meta {
+	.hero-cover {
+		background: var(--bg);
+		padding: 2rem 1.75rem;
 		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.cover-link {
+		display: block;
+		max-width: 360px;
+		width: 100%;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.cover-link .j-cover {
+		box-shadow: 10px 10px 0 var(--ink);
+		transition: transform 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.cover-link:hover .j-cover {
+		transform: translate(-3px, -3px);
+		box-shadow: 13px 13px 0 var(--signal);
+	}
+
+	.meta-strip {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border-bottom: 4px solid var(--line);
 		background: var(--bg);
 	}
 
+	@media (max-width: 900px) {
+		.meta-strip {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 520px) {
+		.meta-strip {
+			grid-template-columns: 1fr;
+		}
+	}
+
 	.meta-block {
-		padding: 1.15rem 1.5rem;
-		border-bottom: 2px solid var(--line);
+		padding: 1.05rem 1.5rem;
+		border-right: 2px solid var(--line);
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
 	}
 
 	.meta-block:last-child {
-		border-bottom: none;
+		border-right: none;
+	}
+
+	.meta-val a {
+		color: var(--ink);
+	}
+
+	.meta-val a:hover {
+		color: var(--signal);
+	}
+
+	.article-subtitle :global(a) {
+		color: var(--ink);
+		font-weight: 700;
+		text-decoration: none;
+		border-bottom: 2px solid var(--signal);
+	}
+
+	.section-more {
+		margin-top: 1.5rem;
 	}
 
 	.meta-label {
@@ -234,10 +368,6 @@ const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
 		font-size: 0.86rem;
 		font-weight: 800;
 		word-break: break-word;
-	}
-
-	.status-pending {
-		color: var(--signal);
 	}
 
 	.section-block {

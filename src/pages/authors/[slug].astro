@@ -1,0 +1,235 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Byline from '../../components/Byline.astro';
+import { authors, type Author } from '../../data/authors';
+import { contributionsBy, citation, doiUrl, recordUrl, pdfUrl, issueUrl } from '../../data/issues';
+
+export function getStaticPaths() {
+	return authors.map((author) => ({ params: { slug: author.slug }, props: { author } }));
+}
+
+interface Props {
+	author: Author;
+}
+
+const { author } = Astro.props;
+const works = contributionsBy(author.slug);
+const others = authors.filter((a) => a.slug !== author.slug);
+const site = 'https://mathaeata.org';
+const firstSentence = author.bio.split('. ')[0] + '.';
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfilePage',
+	url: `${site}/authors/${author.slug}`,
+	mainEntity: {
+		'@type': 'Person',
+		name: author.name,
+		description: author.bio,
+		image: `${site}${author.photo}`,
+		...(author.website ? { sameAs: [author.website] } : {}),
+	},
+};
+---
+
+<PageLayout
+	title={`${author.name} · Our Authors · MATHAEATA JOURNAL`}
+	description={`${firstSentence} Published in MATHAEATA: ${works.map((w) => `${w.contribution.title}, Issue ${w.issue.number} (${w.issue.year})`).join('; ')}.`}
+	image={author.photo}
+	type="profile"
+	jsonLd={jsonLd}
+>
+	<section class="author-hero">
+		<div class="author-photo-col">
+			<figure class="j-cover author-figure">
+				<img src={author.photo} alt={`Portrait of ${author.name}`} />
+				{author.photoCredit && <figcaption>Photo: {author.photoCredit}</figcaption>}
+			</figure>
+		</div>
+
+		<div class="author-main">
+			<div class="j-crumbs"><a href="/authors">OUR AUTHORS</a> / {author.sortName.toUpperCase()}</div>
+			<span class="j-kicker">AUTHOR</span>
+			<h1>{author.name}</h1>
+			<div class="j-prose bio">
+				<p>{author.bio}</p>
+			</div>
+			{author.website && (
+				<p class="website">
+					<span>WEBSITE</span> <a href={author.website} rel="noopener">{author.website.replace(/^https?:\/\//, '')}</a>
+				</p>
+			)}
+		</div>
+	</section>
+
+	<section class="j-section j-section-alt">
+		<div class="j-section-head">
+			<span class="j-kicker">PUBLISHED IN MATHAEATA</span>
+			<h2>WORK IN THE JOURNAL</h2>
+		</div>
+
+		{works.map(({ issue, contribution: c }) => (
+			<article class="work">
+				<a href={issueUrl(issue)} class="work-cover">
+					<img src={issue.cover} alt={issue.coverAlt} width="900" height="1165" loading="lazy" />
+				</a>
+				<div class="work-body">
+					<div class="j-toc-section">{c.section} · Issue {issue.number} ({issue.year}) · pp. {c.pages}</div>
+					<h3 class="j-toc-title">{c.title}</h3>
+					<p class="j-toc-byline"><Byline text={c.byline} authors={c.authors.filter((s) => s !== author.slug)} /></p>
+					{c.description && <p class="j-toc-desc">{c.description}</p>}
+
+					<dl class="j-meta work-meta">
+						<dt>ISSUE</dt>
+						<dd><a href={`${issueUrl(issue)}#${c.id}`}>{issue.title}</a></dd>
+						<dt>PAGES</dt>
+						<dd>{c.pages}</dd>
+						{c.doi && (
+							<>
+								<dt>DOI</dt>
+								<dd><a href={doiUrl(c.doi)}>{c.doi}</a></dd>
+							</>
+						)}
+						<dt>PUBLISHED</dt>
+						<dd>{issue.publishedLabel}</dd>
+					</dl>
+
+					<div class="j-actions">
+						{c.zenodoId && c.pdfFile && (
+							<a class="j-btn j-btn-primary" href={pdfUrl(c.zenodoId, c.pdfFile)}>DOWNLOAD PDF · {c.pdfSize}</a>
+						)}
+						<a class="j-btn" href={`${issueUrl(issue)}#${c.id}`}>ISSUE {issue.number} CONTENTS</a>
+						{c.zenodoId && <a class="j-btn" href={recordUrl(c.zenodoId)}>ZENODO RECORD</a>}
+					</div>
+
+					<div class="cite-label">HOW TO CITE</div>
+					<p class="j-cite">{citation(c, issue)}</p>
+				</div>
+			</article>
+		))}
+	</section>
+
+	<section class="j-section">
+		<div class="j-section-head">
+			<span class="j-kicker">ALSO IN MATHAEATA</span>
+			<h2>MORE AUTHORS</h2>
+		</div>
+		<div class="j-author-grid">
+			{others.map((a) => (
+				<a href={`/authors/${a.slug}`} class="j-author-card">
+					<img class="j-author-photo" src={a.photo} alt={`Portrait of ${a.name}`} loading="lazy" />
+					<div class="j-author-body">
+						<span class="j-author-name">{a.name}</span>
+					</div>
+				</a>
+			))}
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.author-hero {
+		display: grid;
+		grid-template-columns: minmax(220px, 360px) 1fr;
+		border-bottom: 4px solid var(--line);
+	}
+
+	@media (max-width: 780px) {
+		.author-hero {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.author-photo-col {
+		padding: 2rem 1.75rem;
+		background: var(--bg);
+		border-right: 3px solid var(--line);
+	}
+
+	@media (max-width: 780px) {
+		.author-photo-col {
+			border-right: none;
+			border-bottom: 3px solid var(--line);
+		}
+		.author-figure {
+			max-width: 320px;
+		}
+	}
+
+	.author-figure {
+		box-shadow: 8px 8px 0 var(--ink);
+	}
+
+	.author-main {
+		padding: 2.25rem 1.75rem;
+	}
+
+	h1 {
+		margin: 0 0 1.25rem;
+		font-size: clamp(2rem, 4.5vw, 3.2rem);
+		font-weight: 900;
+		line-height: 1.02;
+		letter-spacing: -0.02em;
+	}
+
+	.bio p {
+		font-size: 1.02rem;
+	}
+
+	.website {
+		margin: 0.5rem 0 0;
+		font-family: var(--mono);
+		font-size: 0.82rem;
+	}
+
+	.website span {
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: var(--muted);
+		margin-right: 0.5rem;
+	}
+
+	.website a {
+		color: var(--ink);
+		font-weight: 800;
+	}
+
+	.work {
+		display: grid;
+		grid-template-columns: 180px 1fr;
+		gap: 1.75rem;
+	}
+
+	@media (max-width: 700px) {
+		.work {
+			grid-template-columns: 1fr;
+		}
+		.work-cover {
+			max-width: 180px;
+		}
+	}
+
+	.work-cover {
+		display: block;
+		border: 3px solid var(--line);
+		align-self: start;
+		box-shadow: 6px 6px 0 var(--ink);
+		background: var(--surface);
+	}
+
+	.work-meta {
+		margin: 0.5rem 0 1.25rem;
+		max-width: 640px;
+	}
+
+	.cite-label {
+		margin-top: 1.5rem;
+		margin-bottom: 0.4rem;
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: var(--muted);
+	}
+</style>

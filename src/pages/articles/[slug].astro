@@ -24,11 +24,10 @@ const others = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 	<article class="article-wrap">
 		<header class="art-header">
 			<div class="art-top">
-				<a href="/" class="back-btn">← ISSUE 01 INDEX</a>
+				<a href="/#about-notes" class="back-btn">← ABOUT & EDITOR’S NOTES</a>
 				<div class="art-badges">
 					<span class="badge">{article.rubric}</span>
-					<span class="badge">{article.issue} · {article.year}</span>
-					<span class="badge">{article.pages}</span>
+					<span class="badge">{article.status} · {article.year}</span>
 				</div>
 			</div>
 
@@ -38,7 +37,7 @@ const others = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 			<div class="art-byline">
 				<span><strong>Author:</strong> {article.author}</span>
 				{article.affiliation && <span> · {article.affiliation}</span>}
-				<span> · <strong>ID:</strong> {article.doiOrId}</span>
+				<span> · <strong>ID:</strong> {article.docId}</span>
 			</div>
 		</header>
 
@@ -63,7 +62,7 @@ const others = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 				<div class="citation-box">
 					<div class="box-label">HOW TO CITE</div>
 					<p>
-						{article.author} ({article.year}). “{article.title}.” <em>MATHAEATA JOURNAL</em>, {article.issue}, {article.pages}. ISSN 2841-6708. https://mathaeata.org/articles/{article.slug}
+						{article.author} ({article.year}). “{article.title}.” <em>MATHAEATA JOURNAL</em>, {article.status}, {article.docId}. ISSN 2841-6708. https://mathaeata.org/articles/{article.slug}
 					</p>
 				</div>
 			</div>
@@ -78,7 +77,7 @@ const others = articles.filter((a) => a.slug !== article.slug).slice(0, 3);
 				</div>
 
 				<div class="side-card">
-					<div class="box-label">MORE IN ISSUE 01</div>
+					<div class="box-label">MORE EDITOR’S NOTES</div>
 					<ul class="side-list">
 						{others.map((o) => (
 							<li>

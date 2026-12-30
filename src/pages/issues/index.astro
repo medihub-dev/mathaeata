@@ -1,0 +1,148 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { issues, doiUrl, pdfUrl, issueUrl } from '../../data/issues';
+---
+
+<PageLayout
+	title="Issue Archive · MATHAEATA JOURNAL (ISSN 2841-6708)"
+	description="All published issues of MATHAEATA, an open access journal of mathematics, poetry and the philosophy of making. Each issue is archived on Zenodo with a DOI."
+>
+	<section class="j-page-head">
+		<span class="j-kicker">ARCHIVE · ISSN 2841-6708 (ONLINE)</span>
+		<h1>ISSUES</h1>
+		<p>All published issues of MATHAEATA. Every issue and every contribution is open access and archived on Zenodo with its own DOI.</p>
+	</section>
+
+	<section class="j-section">
+		<ul class="archive">
+			{issues.map((issue) => (
+				<li class="archive-item">
+					<a href={issueUrl(issue)} class="archive-cover">
+						<img src={issue.cover} alt={issue.coverAlt} width="900" height="1165" loading="lazy" />
+					</a>
+					<div class="archive-body">
+						<span class="j-kicker">ISSUE {issue.number} · {issue.year}</span>
+						<h2><a href={issueUrl(issue)}>{issue.title}</a></h2>
+						<p class="archive-motto">{issue.motto}</p>
+						<p class="archive-desc">{issue.description}</p>
+						<p class="archive-meta">
+							Published {issue.publishedLabel} · {issue.pageCount} pages · DOI <a href={doiUrl(issue.doi)}>{issue.doi}</a>
+						</p>
+						<ul class="archive-contents">
+							{issue.contents.map((c) => (
+								<li><span>{c.section}</span> {c.title}. <em>{c.byline}</em></li>
+							))}
+						</ul>
+						<div class="j-actions">
+							<a class="j-btn j-btn-primary" href={issueUrl(issue)}>OPEN ISSUE {issue.number} →</a>
+							<a class="j-btn" href={pdfUrl(issue.zenodoId, issue.pdfFile)}>PDF · {issue.pdfSize}</a>
+						</div>
+					</div>
+				</li>
+			))}
+		</ul>
+	</section>
+</PageLayout>
+
+<style>
+	.archive {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.archive-item {
+		display: grid;
+		grid-template-columns: 240px 1fr;
+		gap: 2rem;
+		padding-bottom: 2rem;
+		border-bottom: 2px solid var(--subtle-line);
+	}
+
+	.archive-item:last-child {
+		border-bottom: none;
+		padding-bottom: 0;
+	}
+
+	@media (max-width: 700px) {
+		.archive-item {
+			grid-template-columns: 1fr;
+		}
+		.archive-cover {
+			max-width: 240px;
+		}
+	}
+
+	.archive-cover {
+		display: block;
+		border: 3px solid var(--line);
+		box-shadow: 8px 8px 0 var(--ink);
+		align-self: start;
+	}
+
+	.archive-body h2 {
+		margin: 0 0 0.4rem;
+		font-size: 1.6rem;
+		font-weight: 900;
+	}
+
+	.archive-body h2 a {
+		color: var(--ink);
+		text-decoration: none;
+	}
+
+	.archive-body h2 a:hover {
+		color: var(--signal);
+	}
+
+	.archive-motto {
+		margin: 0 0 0.5rem;
+		font-family: var(--mono);
+		font-size: 0.86rem;
+		font-weight: 800;
+		color: var(--signal);
+	}
+
+	.archive-desc {
+		margin: 0 0 0.6rem;
+		max-width: 64ch;
+		color: var(--muted);
+	}
+
+	.archive-meta {
+		margin: 0 0 1rem;
+		font-family: var(--mono);
+		font-size: 0.78rem;
+	}
+
+	.archive-meta a {
+		color: var(--ink);
+	}
+
+	.archive-contents {
+		margin: 0 0 1.25rem;
+		padding: 0;
+		list-style: none;
+		border-top: 2px solid var(--line);
+	}
+
+	.archive-contents li {
+		padding: 0.5rem 0;
+		border-bottom: 1.5px solid var(--subtle-line);
+		font-size: 0.9rem;
+	}
+
+	.archive-contents span {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		color: var(--signal);
+		text-transform: uppercase;
+		margin-right: 0.4rem;
+	}
+
+	.archive-contents em {
+		color: var(--muted);
+	}
+</style>
