@@ -28,7 +28,7 @@ export const legalPages: LegalPage[] = [
 			{
 				heading: '2. Correspondence & Submissions',
 				paragraphs: [
-					'When you write to mathaeata.submissions@gmail.com or editorial@mathaeata.org, we use your email address and submitted materials solely for rolling editorial evaluation, correspondence, and publication administration.',
+					'When you write to mathaeata.submissions@gmail.com or editorial@mathaeata.org, we use your email address and submitted materials solely for editorial evaluation, correspondence, and publication administration.',
 					'Standard technical server logs are handled through our web delivery infrastructure to maintain security and uptime.',
 				],
 			},
@@ -204,12 +204,13 @@ export const legalPages: LegalPage[] = [
 		code: 'DOC-09',
 		title: 'Editorial & Ethics Policy',
 		updated: 'December 2026',
-		summary: 'Rolling evaluation process, originality standards, licensing and author consent.',
+		summary: 'Evaluation of submissions, originality standards, licensing and author consent.',
 		sections: [
 			{
-				heading: '1. Rolling Evaluation',
+				heading: '1. Evaluation of Submissions',
 				paragraphs: [
-					'Submissions sent to mathaeata.submissions@gmail.com are evaluated on an ongoing basis by the editor for formal rigor, originality, and alignment with the journal’s scope.',
+					'Submissions sent to mathaeata.submissions@gmail.com are evaluated by the editor as they arrive, for formal rigor, originality, and alignment with the journal’s scope.',
+					'Submissions are open until 1 April 2027. Each author may send one submission. The editor replies only to submissions that are accepted.',
 				],
 			},
 			{

@@ -1,17 +1,34 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { LICENSE } from '../data/issues';
+import { SUBMISSIONS } from '../data/submissions';
 ---
 
 <PageLayout
 	title="Submissions — MATHAEATA JOURNAL (ISSN 2841-6708)"
-	description="Submit mathematical poetry, visual work and essays to MATHAEATA. Rolling submissions are evaluated continuously at mathaeata.submissions@gmail.com."
+	description={`Submit mathematical poetry, visual work and essays to MATHAEATA. Submissions are open until ${SUBMISSIONS.deadline}. One submission per author.`}
 >
 	<section class="sub-head">
-		<span class="kicker">ROLLING EVALUATION · OPEN ACCESS</span>
+		<span class="kicker">OPEN UNTIL {SUBMISSIONS.deadline.toUpperCase()} · OPEN ACCESS</span>
 		<h1>SUBMISSIONS</h1>
 		<p>
-			Contributions are accepted on an ongoing basis and evaluated continuously at <strong>mathaeata.submissions@gmail.com</strong>.</p>
+			Submissions are open until <strong>{SUBMISSIONS.deadline}</strong>. Send your work to <strong>{SUBMISSIONS.email}</strong>. We read submissions as they arrive.
+		</p>
+	</section>
+
+	<section class="key-facts" aria-label="Submission rules">
+		<div class="fact">
+			<span class="fact-label">DEADLINE</span>
+			<span class="fact-val"><time datetime={SUBMISSIONS.deadlineIso}>{SUBMISSIONS.deadline}</time></span>
+		</div>
+		<div class="fact">
+			<span class="fact-label">LIMIT</span>
+			<span class="fact-val">One submission per author</span>
+		</div>
+		<div class="fact">
+			<span class="fact-label">RESPONSE</span>
+			<span class="fact-val">We reply only to accepted work</span>
+		</div>
 	</section>
 
 	<section class="sub-body">
@@ -26,12 +43,18 @@ import { LICENSE } from '../data/issues';
 		</div>
 
 		<div class="sub-block">
-			<h2>02. HOW TO SUBMIT (ROLLING)</h2>
+			<h2>02. HOW TO SUBMIT</h2>
 			<p>
 				Send manuscripts, notes, or discussion responses to <strong>mathaeata.submissions@gmail.com</strong> with a clear subject line and brief author note.
 			</p>
 			<p>
-				Submissions are reviewed continuously as they arrive. Published work is open access under CC BY-NC-ND 4.0 and archived on Zenodo with its own DOI. See the <a href="/issues">issue archive</a>.
+				Submissions are open until {SUBMISSIONS.deadline}. Please send no more than one submission per author.
+			</p>
+			<p>
+				We reply only to submissions that are accepted. If you do not hear from us, your work has not been accepted.
+			</p>
+			<p>
+				Published work is open access under CC BY-NC-ND 4.0 and archived on Zenodo with its own DOI. See the <a href="/issues">issue archive</a>.
 			</p>
 			<p>
 				In your email, please tell us if any part of the work was published before, and if it contains photographs, illustrations or other material made by someone else.
@@ -136,6 +159,56 @@ import { LICENSE } from '../data/issues';
 		.sub-body {
 			grid-template-columns: 1fr;
 		}
+	}
+
+	.key-facts {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		border-bottom: 4px solid var(--line);
+		background: var(--ink);
+		color: var(--surface);
+	}
+
+	@media (max-width: 700px) {
+		.key-facts {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.fact {
+		padding: 1.1rem 1.75rem;
+		border-right: 2px solid var(--surface);
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.fact:last-child {
+		border-right: none;
+	}
+
+	@media (max-width: 700px) {
+		.fact {
+			border-right: none;
+			border-bottom: 2px solid var(--surface);
+		}
+		.fact:last-child {
+			border-bottom: none;
+		}
+	}
+
+	.fact-label {
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: #f0a49c;
+	}
+
+	.fact-val {
+		font-family: var(--mono);
+		font-size: 0.95rem;
+		font-weight: 800;
 	}
 
 	.sub-block {

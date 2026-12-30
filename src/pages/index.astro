@@ -4,6 +4,7 @@ import Byline from '../components/Byline.astro';
 import { articles } from '../data/articles';
 import { authors } from '../data/authors';
 import { currentIssue as issue, doiUrl, pdfUrl, issueUrl, LICENSE } from '../data/issues';
+import { SUBMISSIONS } from '../data/submissions';
 
 const editorNotes = articles.filter((a) => a.rubric !== 'Call for Discussion');
 const discussions = articles.filter((a) => a.rubric === 'Call for Discussion');
@@ -54,7 +55,7 @@ const authorBy = (slug: string) => authors.find((a) => a.slug === slug)!;
 			<span class="meta-val">Open access · <a href={LICENSE.url} rel="license">{LICENSE.name}</a></span>
 		</div>
 		<div class="meta-block">
-			<span class="meta-label">SUBMISSIONS (ROLLING)</span>
+			<span class="meta-label">SUBMISSIONS OPEN UNTIL {SUBMISSIONS.deadline.toUpperCase()}</span>
 			<span class="meta-val"><a href="mailto:mathaeata.submissions@gmail.com">mathaeata.submissions@gmail.com</a></span>
 		</div>
 	</section>
@@ -183,7 +184,7 @@ const authorBy = (slug: string) => authors.find((a) => a.slug === slug)!;
 			<span class="section-num">05 / SUBMISSIONS</span>
 			<h2>WRITE FOR THE NEXT ISSUE</h2>
 			<p>
-				Submissions are evaluated on a rolling basis via <strong>mathaeata.submissions@gmail.com</strong>. We read mathematical poetry, visual work and essays on the philosophy of making for future issues.
+				Submissions for the next issue are open until <strong>{SUBMISSIONS.deadline}</strong>. Send one submission to <strong>{SUBMISSIONS.email}</strong>. We read mathematical poetry, visual work and essays on the philosophy of making, and we reply only to accepted work.
 			</p>
 		</div>
 		<div class="notice-actions">

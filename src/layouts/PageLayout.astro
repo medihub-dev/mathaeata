@@ -1,5 +1,6 @@
 ---
 import { currentIssue, doiUrl, LICENSE } from '../data/issues';
+import { SUBMISSIONS } from '../data/submissions';
 import '../styles/journal.css';
 
 interface Props {
@@ -112,7 +113,7 @@ const ldBlocks = [journalLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jso
 					<div class="footer-col">
 						<div class="footer-head">MATHAEATA JOURNAL</div>
 						<p class="footer-desc">
-							An open access journal of mathematics, poetry and the philosophy of making. Every issue and every contribution is archived on Zenodo with its own DOI. Submissions are evaluated on a rolling basis via <strong>mathaeata.submissions@gmail.com</strong>.
+							An open access journal of mathematics, poetry and the philosophy of making. Every issue and every contribution is archived on Zenodo with its own DOI. Submissions are open until {SUBMISSIONS.deadline} via <strong>{SUBMISSIONS.email}</strong>.
 						</p>
 						<p class="footer-issn">
 							<strong>ISSN:</strong> 2841-6708 (online)<br />
@@ -138,7 +139,7 @@ const ldBlocks = [journalLd, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jso
 					<div class="footer-col">
 						<div class="footer-head">JOURNAL & DESK</div>
 						<ul class="footer-links">
-							<li><a href="/submissions">Submissions (Rolling)</a></li>
+							<li><a href="/submissions">Submissions (until {SUBMISSIONS.deadline})</a></li>
 							<li><a href="/masthead">Masthead</a></li>
 							<li><a href="/contact">Contact</a></li>
 							<li><a href="/legal/editorial-and-ethics-policy">Editorial & Ethics Policy</a></li>

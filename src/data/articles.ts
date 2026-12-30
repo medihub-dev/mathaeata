@@ -131,7 +131,7 @@ export const articles: ArticleItem[] = [
 		body: [
 			'Does a strict rule limit creative freedom, or does a chosen constraint create a sharper field for decision and meaning? We invite essays, replies, and critical notes on this tension.',
 			'A system closed in its rule can remain open in how readers interpret and reconstruct its structure—yet there is also the decisive moment when structure is deliberately broken.',
-			'Contributions are evaluated on a rolling basis at mathaeata.submissions@gmail.com.',
+			'Contributions are open until 1 April 2027 at mathaeata.submissions@gmail.com.',
 		],
 	},
 ];
