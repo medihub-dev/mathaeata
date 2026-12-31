@@ -1,277 +1,494 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 
-const propositions = [
-	{
-		num: 'I',
-		text: 'Every work is constituted by mathematical relations, whether the author recognizes or explicitly represents them or not. These relationships can be perceived in different ways and to varying degrees.',
-	},
-	{
-		num: 'II',
-		text: 'Different artistic practices, such as poetry and painting, can share a rule without sharing a form. A copy enters a different network of place, time, material, and context; no work is identical in every respect to another.',
-	},
-	{
-		num: 'III',
-		text: 'A mathematical identity holds within its domain. Poetic transformation of its notation may produce an expression that no longer holds as an identity—yet the resulting work remains mathematical.',
-	},
-	{
-		num: 'IV',
-		text: 'The same rule can give rise to a work that the author did not foresee.',
-	},
-	{
-		num: 'V',
-		text: 'An author’s knowledge of the relations governing a work is always partial. Deliberate choices account for only some of these relations.',
-	},
+// Eight marks around an empty centre, after Plate 0 and Omission in Code. Logic of Making.
+const grid = ['∑', '∫', 'φ', '∞', '', '△', '≈', '∂', '⊂'];
+
+const forms = [
+	{ sign: '↻', name: 'Iteration', text: 'One rule, applied again and again, until a rhythm appears on the page or the canvas.' },
+	{ sign: '□', name: 'Omission', text: 'An empty place in a grid. Every other mark points to it, and the absence becomes the subject.' },
+	{ sign: '|', name: 'Boundary', text: 'A line that nobody drew. It is visible only because every stroke, or every line of verse, ends there.' },
+	{ sign: '∴', name: 'Cantor recursion', text: 'The middle third is taken away, then the middle third of every piece that is left. Order grows out of removal.' },
+	{ sign: '∫', name: 'Accumulation and drift', text: 'A baseline that stays put, and small influences that add up over time and carry the work away from it.' },
+	{ sign: '…?', name: 'Interrupted pattern', text: 'Three blocks promise a fourth. The moment the promise breaks is often where the work begins to speak.' },
+	{ sign: '[ ]', name: 'Matrix and nesting', text: 'Words in rows and columns, structures held inside other structures, read across and read within.' },
+	{ sign: '→', name: 'Vector', text: 'A phrase with a direction and a strength. Two lines can point the same way and still differ in length.' },
+	{ sign: '✎', name: 'Notation as gesture', text: 'A formula written by hand, where the weight of the stroke matters as much as what the symbols mean.' },
+	{ sign: '≋', name: 'Partial legibility', text: 'Signs the eye half recognises and half invents, somewhere between notation and noise.' },
 ];
 
-const operations = [
+const families = [
+	{ name: 'Algebraic poetry', kinds: ['Vector', 'Matrix', 'Algebraic', 'Polynomial'] },
+	{ name: 'Arithmetic poetry', kinds: ['Modular', 'Quadratic', 'Integer', 'Numbers'] },
+	{ name: 'Calculus poetry', kinds: ['Implicit', 'Integral', 'Derivatives', 'Line'] },
+	{ name: 'Poetry of analysis', kinds: ['Theorem', 'Sequences', 'Conformal', 'Holomorphic'] },
+	{ name: 'Geometric poetry', kinds: ['Topological', 'Euclidean', 'Non-Euclidean', 'Differential'] },
+	{ name: 'Poetry and number theory', kinds: ['FIB', 'CADAE', 'Golden Ratio', 'Haiku'] },
+	{ name: 'Logic poetry', kinds: ['Infinite', 'Axiomatic', 'Atomic', 'Set'] },
+	{ name: 'Discrete poetry', kinds: ['Code', 'Combinatorics', 'Graph', 'Game'] },
+	{ name: 'Probabilistic poetry', kinds: ['Distribution', 'Stochastic', 'Binomial', 'Inverse'] },
+];
+
+const company = [
 	{
-		name: 'Accumulation & Drift',
-		desc: 'A fixed baseline establishes an initial point of reference while an integral or step-by-step increment records the accumulated effect of small influences over time.',
+		who: 'G. H. Hardy',
+		when: 'A Mathematician’s Apology, 1940',
+		quote: 'A mathematician, like a painter or a poet, is a maker of patterns.',
 	},
 	{
-		name: 'Boundary & Omission',
-		desc: 'A boundary becomes visible through aligned endpoints rather than a drawn line; omission leaves a single expected coordinate empty in a 3×3 array so surrounding marks articulate absence.',
+		who: 'Sofia Kovalevskaya',
+		when: 'Mathematician, 1850 to 1891',
+		quote: 'It is impossible to be a mathematician without being a poet in soul.',
 	},
 	{
-		name: 'Cantor Recursion',
-		desc: 'Repeatedly subtracting the middle third of a band generates order through subtraction—presence shaped by absence over a noisy field.',
+		who: 'Ada Lovelace',
+		when: 'Mathematician and writer, 1815 to 1852',
+		text: 'Lovelace spoke of a “poetical science”, a way of thinking in which imagination and analysis belong together.',
 	},
 	{
-		name: 'Interrupted Pattern',
-		desc: 'Three structural blocks establish predictability; replacing the expected fourth block—or leaving a gap in a circular arc—turns closure into inquiry.',
+		who: 'Oulipo',
+		when: 'Paris, since 1960',
+		text: 'Writers and mathematicians around Raymond Queneau and François Le Lionnais showed how much a constraint can open up.',
 	},
 	{
-		name: 'Inscription & Partial Legibility',
-		desc: 'Marks inscribed in ink and worked beneath wet gesso create stratified legibility between recognizable operators and half-erased traces.',
+		who: 'Bridges',
+		when: 'Annual conference, since 1998',
+		text: 'A meeting place for mathematical art, poetry, music and architecture, where MATHAEATA contributors have exhibited and published.',
 	},
 	{
-		name: 'Hermeneutics of Precision',
-		desc: 'A work governed by deterministic rules is closed as a formal system yet open as a field of meaning, compelling the reader to reconstruct its structure.',
+		who: 'The Fib',
+		when: 'Gregory K. Pincus, 2006',
+		text: 'A six line poem whose syllable counts follow the Fibonacci sequence: 1, 1, 2, 3, 5, 8. A small form that became a whole community.',
 	},
 ];
 ---
 
 <PageLayout
 	title="Philosophy of Making · MATHAEATA JOURNAL (ISSN 2841-6708)"
-	description="Foundational editorial philosophy drawn from Code: Logic of Making — mathematical relations, five propositions, determinism, and the Atlas of Forms."
+	description="A celebration of mathematics, science and technology in poetry, painting and essays: the forms we love to see, the families of mathematical poetry, and the tradition MATHAEATA belongs to."
 >
-	<section class="page-hero">
-		<div class="kicker">FOUNDATIONAL STATEMENT · CODE: LOGIC OF MAKING</div>
-		<h1>PHILOSOPHY OF MAKING</h1>
-		<p class="lead">
-			Mathaeata Journal is grounded in the premise that mathematics is reality: every object, thought, action, and artwork exists within mathematical relations. Making notation visible is an aesthetic decision about how those relations are disclosed.
+	<section class="ph-hero">
+		<div class="ph-hero-text">
+			<span class="j-kicker">PHILOSOPHY OF MAKING</span>
+			<h1>A celebration of mathematical making</h1>
+			<p class="ph-lead">
+				MATHAEATA is a home for work in which mathematics becomes visible: in a poem, a painting, a drawing, a sculpture or an essay. This page is not a manifesto and not a set of rules. It is a short tour of what delights us, and of the long tradition in which mathematics, science and art meet.
+			</p>
+		</div>
+		<div class="ph-grid" aria-hidden="true">
+			{grid.map((s) => <span class={s ? 'cell' : 'cell empty'}>{s}</span>)}
+		</div>
+	</section>
+
+	<section class="j-section">
+		<div class="ph-start">
+			<div>
+				<span class="j-kicker">01 / WHERE WE START</span>
+				<h2 class="ph-h2">Mathematics is everywhere</h2>
+			</div>
+			<div class="j-prose">
+				<blockquote class="ph-quote">
+					<p>Mathematics is reality. That’s where I start.</p>
+					<footer>Radoslav Rochallyi, <cite>Code. Logic of Making</cite></footer>
+				</blockquote>
+				<p>
+					Every object, thought, action and work of art carries mathematical relations. A formula has them, and so does a splash of paint. Some are easy to spot, others stay hidden. Artists can bring them to the surface, a little or a lot. How much to show is a matter of taste.
+				</p>
+				<p>
+					A familiar equation does not make a work more mathematical. When an equation moves into a poem it may stop being true as an equation, and the poem is still mathematical. What changes is which relations we can see, and how the work presents them.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="j-section j-section-alt">
+		<div class="j-section-head">
+			<span class="j-kicker">02 / FORMS WE LOVE TO SEE</span>
+			<h2>Ten ways mathematics shows itself</h2>
+			<p>A few of the forms that run through poems and paintings made with mathematics. None of them is required. They are simply some of the pleasures of the field.</p>
+		</div>
+		<div class="ph-forms">
+			{forms.map((f) => (
+				<div class="ph-form">
+					<span class="ph-sign" aria-hidden="true">{f.sign}</span>
+					<h3>{f.name}</h3>
+					<p>{f.text}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<section class="j-section">
+		<div class="j-section-head">
+			<span class="j-kicker">03 / A MAP THAT STAYS OPEN</span>
+			<h2>The families of mathematical poetry</h2>
+			<p>
+				Mathematical poetry can be about anything. What makes it mathematical is its form, which follows a rule, a pattern, a symbol or a structure. This map is not complete, and anyone can add to it. Equation poetry can draw on every line.
+			</p>
+		</div>
+		<div class="ph-families">
+			{families.map((fam) => (
+				<div class="ph-family">
+					<h3>{fam.name}</h3>
+					<ul>
+						{fam.kinds.map((k) => <li>{k}</li>)}
+					</ul>
+				</div>
+			))}
+		</div>
+		<p class="ph-source">
+			After Radoslav Rochallyi, “Classification of Mathematical Poetry”, <em>Hyperrhiz: New Media Cultures</em> 26 (2023), <a href="https://doi.org/10.20415/hyp/026.a01">doi:10.20415/hyp/026.a01</a>.
 		</p>
 	</section>
 
-	<section class="two-col">
-		<div class="col-box">
-			<h2>01. MATHEMATICS AS REALITY</h2>
-			<p>
-				Throughout our editorial practice, “mathematical poetry” and “formal creation” refer to methods in which mathematical notation, rules, or spatial constraints are made perceptible in the work. This does not imply that conventional poetry or painting stands outside mathematics.
-			</p>
-			<p>
-				Just as the paper on which a poem is written cannot exist outside physical and geometric laws, no artwork exists outside mathematical relations. Recognizing an equation may enrich perception, yet mathematics lies beneath the symbol itself.
-			</p>
-		</div>
-		<div class="col-box">
-			<h2>02. DETERMINISM & SOVEREIGNTY</h2>
-			<p>
-				Every creative process is determined, including the maker’s decisions. Determinism does not mean predictability: even a precise calculation describes only a selected fraction of the whole, and strict formal rules routinely produce outcomes the author could not foresee.
-			</p>
-			<p>
-				Freedom in making is not the absence of structure, but sovereignty within constraint—and the precision to know when to introduce an intentional breach or asymmetry.
-			</p>
+	<section class="j-section ph-dark">
+		<div class="ph-freedom">
+			<span class="j-kicker">04 / FREEDOM INSIDE A RULE</span>
+			<p class="ph-big">Freedom comes from choosing your limits.</p>
+			<div class="ph-freedom-text">
+				<p>
+					At first sight, freedom and structure look like opposites. In mathematical making they work together. Poetic choices matter because rules exist. The system can be closed and its rules fixed, while the text stays open to endless readings.
+				</p>
+				<p>
+					Sometimes the strongest moment is a break, an asymmetry, a mistake made on purpose. In the words of <cite>Code. Logic of Making</cite>, a system is beautiful when it breaks in the right way. Uncertainty is part of knowing and learning, and it is part of making too.
+				</p>
+			</div>
 		</div>
 	</section>
 
-	<section class="section-pad">
-		<div class="sec-title">
-			<span class="kicker">03 / AXIOMATIC FRAMEWORK</span>
-			<h2>FIVE PROPOSITIONS ON MAKING</h2>
+	<section class="j-section j-section-alt">
+		<div class="j-section-head">
+			<span class="j-kicker">05 / IN GOOD COMPANY</span>
+			<h2>A long tradition</h2>
+			<p>Mathematicians have long described their work in the language of art, and artists have long borrowed the tools of mathematics. MATHAEATA is glad to stand in that line.</p>
 		</div>
-		<div class="prop-list">
-			{propositions.map((p) => (
-				<div class="prop-item">
-					<div class="prop-num">PROP. {p.num}</div>
-					<p>{p.text}</p>
-				</div>
+		<div class="ph-company">
+			{company.map((c) => (
+				<figure class="ph-voice">
+					{c.quote ? <blockquote><p>“{c.quote}”</p></blockquote> : <p class="ph-voice-text">{c.text}</p>}
+					<figcaption>
+						<strong>{c.who}</strong>
+						<span>{c.when}</span>
+					</figcaption>
+				</figure>
 			))}
 		</div>
 	</section>
 
-	<section class="section-pad bg-alt">
-		<div class="sec-title">
-			<span class="kicker">04 / OPERATIONAL GRAMMAR</span>
-			<h2>ATLAS OF FORMAL OPERATIONS</h2>
+	<section class="j-section ph-cta">
+		<div>
+			<span class="j-kicker">06 / YOUR WORK</span>
+			<h2 class="ph-h2">For work where mathematics and art meet</h2>
+			<p>
+				Poems built on matrices and series, paintings that follow a recursion, drawings from the studio or the laboratory, essays on proofs, models and beauty. If your work lives in this field, we would love to read it.
+			</p>
 		</div>
-		<div class="ops-grid">
-			{operations.map((op) => (
-				<div class="op-card">
-					<h3>{op.name}</h3>
-					<p>{op.desc}</p>
-				</div>
-			))}
+		<div class="j-actions">
+			<a class="j-btn j-btn-primary" href="/submissions">SUBMISSIONS →</a>
+			<a class="j-btn" href="/issues/01">READ ISSUE 001 →</a>
 		</div>
+		<p class="ph-further">
+			Further reading: Radoslav Rochallyi, <cite>Code. Logic of Making</cite> (2027); “Deterministic Poetry: On Freedom within Mathematical Structures”, <em>Denver Quarterly</em> 60, no. 1 (2026).
+		</p>
 	</section>
 </PageLayout>
 
 <style>
-	.page-hero {
-		padding: 2.75rem 1.75rem;
+	.ph-hero {
+		display: grid;
+		grid-template-columns: 1.6fr 1fr;
 		border-bottom: 4px solid var(--line);
 		background: var(--bg);
 	}
 
-	.kicker {
-		font-family: var(--mono);
-		font-size: 0.75rem;
-		font-weight: 800;
-		color: var(--signal);
-		letter-spacing: 0.08em;
-		margin-bottom: 0.5rem;
-		display: block;
-	}
-
-	.page-hero h1 {
-		margin: 0 0 1rem;
-		font-size: clamp(2rem, 4vw, 3.1rem);
-		font-weight: 900;
-		line-height: 1.05;
-	}
-
-	.lead {
-		margin: 0;
-		max-width: 68ch;
-		font-size: 1.05rem;
-		color: var(--muted);
-	}
-
-	.two-col {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		border-bottom: 4px solid var(--line);
-	}
-
-	@media (max-width: 800px) {
-		.two-col {
+	@media (max-width: 860px) {
+		.ph-hero {
 			grid-template-columns: 1fr;
 		}
 	}
 
-	.col-box {
-		padding: 2.25rem 1.75rem;
-		border-right: 3px solid var(--line);
+	.ph-hero-text {
+		padding: 2.75rem 1.75rem;
 	}
 
-	.col-box:last-child {
+	h1 {
+		margin: 0 0 1rem;
+		font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+		font-weight: 900;
+		line-height: 1.02;
+		letter-spacing: -0.025em;
+		max-width: 16ch;
+	}
+
+	.ph-lead {
+		margin: 0;
+		max-width: 62ch;
+		font-size: 1.05rem;
+		color: var(--muted);
+	}
+
+	.ph-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0;
+		align-self: center;
+		justify-self: center;
+		width: min(300px, 70%);
+		margin: 2rem 1.75rem;
+		border: 3px solid var(--line);
+		background: var(--surface);
+		box-shadow: 10px 10px 0 var(--ink);
+	}
+
+	.cell {
+		aspect-ratio: 1 / 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+		font-weight: 700;
+		border-right: 2px solid var(--subtle-line);
+		border-bottom: 2px solid var(--subtle-line);
+	}
+
+	.cell:nth-child(3n) {
 		border-right: none;
 	}
 
-	@media (max-width: 800px) {
-		.col-box {
-			border-right: none;
-			border-bottom: 3px solid var(--line);
-		}
-		.col-box:last-child {
-			border-bottom: none;
-		}
-	}
-
-	.col-box h2 {
-		margin: 0 0 1rem;
-		font-size: 1.25rem;
-		font-weight: 900;
-	}
-
-	.section-pad {
-		padding: 2.5rem 1.75rem;
-		border-bottom: 4px solid var(--line);
-	}
-
-	.bg-alt {
-		background: var(--bg);
+	.cell:nth-last-child(-n + 3) {
 		border-bottom: none;
 	}
 
-	.sec-title {
-		margin-bottom: 1.5rem;
-		padding-bottom: 0.75rem;
-		border-bottom: 2px solid var(--line);
-	}
-
-	.sec-title h2 {
-		margin: 0;
-		font-size: 1.55rem;
-		font-weight: 900;
-	}
-
-	.prop-list {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	.prop-item {
-		display: grid;
-		grid-template-columns: 110px 1fr;
-		gap: 1rem;
-		padding: 1.15rem;
-		border: 2px solid var(--line);
+	.cell.empty {
 		background: var(--bg);
+		box-shadow: inset 0 0 0 2px var(--signal);
 	}
 
-	@media (max-width: 600px) {
-		.prop-item {
+	.ph-h2 {
+		margin: 0.25rem 0 0.75rem;
+		font-size: 1.6rem;
+		font-weight: 900;
+		line-height: 1.15;
+	}
+
+	.ph-start {
+		display: grid;
+		grid-template-columns: 1fr 1.6fr;
+		gap: 2rem;
+	}
+
+	@media (max-width: 860px) {
+		.ph-start {
 			grid-template-columns: 1fr;
+			gap: 0.5rem;
 		}
 	}
 
-	.prop-num {
-		font-family: var(--mono);
+	.ph-quote {
+		margin: 0 0 1.5rem;
+		padding: 0 0 0 1.1rem;
+		border-left: 4px solid var(--signal);
+	}
+
+	.ph-quote p {
+		margin: 0 0 0.4rem;
+		font-size: clamp(1.3rem, 2.4vw, 1.7rem);
 		font-weight: 900;
-		font-size: 0.85rem;
-		color: var(--signal);
+		line-height: 1.2;
 	}
 
-	.prop-item p {
-		margin: 0;
-		font-size: 0.96rem;
+	.ph-quote footer {
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		color: var(--muted);
 	}
 
-	.ops-grid {
+	.ph-forms {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 		gap: 1.25rem;
 	}
 
-	@media (max-width: 900px) {
-		.ops-grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-	}
-
-	@media (max-width: 580px) {
-		.ops-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.op-card {
+	.ph-form {
 		background: var(--surface);
 		border: 2px solid var(--line);
-		padding: 1.25rem;
+		padding: 1.25rem 1.25rem 1.1rem;
 	}
 
-	.op-card h3 {
-		margin: 0 0 0.55rem;
-		font-size: 1.05rem;
+	.ph-sign {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		height: 44px;
+		padding: 0 0.5rem;
+		border: 2px solid var(--line);
+		font-family: var(--mono);
+		font-size: 1.25rem;
+		font-weight: 900;
+		color: var(--signal);
+		margin-bottom: 0.85rem;
+	}
+
+	.ph-form h3 {
+		margin: 0 0 0.4rem;
+		font-size: 1.02rem;
 		font-weight: 900;
 	}
 
-	.op-card p {
+	.ph-form p {
 		margin: 0;
-		font-size: 0.88rem;
+		font-size: 0.9rem;
 		color: var(--muted);
+	}
+
+	.ph-families {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: 1rem;
+	}
+
+	.ph-family {
+		border-top: 3px solid var(--line);
+		padding-top: 0.75rem;
+	}
+
+	.ph-family h3 {
+		margin: 0 0 0.55rem;
+		font-size: 0.98rem;
+		font-weight: 900;
+	}
+
+	.ph-family ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.ph-family li {
+		font-family: var(--mono);
+		font-size: 0.72rem;
+		font-weight: 700;
+		padding: 0.25rem 0.5rem;
+		border: 1.5px solid var(--line);
+		background: var(--bg);
+	}
+
+	.ph-source {
+		margin: 1.75rem 0 0;
+		font-family: var(--mono);
+		font-size: 0.74rem;
+		color: var(--muted);
+	}
+
+	.ph-source a {
+		color: var(--ink);
+	}
+
+	.ph-dark {
+		background: var(--ink);
+		color: var(--surface);
+	}
+
+	.ph-dark .j-kicker {
+		color: #f0a49c;
+	}
+
+	.ph-big {
+		margin: 0.5rem 0 1.5rem;
+		font-size: clamp(1.8rem, 4.2vw, 3rem);
+		font-weight: 900;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		max-width: 20ch;
+	}
+
+	.ph-freedom-text {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 2rem;
+	}
+
+	@media (max-width: 760px) {
+		.ph-freedom-text {
+			grid-template-columns: 1fr;
+			gap: 0;
+		}
+	}
+
+	.ph-freedom-text p {
+		margin: 0 0 1rem;
+		font-size: 1rem;
+		line-height: 1.7;
+		color: #d9d7d0;
+	}
+
+	.ph-company {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.ph-voice {
+		margin: 0;
+		background: var(--surface);
+		border: 2px solid var(--line);
+		padding: 1.35rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.ph-voice blockquote {
+		margin: 0;
+	}
+
+	.ph-voice blockquote p {
+		margin: 0;
+		font-size: 1.08rem;
+		font-weight: 800;
+		line-height: 1.35;
+	}
+
+	.ph-voice-text {
+		margin: 0;
+		font-size: 0.94rem;
+	}
+
+	.ph-voice figcaption {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding-top: 0.75rem;
+		border-top: 1.5px solid var(--subtle-line);
+	}
+
+	.ph-voice figcaption strong {
+		font-size: 0.92rem;
+	}
+
+	.ph-voice figcaption span {
+		font-family: var(--mono);
+		font-size: 0.7rem;
+		color: var(--muted);
+	}
+
+	.ph-cta p {
+		max-width: 68ch;
+		color: var(--muted);
+	}
+
+	.ph-cta .j-actions {
+		margin: 1.25rem 0 1.5rem;
+	}
+
+	.ph-further {
+		margin: 0;
+		font-family: var(--mono);
+		font-size: 0.74rem;
 	}
 </style>
