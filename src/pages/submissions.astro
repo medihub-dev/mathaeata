@@ -29,6 +29,10 @@ import { SUBMISSIONS } from '../data/submissions';
 			<span class="fact-label">RESPONSE</span>
 			<span class="fact-val">We reply only to accepted work</span>
 		</div>
+		<div class="fact">
+			<span class="fact-label">RIGHTS</span>
+			<span class="fact-val">Unpublished work only · first serial rights</span>
+		</div>
 	</section>
 
 	<section class="sub-body">
@@ -56,7 +60,7 @@ import { SUBMISSIONS } from '../data/submissions';
 				Published work is open access under CC BY-NC-ND 4.0 and archived on Zenodo with its own DOI. See the <a href="/issues">issue archive</a>.
 			</p>
 			<p>
-				In your email, please tell us if any part of the work was published before, and if it contains photographs, illustrations or other material made by someone else.
+				From Issue 002 onward, we accept only work that has not been published before (see 04). In your email, please tell us if the work contains photographs, illustrations or other material made by someone else.
 			</p>
 		</div>
 	</section>
@@ -65,25 +69,35 @@ import { SUBMISSIONS } from '../data/submissions';
 		<div class="terms-head">
 			<span class="kicker">CONDITIONS OF PUBLICATION</span>
 			<h2>AUTHOR AGREEMENT & LICENSE</h2>
-			<p>Please read these conditions before you submit. Submitting a work grants MATHAEATA no rights to it. The license and publication rights below take effect only if the work is accepted and the author confirms its publication by email (see 05).</p>
+			<p>Please read these conditions before you submit. By submitting a work, the author agrees to them. The license and first serial rights take effect when MATHAEATA accepts the work by email (see 06). Until then, submitting grants MATHAEATA no rights to the work.</p>
 		</div>
 
 		<div class="sub-body">
 			<div class="sub-block" id="license">
 				<h2>03. LICENSE & AUTHOR CONSENT</h2>
 				<p>
-					When submitting a work to MATHAEATA, the author confirms that they are its author, or are authorized by all co-authors, and that the work does not infringe the rights of others. If any part of the work was published before, the author names the first publication and confirms that they hold the right to publish it again.
+					When submitting a work to MATHAEATA, the author confirms that they are its author, or are authorized by all co-authors, that the work does not infringe the rights of others, and that it has not been published before (see 04).
 				</p>
 				<p>
-					If the work is accepted and the author confirms its publication, the author agrees to its free publication in open access under the <a href={LICENSE.url} rel="license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International license ({LICENSE.name})</a>, in the online edition and in any print-on-demand copies of the issue.
+					By submitting, the author agrees that, if the work is accepted, it will be published free of charge in open access under the <a href={LICENSE.url} rel="license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International license ({LICENSE.name})</a>, in the online edition and in any print-on-demand copies of the issue. The license applies from the moment MATHAEATA accepts the work by email.
 				</p>
 				<p>
-					Copyright remains with the author. With that confirmation, the author grants MATHAEATA a non-exclusive right to publish the work in the journal, to archive it on Zenodo with a DOI, and to include it in print-on-demand copies of the issue.
+					Copyright remains with the author. On acceptance, the author grants MATHAEATA first serial rights, that is the right to publish the work first, together with a non-exclusive right to archive it on Zenodo with a DOI and to include it in print-on-demand copies of the issue.
+				</p>
+			</div>
+
+			<div class="sub-block" id="first-serial-rights">
+				<h2>04. UNPUBLISHED WORK & FIRST SERIAL RIGHTS</h2>
+				<p>
+					From Issue 002 onward, MATHAEATA accepts only work that has not been published before, in print or online. We do not consider previously published work.
+				</p>
+				<p>
+					MATHAEATA requires first serial rights. An accepted work must appear first in MATHAEATA.
 				</p>
 			</div>
 
 			<div class="sub-block" id="irrevocable">
-				<h2>04. A CC LICENSE CANNOT BE WITHDRAWN</h2>
+				<h2>05. A CC LICENSE CANNOT BE WITHDRAWN</h2>
 				<p>
 					Creative Commons licenses are irrevocable. Once a work is published under {LICENSE.name}, the license cannot be taken back. The author may stop distributing the work, but anyone who has already obtained a copy may keep using it under the terms of the license.
 				</p>
@@ -93,14 +107,14 @@ import { SUBMISSIONS } from '../data/submissions';
 			</div>
 
 			<div class="sub-block" id="confirmation">
-				<h2>05. CONFIRMATION BEFORE PUBLICATION</h2>
+				<h2>06. ACCEPTANCE & CONFIRMATION BEFORE PUBLICATION</h2>
 				<p>
-					When a work is accepted, the editor sends the author the final proof by email. The work is published only after the author replies to that email to confirm that they agree to its publication in open access under {LICENSE.name}, including print-on-demand copies of the issue.
+					When a work is accepted, the editor informs the author by email and sends the final proof. From this acceptance email, the work is licensed under {LICENSE.name} and MATHAEATA holds first serial rights to it. The work is published after the author replies to confirm the final proof.
 				</p>
 			</div>
 
 			<div class="sub-block" id="third-party">
-				<h2>06. IMAGES & THIRD-PARTY MATERIAL</h2>
+				<h2>07. IMAGES & THIRD-PARTY MATERIAL</h2>
 				<p>
 					Unless otherwise stated for a specific item, all content in a published issue is licensed under {LICENSE.name}.
 				</p>
@@ -110,7 +124,7 @@ import { SUBMISSIONS } from '../data/submissions';
 			</div>
 
 			<div class="sub-block" id="print-on-demand">
-				<h2>07. PRINT ON DEMAND</h2>
+				<h2>08. PRINT ON DEMAND</h2>
 				<p>
 					If print-on-demand copies of an issue are offered, for example through MagCloud, they are sold at the cost of production. MATHAEATA makes no profit from them, in keeping with the non-commercial terms of the license.
 				</p>
@@ -162,10 +176,16 @@ import { SUBMISSIONS } from '../data/submissions';
 
 	.key-facts {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-template-columns: repeat(4, 1fr);
 		border-bottom: 4px solid var(--line);
 		background: var(--ink);
 		color: var(--surface);
+	}
+
+	@media (max-width: 1000px) {
+		.key-facts {
+			grid-template-columns: repeat(2, 1fr);
+		}
 	}
 
 	@media (max-width: 700px) {
@@ -184,6 +204,15 @@ import { SUBMISSIONS } from '../data/submissions';
 
 	.fact:last-child {
 		border-right: none;
+	}
+
+	@media (max-width: 1000px) and (min-width: 701px) {
+		.fact:nth-child(2n) {
+			border-right: none;
+		}
+		.fact:nth-child(-n + 2) {
+			border-bottom: 2px solid var(--surface);
+		}
 	}
 
 	@media (max-width: 700px) {

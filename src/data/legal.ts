@@ -211,6 +211,7 @@ export const legalPages: LegalPage[] = [
 				paragraphs: [
 					'Submissions sent to mathaeata.submissions@gmail.com are evaluated by the editor as they arrive, for formal rigor, originality, and alignment with the journal’s scope.',
 					'Submissions are open until 1 April 2027. Each author may send one submission. The editor replies only to submissions that are accepted.',
+					'From Issue 002 onward, only work that has not been published before, in print or online, is considered. MATHAEATA acquires first serial rights to accepted work.',
 				],
 			},
 			{
