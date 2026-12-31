@@ -28,14 +28,14 @@ export const legalPages: LegalPage[] = [
 			{
 				heading: '2. Correspondence & Submissions',
 				paragraphs: [
-					'When you write to mathaeata.submissions@gmail.com, we use your email address and submitted materials solely for editorial evaluation, correspondence, and publication administration.',
+					'When you write to editorial@mathaeata.org or mathaeata.submissions@gmail.com, we use your email address and submitted materials solely for editorial evaluation, correspondence, and publication administration.',
 					'Standard technical server logs are handled through our web delivery infrastructure to maintain security and uptime.',
 				],
 			},
 			{
 				heading: '3. Your Rights',
 				paragraphs: [
-					'You may request access, correction, or deletion of personal correspondence by contacting mathaeata.submissions@gmail.com.',
+					'You may request access, correction, or deletion of personal correspondence by contacting editorial@mathaeata.org.',
 				],
 			},
 		],
@@ -131,7 +131,7 @@ export const legalPages: LegalPage[] = [
 				heading: '1. Permitted & Prohibited Actions',
 				paragraphs: [
 					'You may browse public pages and read editorial notes for personal or scholarly reference.',
-					'You must not submit infringing material, send automated spam to mathaeata.submissions@gmail.com, or attempt unauthorized access or disruption of the website.',
+					'You must not submit infringing material, send automated spam to the journal’s email addresses, or attempt unauthorized access or disruption of the website.',
 				],
 			},
 		],
@@ -152,7 +152,7 @@ export const legalPages: LegalPage[] = [
 			{
 				heading: '2. Inquiries',
 				paragraphs: [
-					'For questions regarding published issues or distribution links, contact mathaeata.submissions@gmail.com.',
+					'For questions regarding published issues or distribution links, contact editorial@mathaeata.org.',
 				],
 			},
 		],
@@ -194,7 +194,7 @@ export const legalPages: LegalPage[] = [
 			{
 				heading: '2. Accessibility Contact',
 				paragraphs: [
-					'If you experience any accessibility issue on the site, please notify mathaeata.submissions@gmail.com.',
+					'If you experience any accessibility issue on the site, please notify editorial@mathaeata.org.',
 				],
 			},
 		],

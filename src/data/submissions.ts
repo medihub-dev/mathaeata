@@ -4,5 +4,5 @@ export const SUBMISSIONS = {
 	deadlineIso: '2027-04-01',
 };
 
-/** Address for all other correspondence. mathaeata.org has no mailbox yet (no MX records). */
-export const CONTACT_EMAIL = 'mathaeata.submissions@gmail.com';
+/** Editorial office address for all other correspondence (Cloudflare Email Routing, forwarded to the submissions inbox). */
+export const CONTACT_EMAIL = 'editorial@mathaeata.org';

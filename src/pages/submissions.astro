@@ -44,13 +44,13 @@ import { SUBMISSIONS } from '../data/submissions';
 		<div class="sub-block">
 			<h2>02. HOW TO SUBMIT</h2>
 			<p>
-				Send your work to <strong>mathaeata.submissions@gmail.com</strong> with a clear subject line and brief author note.
+				Send your work to <strong>{SUBMISSIONS.email}</strong> with a clear subject line and brief author note. Submitting is free.
 			</p>
 			<p>
 				Submissions are open until {SUBMISSIONS.deadline}. Please send no more than one submission per author.
 			</p>
 			<p>
-				We reply only to submissions that are accepted. If you do not hear from us, your work has not been accepted.
+				We reply only to submissions that are accepted. If you do not hear from us, your work has not been accepted. Questions about submissions can be sent to <a href="mailto:editorial@mathaeata.org">editorial@mathaeata.org</a>.
 			</p>
 			<p>
 				Published work is open access under CC BY-NC-ND 4.0 and archived on Zenodo with its own DOI. See the <a href="/issues">issue archive</a>.
@@ -65,20 +65,20 @@ import { SUBMISSIONS } from '../data/submissions';
 		<div class="terms-head">
 			<span class="kicker">CONDITIONS OF PUBLICATION</span>
 			<h2>AUTHOR AGREEMENT & LICENSE</h2>
-			<p>Please read these conditions before you submit. Sending a work to the editorial desk means that you accept them.</p>
+			<p>Please read these conditions before you submit. Submitting a work grants MATHAEATA no rights to it. The license and publication rights below take effect only if the work is accepted and the author confirms its publication by email (see 05).</p>
 		</div>
 
 		<div class="sub-body">
 			<div class="sub-block" id="license">
 				<h2>03. LICENSE & AUTHOR CONSENT</h2>
 				<p>
-					By submitting a work to MATHAEATA, the author confirms that they are its author, or are authorized by all co-authors, and that the work does not infringe the rights of others. If any part of the work was published before, the author names the first publication and confirms that they hold the right to publish it again.
+					When submitting a work to MATHAEATA, the author confirms that they are its author, or are authorized by all co-authors, and that the work does not infringe the rights of others. If any part of the work was published before, the author names the first publication and confirms that they hold the right to publish it again.
 				</p>
 				<p>
-					The author agrees to the free publication of the work in open access under the <a href={LICENSE.url} rel="license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International license ({LICENSE.name})</a>, in the online edition and in any print-on-demand copies of the issue.
+					If the work is accepted and the author confirms its publication, the author agrees to its free publication in open access under the <a href={LICENSE.url} rel="license">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International license ({LICENSE.name})</a>, in the online edition and in any print-on-demand copies of the issue.
 				</p>
 				<p>
-					Copyright remains with the author. The author grants MATHAEATA a non-exclusive right to publish the work in the journal, to archive it on Zenodo with a DOI, and to include it in print-on-demand copies of the issue.
+					Copyright remains with the author. With that confirmation, the author grants MATHAEATA a non-exclusive right to publish the work in the journal, to archive it on Zenodo with a DOI, and to include it in print-on-demand copies of the issue.
 				</p>
 			</div>
 
